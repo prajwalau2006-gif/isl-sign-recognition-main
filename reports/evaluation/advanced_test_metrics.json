@@ -1,0 +1,85 @@
+{
+  "phase1_baseline_accuracy": 0.6544,
+  "phase1_baseline_macro_f1": 0.6133,
+  "single_best_advanced_model": {
+    "evaluation_type": "Single Best Model",
+    "selected_model": "TCN_Kinematic",
+    "selected_seed": 123,
+    "test_videos": 816,
+    "accuracy": 0.7096,
+    "top5_accuracy": 0.9301,
+    "precision_macro": 0.7075,
+    "recall_macro": 0.7004,
+    "f1_macro": 0.6751,
+    "f1_weighted": 0.6949,
+    "test_inference_time_seconds": 0.097,
+    "inference_ms_per_video": 0.119
+  },
+  "ensemble_top3": {
+    "evaluation_type": "Heterogeneous Ensemble (Top 3)",
+    "models_in_ensemble": [
+      "TCN_Kinematic",
+      "MultiStream_TCN",
+      "SE_TCN"
+    ],
+    "test_videos": 816,
+    "accuracy": 0.5895,
+    "top5_accuracy": 0.8958,
+    "precision_macro": 0.6532,
+    "recall_macro": 0.5662,
+    "f1_macro": 0.557,
+    "f1_weighted": 0.5949
+  },
+  "validation_summary": [
+    {
+      "model": "TCN_Kinematic",
+      "runs": 2,
+      "mean_val_accuracy": 0.73065,
+      "std_val_accuracy": 0.020859650045003092,
+      "mean_val_macro_f1": 0.7009000000000001,
+      "std_val_macro_f1": 0.01937472580451135,
+      "mean_best_epoch": 37.5,
+      "mean_train_time_sec": 35.6
+    },
+    {
+      "model": "MultiStream_TCN",
+      "runs": 2,
+      "mean_val_accuracy": 0.2694,
+      "std_val_accuracy": 0.018243354954612937,
+      "mean_val_macro_f1": 0.22010000000000002,
+      "std_val_macro_f1": 0.03535533905932738,
+      "mean_best_epoch": 19.0,
+      "mean_train_time_sec": 35.1
+    },
+    {
+      "model": "SE_TCN",
+      "runs": 2,
+      "mean_val_accuracy": 0.2712,
+      "std_val_accuracy": 0.005232590180780425,
+      "mean_val_macro_f1": 0.2185,
+      "std_val_macro_f1": 0.007636753236814697,
+      "mean_best_epoch": 30.5,
+      "mean_train_time_sec": 33.25
+    },
+    {
+      "model": "MultiStream_TCN_Focal",
+      "runs": 2,
+      "mean_val_accuracy": 0.22975,
+      "std_val_accuracy": 0.0665387481096541,
+      "mean_val_macro_f1": 0.18645,
+      "std_val_macro_f1": 0.07346839456528229,
+      "mean_best_epoch": 23.0,
+      "mean_train_time_sec": 34.75
+    },
+    {
+      "model": "ConvTransformer",
+      "runs": 2,
+      "mean_val_accuracy": 0.12085,
+      "std_val_accuracy": 0.01689985207035849,
+      "mean_val_macro_f1": 0.078,
+      "std_val_macro_f1": 0.005515432893255071,
+      "mean_best_epoch": 40.0,
+      "mean_train_time_sec": 55.2
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter
+.ipynb_checkpoints
+
+# Large Data & Media Files (Strictly Local/Drive Only)
+dataset/raw/*.zip
+dataset/extracted/
+*.MOV
+*.mp4
+*.avi
+*.npz
+*.npy
+
+# Checkpoints & Weights
+*.pth
+*.pt
+*.ckpt
+*.keras
+checkpoints/
+models/
+
+# Logs & Scratch
+logs/
+scratch/
+temp/
+*.tmp.*
+mlruns/
+experiments/mlruns/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

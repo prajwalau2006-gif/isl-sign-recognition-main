@@ -1,0 +1,15 @@
+# Augmentation Configuration (Training Only)
+augmentation:
+  enabled: true
+  jitter:
+    enabled: true
+    sigma: 0.005
+    probability: 0.5
+  rotation:
+    enabled: true
+    max_angle_deg: 7.0
+    probability: 0.4
+  temporal_resampling:
+    enabled: true
+    drop_frames_max: 3
+    probability: 0.3

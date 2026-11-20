@@ -1,0 +1,19 @@
+{
+  "total_videos": 4257,
+  "total_classes": 262,
+  "total_categories": 15,
+  "splits": {
+    "train": 3101,
+    "test": 816,
+    "validation": 340
+  },
+  "conflict_flags": 33,
+  "training_class_stats": {
+    "mean_samples_per_class": 11.84,
+    "min_samples": 3,
+    "max_samples": 16,
+    "classes_with_le_5_samples": 2,
+    "classes_with_le_10_samples": 110,
+    "classes_with_gt_50_samples": 0
+  }
+}

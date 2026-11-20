@@ -1,0 +1,139 @@
+{
+  "individual_models_test_results": {
+    "CNN_BiLSTM": {
+      "selected_seed": 42,
+      "test_accuracy": 0.8088,
+      "top5_accuracy": 0.9461,
+      "precision_macro": 0.8198,
+      "recall_macro": 0.795,
+      "f1_macro": 0.7834,
+      "f1_weighted": 0.8014,
+      "inference_ms_per_video": 0.519
+    },
+    "BiLSTM_Attention": {
+      "selected_seed": 123,
+      "test_accuracy": 0.8309,
+      "top5_accuracy": 0.9583,
+      "precision_macro": 0.8423,
+      "recall_macro": 0.819,
+      "f1_macro": 0.8066,
+      "f1_weighted": 0.8217,
+      "inference_ms_per_video": 0.237
+    },
+    "Hierarchical_MLP": {
+      "selected_seed": 123,
+      "test_accuracy": 0.5674,
+      "top5_accuracy": 0.8039,
+      "precision_macro": 0.5534,
+      "recall_macro": 0.5656,
+      "f1_macro": 0.534,
+      "f1_weighted": 0.5461,
+      "inference_ms_per_video": 0.172
+    },
+    "LSTM_Attention": {
+      "selected_seed": 123,
+      "test_accuracy": 0.8346,
+      "top5_accuracy": 0.94,
+      "precision_macro": 0.8229,
+      "recall_macro": 0.8199,
+      "f1_macro": 0.7993,
+      "f1_weighted": 0.8198,
+      "inference_ms_per_video": 0.484
+    },
+    "Standard_LSTM": {
+      "selected_seed": 123,
+      "test_accuracy": 0.8248,
+      "top5_accuracy": 0.9485,
+      "precision_macro": 0.8233,
+      "recall_macro": 0.8128,
+      "f1_macro": 0.7974,
+      "f1_weighted": 0.8176,
+      "inference_ms_per_video": 0.288
+    },
+    "TCN_Kinematic": {
+      "selected_seed": 123,
+      "test_accuracy": 0.7096,
+      "top5_accuracy": 0.9301,
+      "precision_macro": 0.7075,
+      "recall_macro": 0.7004,
+      "f1_macro": 0.6751,
+      "f1_weighted": 0.6949,
+      "inference_ms_per_video": 0.235
+    }
+  },
+  "heterogeneous_ensemble": {
+    "ensemble_components": [
+      "CNN_BiLSTM (40%)",
+      "BiLSTM_Attention (30%)",
+      "TCN_Kinematic (30%)"
+    ],
+    "test_accuracy": 0.8603,
+    "top5_accuracy": 0.9681,
+    "precision_macro": 0.8577,
+    "recall_macro": 0.8459,
+    "f1_macro": 0.8317,
+    "f1_weighted": 0.8523
+  },
+  "validation_summary": [
+    {
+      "model": "Standard_LSTM",
+      "runs": 2,
+      "mean_val_accuracy": 0.8302499999999999,
+      "std_val_accuracy": 0.002616295090390134,
+      "mean_val_macro_f1": 0.8140000000000001,
+      "std_val_macro_f1": 0.004384062043356622,
+      "mean_best_epoch": 40.0,
+      "mean_train_time_sec": 74.5
+    },
+    {
+      "model": "LSTM_Attention",
+      "runs": 2,
+      "mean_val_accuracy": 0.8284,
+      "std_val_accuracy": 0.013010764773832454,
+      "mean_val_macro_f1": 0.8098000000000001,
+      "std_val_macro_f1": 0.014707821048680177,
+      "mean_best_epoch": 37.5,
+      "mean_train_time_sec": 69.55000000000001
+    },
+    {
+      "model": "BiLSTM_Attention",
+      "runs": 2,
+      "mean_val_accuracy": 0.78965,
+      "std_val_accuracy": 0.0026162950903902515,
+      "mean_val_macro_f1": 0.76695,
+      "std_val_macro_f1": 0.009404520189781027,
+      "mean_best_epoch": 39.0,
+      "mean_train_time_sec": 45.9
+    },
+    {
+      "model": "CNN_BiLSTM",
+      "runs": 2,
+      "mean_val_accuracy": 0.7887500000000001,
+      "std_val_accuracy": 0.02481944801964787,
+      "mean_val_macro_f1": 0.76475,
+      "std_val_macro_f1": 0.02934493141924175,
+      "mean_best_epoch": 39.0,
+      "mean_train_time_sec": 118.1
+    },
+    {
+      "model": "TCN_Kinematic",
+      "runs": 2,
+      "mean_val_accuracy": 0.73065,
+      "std_val_accuracy": 0.020859650045003092,
+      "mean_val_macro_f1": 0.7009000000000001,
+      "std_val_macro_f1": 0.01937472580451135,
+      "mean_best_epoch": 37.5,
+      "mean_train_time_sec": 64.8
+    },
+    {
+      "model": "Hierarchical_MLP",
+      "runs": 2,
+      "mean_val_accuracy": 0.5931500000000001,
+      "std_val_accuracy": 0.04306280297426075,
+      "mean_val_macro_f1": 0.5585,
+      "std_val_macro_f1": 0.04794183976444798,
+      "mean_best_epoch": 36.5,
+      "mean_train_time_sec": 32.7
+    }
+  ]
+}

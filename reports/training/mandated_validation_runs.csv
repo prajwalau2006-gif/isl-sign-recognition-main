@@ -1,0 +1,13 @@
+model,seed,best_epoch,best_val_loss,val_accuracy,val_macro_f1,training_time_seconds,checkpoint
+CNN_BiLSTM,42,39,1.6175,0.8063,0.7855,131.2,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\mandated\cnn_bilstm_seed42.pth
+CNN_BiLSTM,123,39,1.7035,0.7712,0.744,105.0,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\mandated\cnn_bilstm_seed123.pth
+BiLSTM_Attention,42,38,1.7463,0.7878,0.7603,46.0,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\mandated\bilstm_attention_seed42.pth
+BiLSTM_Attention,123,40,1.7218,0.7915,0.7736,45.8,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\mandated\bilstm_attention_seed123.pth
+Hierarchical_MLP,42,36,2.5734,0.5627,0.5246,32.5,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\mandated\hierarchical_mlp_seed42.pth
+Hierarchical_MLP,123,37,2.4728,0.6236,0.5924,32.9,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\mandated\hierarchical_mlp_seed123.pth
+LSTM_Attention,42,39,1.7148,0.8192,0.7994,68.7,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\mandated\lstm_attention_seed42.pth
+LSTM_Attention,123,36,1.6753,0.8376,0.8202,70.4,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\mandated\lstm_attention_seed123.pth
+Standard_LSTM,42,40,1.583,0.8321,0.8109,67.3,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\mandated\standard_lstm_seed42.pth
+Standard_LSTM,123,40,1.5993,0.8284,0.8171,81.7,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\mandated\standard_lstm_seed123.pth
+TCN_Kinematic,42,38,2.155,0.7159,0.6872,66.2,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\mandated\tcn_kinematic_seed42.pth
+TCN_Kinematic,123,37,2.1327,0.7454,0.7146,63.4,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\mandated\tcn_kinematic_seed123.pth

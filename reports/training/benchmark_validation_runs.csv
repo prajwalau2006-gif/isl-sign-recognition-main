@@ -1,0 +1,15 @@
+model,seed,best_epoch,best_val_loss,val_accuracy,val_macro_f1,training_time_seconds,checkpoint
+MLP,42,40,3.7132,0.1974,0.1649,16.9,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\mlp_seed42.pth
+MLP,123,36,3.6173,0.2085,0.1823,14.3,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\mlp_seed123.pth
+LSTM,42,40,3.9802,0.1107,0.0605,14.9,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\lstm_seed42.pth
+LSTM,123,40,3.9717,0.1107,0.0697,19.9,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\lstm_seed123.pth
+LSTM_Attention,42,40,3.4514,0.2048,0.1553,18.7,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\lstm_attention_seed42.pth
+LSTM_Attention,123,38,3.4621,0.2011,0.1377,17.5,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\lstm_attention_seed123.pth
+BiLSTM_Attention,42,39,2.5575,0.3782,0.3392,26.8,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\bilstm_attention_seed42.pth
+BiLSTM_Attention,123,38,2.5058,0.3616,0.3265,26.2,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\bilstm_attention_seed123.pth
+CNN_BiLSTM,42,39,1.8929,0.5461,0.4943,32.6,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\cnn_bilstm_seed42.pth
+CNN_BiLSTM,123,38,1.9483,0.5148,0.4582,31.4,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\cnn_bilstm_seed123.pth
+Transformer,42,39,2.5664,0.3635,0.3283,46.5,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\transformer_seed42.pth
+Transformer,123,40,2.9719,0.286,0.2362,42.0,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\transformer_seed123.pth
+TCN,42,38,1.7028,0.6421,0.5918,26.7,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\tcn_seed42.pth
+TCN,123,40,1.8371,0.6089,0.5683,25.0,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\benchmarks\tcn_seed123.pth

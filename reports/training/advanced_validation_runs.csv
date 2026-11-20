@@ -1,0 +1,11 @@
+model,seed,best_epoch,best_val_loss,val_accuracy,val_macro_f1,training_time_seconds,checkpoint
+TCN_Kinematic,42,38,2.155,0.7159,0.6872,40.4,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\advanced\tcn_kinematic_seed42.pth
+TCN_Kinematic,123,37,2.1327,0.7454,0.7146,30.8,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\advanced\tcn_kinematic_seed123.pth
+MultiStream_TCN,42,17,3.5928,0.2565,0.1951,27.7,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\advanced\multistream_tcn_seed42.pth
+MultiStream_TCN,123,21,3.4512,0.2823,0.2451,42.5,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\advanced\multistream_tcn_seed123.pth
+ConvTransformer,42,40,4.1318,0.1328,0.0819,55.2,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\advanced\convtransformer_seed42.pth
+ConvTransformer,123,40,4.2641,0.1089,0.0741,55.2,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\advanced\convtransformer_seed123.pth
+SE_TCN,42,35,3.6672,0.2675,0.2239,34.2,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\advanced\se_tcn_seed42.pth
+SE_TCN,123,26,3.6319,0.2749,0.2131,32.3,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\advanced\se_tcn_seed123.pth
+MultiStream_TCN_Focal,42,25,3.4577,0.1827,0.1345,37.1,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\advanced\multistream_tcn_focal_seed42.pth
+MultiStream_TCN_Focal,123,21,2.5701,0.2768,0.2384,32.4,D:\G Cache\My Drive\ISL_Antigravity_Workspace\checkpoints\advanced\multistream_tcn_focal_seed123.pth

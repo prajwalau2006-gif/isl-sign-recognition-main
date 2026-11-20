@@ -1,0 +1,13 @@
+# Dataset Configuration
+dataset:
+  name: "INCLUDE"
+  raw_dir: "dataset/raw"
+  extracted_dir: "D:/G Cache/My Drive/ISL_Sign_Recognition/dataset/extracted"
+  manifest_path: "data/manifests/canonical_manifest.csv"
+  num_classes: 262
+  num_categories: 15
+  total_videos: 4257
+  splits:
+    train: 3101
+    validation: 340
+    test: 816

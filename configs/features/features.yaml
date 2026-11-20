@@ -1,0 +1,8 @@
+# Feature Configuration
+features:
+  feature_dim_per_frame: 128
+  components:
+    hand_landmarks: 126  # 2 hands * 21 landmarks * 3 coords (x, y, z)
+    presence_flags: 2    # left_detected, right_detected
+  feature_cache_dir: "D:/G Cache/My Drive/ISL_Sign_Recognition/features/frame_comparison_48/batches"
+  sequence_shape: [48, 128]

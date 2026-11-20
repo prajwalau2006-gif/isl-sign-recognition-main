@@ -1,0 +1,36 @@
+{
+  "status": "PASSED",
+  "verification_time_seconds": 171.09,
+  "total_samples": 4257,
+  "total_classes": 262,
+  "feature_tensor_shape": [
+    4257,
+    48,
+    2,
+    21,
+    3
+  ],
+  "sequence_tensor_shape": [
+    4257,
+    48,
+    128
+  ],
+  "feature_dtype": "float32",
+  "flags_dtype": "uint8",
+  "nan_count": 0,
+  "inf_count": 0,
+  "manifest_path_matches": 4257,
+  "splits": {
+    "train": 3101,
+    "validation": 340,
+    "test": 816
+  },
+  "dataloader_batch_shape": [
+    64,
+    48,
+    128
+  ],
+  "dataloader_target_shape": [
+    64
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "dataset_name": "INCLUDE (Indian Sign Language)",
+  "total_videos": 4257,
+  "num_classes": 262,
+  "num_categories": 15,
+  "split_distribution": {
+    "train": 3101,
+    "test": 816,
+    "validation": 340
+  },
+  "class_imbalance": {
+    "min_samples": 4,
+    "max_samples": 22,
+    "mean_samples": 16.25,
+    "median_samples": 15.0,
+    "classes_with_le_10_samples": 34,
+    "classes_with_le_5_samples": 2
+  },
+  "feature_tensor_audit": {
+    "shape": [
+      4257,
+      48,
+      374
+    ],
+    "dtype": "float32",
+    "nan_count": 0,
+    "inf_count": 0,
+    "normalized_coords_stats": {
+      "min": -0.1217,
+      "max": 1.0623,
+      "mean": 0.2937,
+      "std": 0.3322
+    },
+    "mean_bone_length": 0.0236,
+    "mean_joint_velocity": 0.1538,
+    "left_hand_presence_pct": 78.68,
+    "right_hand_presence_pct": 69.96
+  }
+}

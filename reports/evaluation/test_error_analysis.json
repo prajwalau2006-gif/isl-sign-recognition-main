@@ -1,0 +1,298 @@
+{
+  "total_test_videos": 816,
+  "total_correct": 534,
+  "overall_accuracy": 0.6544,
+  "top_performing_classes": [
+    {
+      "label": "52. Good afternoon",
+      "total_test_samples": 6,
+      "correct_samples": 6,
+      "accuracy": 1.0
+    },
+    {
+      "label": "1. loud",
+      "total_test_samples": 4,
+      "correct_samples": 4,
+      "accuracy": 1.0
+    },
+    {
+      "label": "12. Truck",
+      "total_test_samples": 4,
+      "correct_samples": 4,
+      "accuracy": 1.0
+    },
+    {
+      "label": "16. train ticket",
+      "total_test_samples": 4,
+      "correct_samples": 4,
+      "accuracy": 1.0
+    },
+    {
+      "label": "18. City",
+      "total_test_samples": 4,
+      "correct_samples": 4,
+      "accuracy": 1.0
+    },
+    {
+      "label": "19. House",
+      "total_test_samples": 4,
+      "correct_samples": 4,
+      "accuracy": 1.0
+    },
+    {
+      "label": "20. Street or Road",
+      "total_test_samples": 4,
+      "correct_samples": 4,
+      "accuracy": 1.0
+    },
+    {
+      "label": "21. Train Station",
+      "total_test_samples": 4,
+      "correct_samples": 4,
+      "accuracy": 1.0
+    },
+    {
+      "label": "23. Court",
+      "total_test_samples": 4,
+      "correct_samples": 4,
+      "accuracy": 1.0
+    },
+    {
+      "label": "3. Fish",
+      "total_test_samples": 4,
+      "correct_samples": 4,
+      "accuracy": 1.0
+    }
+  ],
+  "most_challenging_classes": [
+    {
+      "label": "71. Friday",
+      "total_test_samples": 1,
+      "correct_samples": 0,
+      "accuracy": 0.0
+    },
+    {
+      "label": "72. Saturday",
+      "total_test_samples": 1,
+      "correct_samples": 0,
+      "accuracy": 0.0
+    },
+    {
+      "label": "73. Today",
+      "total_test_samples": 1,
+      "correct_samples": 0,
+      "accuracy": 0.0
+    },
+    {
+      "label": "74. Tomorrow",
+      "total_test_samples": 1,
+      "correct_samples": 0,
+      "accuracy": 0.0
+    },
+    {
+      "label": "75. Yesterday",
+      "total_test_samples": 1,
+      "correct_samples": 0,
+      "accuracy": 0.0
+    },
+    {
+      "label": "76. Week",
+      "total_test_samples": 1,
+      "correct_samples": 0,
+      "accuracy": 0.0
+    },
+    {
+      "label": "78. Year",
+      "total_test_samples": 1,
+      "correct_samples": 0,
+      "accuracy": 0.0
+    },
+    {
+      "label": "80. Minute",
+      "total_test_samples": 1,
+      "correct_samples": 0,
+      "accuracy": 0.0
+    },
+    {
+      "label": "83. Afternoon",
+      "total_test_samples": 1,
+      "correct_samples": 0,
+      "accuracy": 0.0
+    },
+    {
+      "label": "9. Nice",
+      "total_test_samples": 1,
+      "correct_samples": 0,
+      "accuracy": 0.0
+    }
+  ],
+  "category_performance": [
+    {
+      "category": "Animals",
+      "total_test_videos": 32,
+      "correct_predictions": 26,
+      "category_accuracy": 0.8125
+    },
+    {
+      "category": "Electronics",
+      "total_test_videos": 30,
+      "correct_predictions": 23,
+      "category_accuracy": 0.7667
+    },
+    {
+      "category": "Greetings",
+      "total_test_videos": 41,
+      "correct_predictions": 31,
+      "category_accuracy": 0.7561
+    },
+    {
+      "category": "Means_of_Transportation",
+      "total_test_videos": 36,
+      "correct_predictions": 27,
+      "category_accuracy": 0.75
+    },
+    {
+      "category": "Clothes",
+      "total_test_videos": 40,
+      "correct_predictions": 29,
+      "category_accuracy": 0.725
+    },
+    {
+      "category": "Adjectives",
+      "total_test_videos": 148,
+      "correct_predictions": 101,
+      "category_accuracy": 0.6824
+    },
+    {
+      "category": "Places",
+      "total_test_videos": 74,
+      "correct_predictions": 50,
+      "category_accuracy": 0.6757
+    },
+    {
+      "category": "Seasons",
+      "total_test_videos": 18,
+      "correct_predictions": 12,
+      "category_accuracy": 0.6667
+    },
+    {
+      "category": "Jobs",
+      "total_test_videos": 48,
+      "correct_predictions": 32,
+      "category_accuracy": 0.6667
+    },
+    {
+      "category": "Pronouns",
+      "total_test_videos": 32,
+      "correct_predictions": 21,
+      "category_accuracy": 0.6562
+    },
+    {
+      "category": "Society",
+      "total_test_videos": 69,
+      "correct_predictions": 44,
+      "category_accuracy": 0.6377
+    },
+    {
+      "category": "Home",
+      "total_test_videos": 81,
+      "correct_predictions": 51,
+      "category_accuracy": 0.6296
+    },
+    {
+      "category": "People",
+      "total_test_videos": 101,
+      "correct_predictions": 59,
+      "category_accuracy": 0.5842
+    },
+    {
+      "category": "Colours",
+      "total_test_videos": 44,
+      "correct_predictions": 19,
+      "category_accuracy": 0.4318
+    },
+    {
+      "category": "Days_and_Time",
+      "total_test_videos": 22,
+      "correct_predictions": 9,
+      "category_accuracy": 0.4091
+    }
+  ],
+  "top_confused_pairs": [
+    {
+      "label": "47. Red",
+      "pred_label": "52. Pink",
+      "count": 3
+    },
+    {
+      "label": "43. she",
+      "pred_label": "42. he",
+      "count": 3
+    },
+    {
+      "label": "79. Child",
+      "pred_label": "26. University",
+      "count": 3
+    },
+    {
+      "label": "28. Store or Shop",
+      "pred_label": "32. Market",
+      "count": 2
+    },
+    {
+      "label": "23. God",
+      "pred_label": "48. Hello",
+      "count": 2
+    },
+    {
+      "label": "26. Bed",
+      "pred_label": "48. Hello",
+      "count": 2
+    },
+    {
+      "label": "1. Dog",
+      "pred_label": "82. narrow",
+      "count": 2
+    },
+    {
+      "label": "25. Chair",
+      "pred_label": "88. cold",
+      "count": 2
+    },
+    {
+      "label": "25. Office",
+      "pred_label": "94. good",
+      "count": 2
+    },
+    {
+      "label": "27. Park",
+      "pred_label": "32. Market",
+      "count": 2
+    },
+    {
+      "label": "4. Money",
+      "pred_label": "41. you",
+      "count": 2
+    },
+    {
+      "label": "40. I",
+      "pred_label": "41. you",
+      "count": 2
+    },
+    {
+      "label": "35. Photograph",
+      "pred_label": "80. Adult",
+      "count": 2
+    },
+    {
+      "label": "21. Sign",
+      "pred_label": "46. you (plural)",
+      "count": 2
+    },
+    {
+      "label": "19. Ball",
+      "pred_label": "54. Good night",
+      "count": 2
+    }
+  ]
+}

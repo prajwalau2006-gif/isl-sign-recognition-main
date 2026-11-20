@@ -1,0 +1,12 @@
+# Preprocessing Configuration
+preprocessing:
+  temporal_frame_count: 48
+  alternative_frames: [16, 32, 48]
+  sampling_strategy: "uniform"
+  coordinate_space: "normalized"
+  wrist_relative_normalization: false
+  interpolate_missing_frames: true
+  hand_assignment:
+    left_hand_slot: 0
+    right_hand_slot: 1
+    ambiguous_threshold: 0.3
