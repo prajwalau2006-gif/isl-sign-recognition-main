@@ -1,0 +1,51 @@
+# Phase 1 v2 (corrected) training configuration.
+# Every value here is read by scripts/train_v2.py; CLI flags override them.
+
+experiment: v2_main
+
+data:
+  features: v2            # v2 | legacy374
+  fill_gaps: true         # interpolate interior hand-detection gaps
+  max_gap: 6              # frames
+
+augmentation:
+  enabled: true
+  rotation_deg: 10.0
+  scale_min: 0.9
+  scale_max: 1.1
+  translate: 0.05
+  jitter_sigma: 0.003
+  jitter_prob: 0.5
+  time_prob: 0.5
+  time_min_span: 0.8
+  frame_drop_prob: 0.5
+  frame_drop_rate: 0.08
+
+model:
+  hidden: 256
+  dropout: 0.3
+  rnn_layers: 2
+  conv_layers: 2
+
+training:
+  epochs: 150
+  batch_size: 64
+  lr: 0.001
+  weight_decay: 0.05
+  warmup_epochs: 5
+  min_lr: 0.00001
+  label_smoothing: 0.1
+  grad_clip: 1.0
+  patience: 40            # early stopping on validation macro-F1
+  seeds: [42, 123, 2026]
+
+models:
+  - MLP
+  - CNN
+  - LSTM
+  - BiLSTM
+  - LSTM_Attention
+  - BiLSTM_Attention
+  - CNN_LSTM
+  - CNN_BiLSTM
+  - CNN_BiLSTM_Attention

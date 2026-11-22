@@ -1,0 +1,36 @@
+{
+  "model": "BiLSTM",
+  "seed": 42,
+  "experiment": "exitprobe",
+  "params": 1023238,
+  "epochs_run": 2,
+  "best_epoch": 2,
+  "train_time_sec": 4.2,
+  "val_accuracy": 0.18081180811808117,
+  "val_f1_macro": 0.10665341342004163,
+  "val_precision_macro": 0.11878018253791484,
+  "val_recall_macro": 0.15903307888040707,
+  "val_loss": 4.378861427307129,
+  "final_train_acc": 0.05174197999310107,
+  "checkpoint": "checkpoints\\v2\\exitprobe\\BiLSTM_s42.pth",
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.0004,
+      "train_loss": 5.654421000038192,
+      "train_acc": 0.008623663332183512,
+      "val_loss": 5.192915439605713,
+      "val_acc": 0.04428044280442804,
+      "val_f1_macro": 0.018129954118376732
+    },
+    {
+      "epoch": 2,
+      "lr": 0.0006,
+      "train_loss": 5.050654580733743,
+      "train_acc": 0.05174197999310107,
+      "val_loss": 4.378861427307129,
+      "val_acc": 0.18081180811808117,
+      "val_f1_macro": 0.10665341342004163
+    }
+  ]
+}

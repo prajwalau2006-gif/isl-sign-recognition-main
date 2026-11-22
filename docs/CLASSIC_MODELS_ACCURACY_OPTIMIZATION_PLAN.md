@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Superseded (2026-11-22).** This report describes the original (pre-audit) Stage-4 pipeline. Its per-model numbers are genuine, but the pipeline had un-normalised features, no augmentation, under-training and a hand-picked ensemble. See `docs/PHASE1_AUDIT_AND_CORRECTIONS.md` and `reports/v2/PHASE1_RESULTS.md` for the corrected results.
+
 # Research & Implementation Plan: Elevating Classic ANN & DL Models to 80%+ Accuracy
 
 **Project:** Indian Sign Language Recognition using Artificial Neural Networks & Deep Learning  

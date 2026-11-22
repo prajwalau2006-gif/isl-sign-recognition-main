@@ -1,0 +1,227 @@
+{
+  "mediapipe_version": "0.10.21",
+  "training_mediapipe_version": "0.10.21",
+  "videos": 24,
+  "bit_identical_videos": 0,
+  "mean_flag_agreement": 0.9852430555555557,
+  "median_coord_mean_abs_diff": 6.329189636744559e-05,
+  "max_coord_abs_diff": 0.10657775402069092,
+  "per_video": [
+    {
+      "index": 1338,
+      "video": "Adjectives/96. wet/MVI_9275.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 6.062219472369179e-05,
+      "coord_max_abs_diff": 0.0025297999382019043,
+      "bit_identical": false,
+      "seconds": 8.3
+    },
+    {
+      "index": 1460,
+      "video": "Animals/5. Cow/MVI_4158.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 2.6277126380591653e-05,
+      "coord_max_abs_diff": 0.0005147010087966919,
+      "bit_identical": false,
+      "seconds": 7.8
+    },
+    {
+      "index": 1568,
+      "video": "Clothes/41. Shirt/MVI_4000.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 3.162044595228508e-05,
+      "coord_max_abs_diff": 0.0017501115798950195,
+      "bit_identical": false,
+      "seconds": 9.0
+    },
+    {
+      "index": 1663,
+      "video": "Colours/48. Green/MVI_3723.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 2.725738704612013e-05,
+      "coord_max_abs_diff": 0.0006312131881713867,
+      "bit_identical": false,
+      "seconds": 6.4
+    },
+    {
+      "index": 1875,
+      "video": "Days_and_Time/71. Friday/MVI_9154.MP4",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 0.00021011782519053668,
+      "coord_max_abs_diff": 0.003628632053732872,
+      "bit_identical": false,
+      "seconds": 9.2
+    },
+    {
+      "index": 291,
+      "video": "Electronics/52. Lamp/MVI_9096.MP4",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 0.00026913441251963377,
+      "coord_max_abs_diff": 0.011335253715515137,
+      "bit_identical": false,
+      "seconds": 8.5
+    },
+    {
+      "index": 330,
+      "video": "Greetings/51. Good Morning/MVI_9934.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 2.271774246764835e-05,
+      "coord_max_abs_diff": 0.00044083595275878906,
+      "bit_identical": false,
+      "seconds": 6.4
+    },
+    {
+      "index": 363,
+      "video": "Home/26. Bed/MVI_4354.MOV",
+      "flag_agreement": 0.9791666666666666,
+      "coord_mean_abs_diff": 1.8838058167602867e-05,
+      "coord_max_abs_diff": 0.0006376653909683228,
+      "bit_identical": false,
+      "seconds": 7.0
+    },
+    {
+      "index": 477,
+      "video": "Jobs/97. Reporter/MVI_4790.MOV",
+      "flag_agreement": 0.9791666666666666,
+      "coord_mean_abs_diff": 2.732673783611972e-05,
+      "coord_max_abs_diff": 0.0008528530597686768,
+      "bit_identical": false,
+      "seconds": 9.2
+    },
+    {
+      "index": 2840,
+      "video": "Means_of_Transportation/17. Transportation/MVI_4196.MOV",
+      "flag_agreement": 0.9791666666666666,
+      "coord_mean_abs_diff": 0.00035386058152653277,
+      "coord_max_abs_diff": 0.04889965057373047,
+      "bit_identical": false,
+      "seconds": 8.3
+    },
+    {
+      "index": 3089,
+      "video": "People/74. Queen/MVI_4239.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 2.5722332793520764e-05,
+      "coord_max_abs_diff": 0.0025614947080612183,
+      "bit_identical": false,
+      "seconds": 6.6
+    },
+    {
+      "index": 3499,
+      "video": "Places/36. Location/MVI_3585.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 7.872586138546467e-05,
+      "coord_max_abs_diff": 0.0029582977294921875,
+      "bit_identical": false,
+      "seconds": 9.4
+    },
+    {
+      "index": 3556,
+      "video": "Pronouns/43. she/MVI_9893.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 2.7352672987035476e-05,
+      "coord_max_abs_diff": 0.0005851984024047852,
+      "bit_identical": false,
+      "seconds": 6.1
+    },
+    {
+      "index": 3657,
+      "video": "Seasons/64. Fall/MVI_5000.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 6.898115680087358e-05,
+      "coord_max_abs_diff": 0.0015438199043273926,
+      "bit_identical": false,
+      "seconds": 4.1
+    },
+    {
+      "index": 4247,
+      "video": "Society/21. Sign/MVI_8989.MP4",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 0.00028025731444358826,
+      "coord_max_abs_diff": 0.008908063173294067,
+      "bit_identical": false,
+      "seconds": 3.2
+    },
+    {
+      "index": 3302,
+      "video": "Places/23. Court/MVI_3286.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 6.596159801119938e-05,
+      "coord_max_abs_diff": 0.005743682384490967,
+      "bit_identical": false,
+      "seconds": 7.8
+    },
+    {
+      "index": 4063,
+      "video": "Greetings/48. Hello/MVI_0039.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 2.1822330381837673e-05,
+      "coord_max_abs_diff": 0.0005006790161132812,
+      "bit_identical": false,
+      "seconds": 6.5
+    },
+    {
+      "index": 429,
+      "video": "Home/48. Card/MVI_4447.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 4.0174178138840944e-05,
+      "coord_max_abs_diff": 0.0040506720542907715,
+      "bit_identical": false,
+      "seconds": 8.2
+    },
+    {
+      "index": 2013,
+      "video": "Days_and_Time/83. Afternoon/MVI_4657.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 7.643921708222479e-05,
+      "coord_max_abs_diff": 0.0015863776206970215,
+      "bit_identical": false,
+      "seconds": 6.4
+    },
+    {
+      "index": 763,
+      "video": "Society/14. Election/MVI_8712.MP4",
+      "flag_agreement": 0.9270833333333334,
+      "coord_mean_abs_diff": 0.0005280522746033967,
+      "coord_max_abs_diff": 0.010117948055267334,
+      "bit_identical": false,
+      "seconds": 11.9
+    },
+    {
+      "index": 969,
+      "video": "Adjectives/3. happy/MVI_9295.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 3.645181277533993e-05,
+      "coord_max_abs_diff": 0.0014560222625732422,
+      "bit_identical": false,
+      "seconds": 7.6
+    },
+    {
+      "index": 395,
+      "video": "Home/36. Soap/MVI_8800.MP4",
+      "flag_agreement": 0.84375,
+      "coord_mean_abs_diff": 0.0017189476639032364,
+      "coord_max_abs_diff": 0.10657775402069092,
+      "bit_identical": false,
+      "seconds": 9.6
+    },
+    {
+      "index": 1368,
+      "video": "Adjectives/98. sick/MVI_9282.MOV",
+      "flag_agreement": 0.9375,
+      "coord_mean_abs_diff": 9.443925955565646e-05,
+      "coord_max_abs_diff": 0.008869808167219162,
+      "bit_identical": false,
+      "seconds": 8.5
+    },
+    {
+      "index": 2952,
+      "video": "People/64. Man/MVI_5089.MOV",
+      "flag_agreement": 1.0,
+      "coord_mean_abs_diff": 6.823454896220937e-05,
+      "coord_max_abs_diff": 0.008599638938903809,
+      "bit_identical": false,
+      "seconds": 6.7
+    }
+  ]
+}

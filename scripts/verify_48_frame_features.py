@@ -19,9 +19,9 @@ def verify_48_frame_features():
     print("=" * 70)
     
     start_time = time.time()
-    workspace = r"D:\G Cache\My Drive\ISL_Antigravity_Workspace"
+    workspace = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     manifest_path = os.path.join(workspace, "data", "manifests", "canonical_manifest.csv")
-    batch_dir = r"D:\G Cache\My Drive\ISL_Sign_Recognition\features\frame_comparison_48\batches"
+    batch_dir = os.environ.get("ISL_NPZ_BATCH_DIR", os.path.join(workspace, "..", "ISL_Sign_Recognition", "features", "frame_comparison_48", "batches"))
     report_dir = os.path.join(workspace, "reports", "features")
     os.makedirs(report_dir, exist_ok=True)
     

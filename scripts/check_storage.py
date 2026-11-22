@@ -6,7 +6,7 @@ import os
 import shutil
 
 def check_project_storage():
-    workspace = r"D:\G Cache\My Drive\ISL_Antigravity_Workspace"
+    workspace = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     temp_dirs = [
         r"C:\Temp",
         os.path.join(workspace, "scratch"),

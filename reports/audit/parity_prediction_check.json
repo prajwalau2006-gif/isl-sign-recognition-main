@@ -1,0 +1,171 @@
+{
+  "videos": 24,
+  "checkpoints": 27,
+  "mean_same_prediction": 0.9830246913580247,
+  "mean_acc_on_cache": 0.9907407407407407,
+  "mean_acc_on_reextracted": 0.9845679012345679,
+  "per_checkpoint": [
+    {
+      "checkpoint": "BiLSTM_Attention_s123",
+      "same_prediction": 0.9583333333333334,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 0.9583333333333334
+    },
+    {
+      "checkpoint": "BiLSTM_Attention_s2026",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "BiLSTM_Attention_s42",
+      "same_prediction": 0.9583333333333334,
+      "acc_on_cache": 0.9583333333333334,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "BiLSTM_s123",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "BiLSTM_s2026",
+      "same_prediction": 0.9583333333333334,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 0.9583333333333334
+    },
+    {
+      "checkpoint": "BiLSTM_s42",
+      "same_prediction": 0.9583333333333334,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 0.9583333333333334
+    },
+    {
+      "checkpoint": "CNN_BiLSTM_Attention_s123",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "CNN_BiLSTM_Attention_s2026",
+      "same_prediction": 0.9583333333333334,
+      "acc_on_cache": 0.9583333333333334,
+      "acc_on_reextracted": 0.9583333333333334
+    },
+    {
+      "checkpoint": "CNN_BiLSTM_Attention_s42",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "CNN_BiLSTM_s123",
+      "same_prediction": 0.9583333333333334,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 0.9583333333333334
+    },
+    {
+      "checkpoint": "CNN_BiLSTM_s2026",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "CNN_BiLSTM_s42",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "CNN_LSTM_s123",
+      "same_prediction": 0.9583333333333334,
+      "acc_on_cache": 0.9583333333333334,
+      "acc_on_reextracted": 0.9583333333333334
+    },
+    {
+      "checkpoint": "CNN_LSTM_s2026",
+      "same_prediction": 1.0,
+      "acc_on_cache": 0.9583333333333334,
+      "acc_on_reextracted": 0.9583333333333334
+    },
+    {
+      "checkpoint": "CNN_LSTM_s42",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "CNN_s123",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "CNN_s2026",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "CNN_s42",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "LSTM_Attention_s123",
+      "same_prediction": 0.9583333333333334,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 0.9583333333333334
+    },
+    {
+      "checkpoint": "LSTM_Attention_s2026",
+      "same_prediction": 0.9583333333333334,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 0.9583333333333334
+    },
+    {
+      "checkpoint": "LSTM_Attention_s42",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "LSTM_s123",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "LSTM_s2026",
+      "same_prediction": 0.9583333333333334,
+      "acc_on_cache": 0.9583333333333334,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "LSTM_s42",
+      "same_prediction": 0.9583333333333334,
+      "acc_on_cache": 0.9583333333333334,
+      "acc_on_reextracted": 0.9583333333333334
+    },
+    {
+      "checkpoint": "MLP_s123",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "MLP_s2026",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    },
+    {
+      "checkpoint": "MLP_s42",
+      "same_prediction": 1.0,
+      "acc_on_cache": 1.0,
+      "acc_on_reextracted": 1.0
+    }
+  ]
+}

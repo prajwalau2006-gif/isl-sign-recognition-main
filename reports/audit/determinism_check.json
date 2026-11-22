@@ -1,0 +1,21 @@
+{
+  "test": "train_v2.py run twice, seed 42, 5 epochs, models CNN and BiLSTM_Attention",
+  "result": {
+    "CNN": {
+      "val_f1_history_identical": true,
+      "max_abs_weight_diff": 0.0
+    },
+    "BiLSTM_Attention": {
+      "val_f1_history_identical": true,
+      "max_abs_weight_diff": 0.0
+    }
+  },
+  "environment": {
+    "python": "3.14.2",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "cudnn_deterministic": true
+  },
+  "note": "Bit-identical on the same machine/software. Other GPUs/drivers/PyTorch versions may differ slightly; compare 3-seed means."
+}

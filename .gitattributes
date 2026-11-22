@@ -1,0 +1,2 @@
+# Keep data files byte-identical across OSes so SHA-256 checksums verify
+data/manifests/*.csv -text

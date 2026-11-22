@@ -1,0 +1,166 @@
+"""
+MediaPipe hand-landmark extraction — faithful port of the extractor that produced
+the training data (Colab notebook ISL_INCLUDE_Master_Evaluation.ipynb, cell
+"16-FRAME AUDIT + RESUMABLE 32/48-FRAME EXTRACTION").
+
+Kept identical on purpose (any change alters the landmark distribution):
+  * mediapipe 0.10.21, HandLandmarker float16 v1 model
+  * VIDEO running mode, num_hands=2, detection/presence/tracking confidence 0.3
+  * EVERY frame is passed to the landmarker (tracking state), timestamps = 2 x ms
+  * if the full frame finds no hand: retry on the central crop x in [0.175w, 0.825w]
+    resized to fit 640 px, at timestamp + 1; crop x-coordinates mapped back
+  * 48 frames selected with np.linspace(0, total-1, 48).round()
+  * slot 0 = MediaPipe "Left", slot 1 = "Right"; ambiguous assignments left empty
+
+Requires a Python 3.11/3.12 environment with mediapipe (no 3.14 wheels):
+    py -3.12 -m venv D:\\isl_envs\\rt312   (outside the Drive-synced folder)
+    D:\\isl_envs\\rt312\\Scripts\\pip install mediapipe==0.10.21 opencv-python numpy pandas
+"""
+from __future__ import annotations
+
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+
+MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/"
+             "hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task")
+DEFAULT_MODEL_PATH = Path(__file__).resolve().parents[2] / "assets" / "hand_landmarker.task"
+MP_VERSION_USED_FOR_TRAINING = "0.10.21"
+
+
+def ensure_model(path: Path = DEFAULT_MODEL_PATH) -> Path:
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        urllib.request.urlretrieve(MODEL_URL, tmp)
+        tmp.replace(path)
+    return path
+
+
+def _convert(hand, z_scale: float = 1.0) -> np.ndarray:
+    return np.asarray([[p.x, p.y, p.z * z_scale] for p in hand], dtype=np.float32)
+
+
+class HandLandmarkExtractor:
+    """Wraps a MediaPipe HandLandmarker in VIDEO mode with the training-time settings."""
+
+    def __init__(self, model_path: Path | None = None, crop_fallback: bool = True):
+        import mediapipe as mp  # imported lazily so the training env does not need mediapipe
+        self.mp = mp
+        self.crop_fallback = crop_fallback
+        opts = mp.tasks.vision.HandLandmarkerOptions(
+            base_options=mp.tasks.BaseOptions(model_asset_path=str(model_path or ensure_model())),
+            running_mode=mp.tasks.vision.RunningMode.VIDEO,
+            num_hands=2,
+            min_hand_detection_confidence=0.3,
+            min_hand_presence_confidence=0.3,
+            min_tracking_confidence=0.3,
+        )
+        self.landmarker = mp.tasks.vision.HandLandmarker.create_from_options(opts)
+
+    def close(self):
+        self.landmarker.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def detect(self, frame_bgr: np.ndarray, timestamp_ms: int):
+        """Returns (list of (21,3) arrays, handedness list, used_crop)."""
+        import cv2
+        mp = self.mp
+        h, w = frame_bgr.shape[:2]
+        rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
+        res = self.landmarker.detect_for_video(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb), timestamp_ms)
+        hands, handed = list(res.hand_landmarks), list(res.handedness)
+        if hands or not self.crop_fallback:
+            return [_convert(hd) for hd in hands], handed, False
+        x1, x2 = int(0.175 * w), int(0.825 * w)
+        crop = frame_bgr[:, x1:x2]
+        scale = min(640 / crop.shape[1], 640 / crop.shape[0])
+        rw, rh = max(1, int(crop.shape[1] * scale)), max(1, int(crop.shape[0] * scale))
+        crop_rgb = cv2.cvtColor(cv2.resize(crop, (rw, rh)), cv2.COLOR_BGR2RGB)
+        res = self.landmarker.detect_for_video(mp.Image(image_format=mp.ImageFormat.SRGB, data=crop_rgb),
+                                               timestamp_ms + 1)
+        out = []
+        for hd in res.hand_landmarks:
+            pts = _convert(hd, z_scale=scale)
+            pts[:, 0] = x1 / w + ((x2 - x1) / w) * pts[:, 0]
+            out.append(pts)
+        return out, list(res.handedness), True
+
+
+def assign_slots(hands, handedness):
+    """Training-time left/right slot policy. Returns ((2,21,3) array, (2,) flags, ambiguous: bool)."""
+    feat = np.zeros((2, 21, 3), np.float32)
+    flag = np.zeros(2, np.uint8)
+    labels = [h[0].category_name if h and len(h) else "Unknown" for h in handedness]
+    if len(hands) == 1:
+        lab = labels[0] if labels else "Unknown"
+        if lab in ("Left", "Right"):
+            s = 0 if lab == "Left" else 1
+            feat[s], flag[s] = hands[0], 1
+            return feat, flag, False
+        return feat, flag, True
+    if len(hands) >= 2:
+        a = labels[0] if labels else "Unknown"
+        b = labels[1] if len(labels) > 1 else "Unknown"
+        if a in ("Left", "Right") and b in ("Left", "Right") and a != b:
+            sa, sb = (0 if a == "Left" else 1), (0 if b == "Left" else 1)
+            feat[sa], feat[sb] = hands[0], hands[1]
+            flag[sa] = flag[sb] = 1
+            return feat, flag, False
+        return feat, flag, True
+    return feat, flag, False
+
+
+def extract_video(video_path: str | Path, n_frames: int = 48, model_path: Path | None = None):
+    """Extract (n_frames, 2, 21, 3) landmarks + (n_frames, 2) flags + stats from one video file."""
+    import cv2
+    cap = cv2.VideoCapture(str(video_path))
+    if not cap.isOpened():
+        raise RuntimeError(f"Could not open video {video_path}")
+    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    if total <= 0:
+        cap.release()
+        raise RuntimeError("Video has no frames")
+    selected = np.linspace(0, total - 1, n_frames).round().astype(int)
+    pos = {int(f): p for p, f in enumerate(selected)}
+    feats = np.zeros((n_frames, 2, 21, 3), np.float32)
+    flags = np.zeros((n_frames, 2), np.uint8)
+    stats = {"frames_with_any_hand": 0, "frames_with_two_hands": 0, "ambiguous_handedness_frames": 0,
+             "crop_fallback_frames": 0}
+    frame_no = 0
+    try:
+        with HandLandmarkExtractor(model_path) as ex:
+            while True:
+                ok, frame = cap.read()
+                if not ok:
+                    break
+                ts = int(frame_no * 1000 / fps)
+                hands, handed, used_crop = ex.detect(frame, ts * 2)
+                stats["crop_fallback_frames"] += int(used_crop)
+                if frame_no in pos:
+                    t = pos[frame_no]
+                    stats["frames_with_any_hand"] += int(len(hands) > 0)
+                    stats["frames_with_two_hands"] += int(len(hands) >= 2)
+                    f, fl, amb = assign_slots(hands, handed)
+                    feats[t], flags[t] = f, fl
+                    stats["ambiguous_handedness_frames"] += int(amb)
+                frame_no += 1
+    finally:
+        cap.release()
+    if frame_no == 0:
+        raise RuntimeError("No frames decoded")
+    stats["total_video_frames"] = frame_no
+    return feats, flags, stats
+
+
+def to_sequence(feats: np.ndarray, flags: np.ndarray) -> np.ndarray:
+    """(T,2,21,3)+(T,2) -> (T,128), the layout of data/features_48_flattened.npy."""
+    T = feats.shape[0]
+    return np.concatenate([feats.reshape(T, 126), flags.reshape(T, 2).astype(np.float32)], 1)

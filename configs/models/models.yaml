@@ -1,0 +1,41 @@
+# Model Suite Configuration
+models:
+  num_classes: 262
+  input_dim: 128
+  sequence_length: 48
+
+  mlp:
+    hidden_dims: [512, 256]
+    dropout: 0.3
+
+  lstm:
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.3
+    bidirectional: false
+
+  bilstm_attention:
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.3
+    bidirectional: true
+    attention_dim: 128
+
+  cnn_bilstm:
+    conv_channels: 128
+    kernel_size: 3
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.3
+
+  transformer:
+    d_model: 256
+    nhead: 4
+    num_layers: 2
+    dim_feedforward: 512
+    dropout: 0.2
+
+  tcn:
+    num_channels: [128, 128, 128]
+    kernel_size: 3
+    dropout: 0.2

@@ -1,0 +1,228 @@
+{
+  "manifest": {
+    "videos": 4257,
+    "classes": 262,
+    "categories": 15,
+    "manifest_splits": {
+      "train": 3101,
+      "test": 816,
+      "validation": 340
+    },
+    "v2_splits": {
+      "train": 2899,
+      "val": 542,
+      "test": 816
+    },
+    "metadata_label_conflicts_flagged": 33,
+    "dev_videos_per_class": {
+      "min": 3,
+      "median": 13.0,
+      "max": 17
+    },
+    "all_test_classes_seen_in_training": true
+  },
+  "legacy_374_cache": {
+    "shape": [
+      4257,
+      48,
+      374
+    ],
+    "matches_rebuild_from_landmarks": true,
+    "standardised": false,
+    "joint_coords_range": [
+      -0.12165071070194244,
+      1.0622785091400146
+    ],
+    "max_abs_velocity": 1.0610735416412354,
+    "velocity_p99_9": 0.941969633102417
+  },
+  "hand_detection": {
+    "frames_with_any_hand_pct": 89.06066478740897,
+    "hand_slots_present_pct": 74.32121276855469,
+    "videos_without_any_hand": 0,
+    "hand_slots_recovered_by_gap_fill_pct": 21.356796264648438
+  },
+  "leakage": {
+    "identical_sequences_across_splits": 0,
+    "test_train_pairs_sharing_camera_filename": 161,
+    "of_which_near_identical": 0,
+    "note": "MVI_xxxx filenames repeat across class folders (camera counter); landmark sequences differ, so they are different recordings. Signer IDs are not available in INCLUDE metadata, so a signer-independent split cannot be verified."
+  },
+  "legacy_checkpoint_reproduction": [
+    {
+      "model": "CNN_BiLSTM",
+      "seed": 42,
+      "best_epoch": 39,
+      "test_acc_recomputed": 0.8088235294117647,
+      "reported": 0.8088
+    },
+    {
+      "model": "CNN_BiLSTM",
+      "seed": 123,
+      "best_epoch": 39,
+      "test_acc_recomputed": 0.7598039215686274,
+      "reported": null
+    },
+    {
+      "model": "BiLSTM_Attention",
+      "seed": 42,
+      "best_epoch": 38,
+      "test_acc_recomputed": 0.8125,
+      "reported": null
+    },
+    {
+      "model": "BiLSTM_Attention",
+      "seed": 123,
+      "best_epoch": 40,
+      "test_acc_recomputed": 0.8308823529411765,
+      "reported": 0.8309
+    },
+    {
+      "model": "Hierarchical_MLP",
+      "seed": 42,
+      "best_epoch": 36,
+      "test_acc_recomputed": 0.571078431372549,
+      "reported": null
+    },
+    {
+      "model": "Hierarchical_MLP",
+      "seed": 123,
+      "best_epoch": 37,
+      "test_acc_recomputed": 0.5674019607843137,
+      "reported": 0.5674
+    },
+    {
+      "model": "LSTM_Attention",
+      "seed": 42,
+      "best_epoch": 39,
+      "test_acc_recomputed": 0.8235294117647058,
+      "reported": null
+    },
+    {
+      "model": "LSTM_Attention",
+      "seed": 123,
+      "best_epoch": 36,
+      "test_acc_recomputed": 0.8345588235294118,
+      "reported": 0.8346
+    },
+    {
+      "model": "Standard_LSTM",
+      "seed": 42,
+      "best_epoch": 40,
+      "test_acc_recomputed": 0.8419117647058824,
+      "reported": null
+    },
+    {
+      "model": "Standard_LSTM",
+      "seed": 123,
+      "best_epoch": 40,
+      "test_acc_recomputed": 0.8247549019607843,
+      "reported": 0.8248
+    },
+    {
+      "model": "TCN_Kinematic",
+      "seed": 42,
+      "best_epoch": 38,
+      "test_acc_recomputed": 0.7218137254901961,
+      "reported": null
+    },
+    {
+      "model": "TCN_Kinematic",
+      "seed": 123,
+      "best_epoch": 37,
+      "test_acc_recomputed": 0.7095588235294118,
+      "reported": 0.7096
+    }
+  ],
+  "legacy_numbers_reproduce": true,
+  "legacy_ensemble": {
+    "weights_used": [
+      0.4,
+      0.3,
+      0.3
+    ],
+    "selected_on": "nothing (hard-coded in script)",
+    "members_by_validation_rank": "includes TCN (5th of 6 by validation F1) but not the 2 best validation models (LSTM_Attention, Standard_LSTM)",
+    "test_acc_best_grid_weighting": 0.8664,
+    "grid_size": 66,
+    "rank_of_used_weights_on_test": 9
+  },
+  "legacy_training_dynamics": {
+    "runs": {
+      "bilstm_attention_seed123": {
+        "epochs": 40,
+        "best_epoch": 40,
+        "final_train_acc": 0.9665,
+        "final_val_acc": 0.7915
+      },
+      "bilstm_attention_seed42": {
+        "epochs": 40,
+        "best_epoch": 38,
+        "final_train_acc": 0.9621,
+        "final_val_acc": 0.786
+      },
+      "cnn_bilstm_seed123": {
+        "epochs": 40,
+        "best_epoch": 39,
+        "final_train_acc": 0.9938,
+        "final_val_acc": 0.7657
+      },
+      "cnn_bilstm_seed42": {
+        "epochs": 40,
+        "best_epoch": 39,
+        "final_train_acc": 0.9986,
+        "final_val_acc": 0.81
+      },
+      "hierarchical_mlp_seed123": {
+        "epochs": 40,
+        "best_epoch": 37,
+        "final_train_acc": 0.9997,
+        "final_val_acc": 0.6218
+      },
+      "hierarchical_mlp_seed42": {
+        "epochs": 40,
+        "best_epoch": 36,
+        "final_train_acc": 0.9993,
+        "final_val_acc": 0.5664
+      },
+      "lstm_attention_seed123": {
+        "epochs": 40,
+        "best_epoch": 36,
+        "final_train_acc": 0.9759,
+        "final_val_acc": 0.8303
+      },
+      "lstm_attention_seed42": {
+        "epochs": 40,
+        "best_epoch": 39,
+        "final_train_acc": 0.981,
+        "final_val_acc": 0.8173
+      },
+      "standard_lstm_seed123": {
+        "epochs": 40,
+        "best_epoch": 40,
+        "final_train_acc": 0.9993,
+        "final_val_acc": 0.8284
+      },
+      "standard_lstm_seed42": {
+        "epochs": 40,
+        "best_epoch": 40,
+        "final_train_acc": 0.999,
+        "final_val_acc": 0.8321
+      },
+      "tcn_kinematic_seed123": {
+        "epochs": 40,
+        "best_epoch": 37,
+        "final_train_acc": 0.9189,
+        "final_val_acc": 0.7454
+      },
+      "tcn_kinematic_seed42": {
+        "epochs": 40,
+        "best_epoch": 38,
+        "final_train_acc": 0.9134,
+        "final_val_acc": 0.7306
+      }
+    },
+    "runs_with_best_epoch_in_last_5": 12,
+    "total_runs": 12
+  }
+}

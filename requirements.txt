@@ -1,12 +1,15 @@
-torch>=2.0.0
-torchvision
-numpy>=1.24.0
-pandas>=2.0.0
-scikit-learn>=1.3.0
-matplotlib>=3.7.0
-seaborn>=0.12.0
-tqdm>=4.65.0
-pyyaml>=6.0
-mediapipe>=0.10.0
-opencv-python>=4.8.0
-mlflow-skinny>=3.0.0
+# Phase 1 environment (tested: Windows 11, Python 3.14.2, CUDA 12.6, RTX 2050 4 GB)
+# Install CUDA PyTorch first (see README), then: pip install -r requirements.txt
+torch>=2.6            # tested 2.14.1+cu126
+numpy>=2.0            # tested 2.4.0
+pandas>=2.2           # tested 2.3.3
+scikit-learn>=1.5     # tested 1.9.0
+matplotlib>=3.9       # tested 3.11.0
+seaborn>=0.13         # tested 0.13.2 (legacy EDA scripts)
+pyyaml>=6.0           # tested 6.0.3
+tqdm>=4.65
+pytest>=8.0
+mlflow-skinny>=3.0    # optional: legacy experiment logging
+# Landmark extraction from raw videos / live webcam (Phase 2) needs mediapipe + opencv,
+# which do not yet ship wheels for Python 3.14. Use a separate Python 3.11/3.12 env:
+#   pip install mediapipe==0.10.* opencv-python

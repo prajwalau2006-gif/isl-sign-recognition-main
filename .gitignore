@@ -13,8 +13,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/lib/
+/lib64/
 parts/
 sdist/
 var/
@@ -41,7 +41,9 @@ dataset/extracted/
 *.ckpt
 *.keras
 checkpoints/
-models/
+# NOTE: anchored to the repo root. The old unanchored 'models/' rule silently
+# excluded src/models/ (all model code) from git.
+/models/
 
 # Logs & Scratch
 logs/
@@ -55,3 +57,11 @@ experiments/mlruns/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# v2 pipeline outputs that are large or regenerable
+checkpoints/v2/**/preds/
+*.pth.tmp
+*.json.tmp
+
+# MediaPipe model asset (downloaded by src/extraction/hand_landmarks.py)
+assets/

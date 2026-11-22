@@ -1,0 +1,98 @@
+{
+  "greedy_ensemble": {
+    "members": [
+      "BiLSTM_Attention_s2026",
+      "CNN_BiLSTM_Attention_s2026"
+    ],
+    "val": {
+      "accuracy": 0.9354243542435424,
+      "top5_accuracy": 0.9833948339483395,
+      "precision_macro": 0.9472010178117047,
+      "recall_macro": 0.9370229007633588,
+      "f1_macro": 0.9319065794256635,
+      "f1_weighted": 0.9318704972764014
+    },
+    "test": {
+      "accuracy": 0.9448529411764706,
+      "top5_accuracy": 0.9852941176470589,
+      "precision_macro": 0.9556797528171574,
+      "recall_macro": 0.9492911668484187,
+      "f1_macro": 0.9473384334071356,
+      "f1_weighted": 0.9424938283394165
+    }
+  },
+  "best_model_seed_ensemble": {
+    "model": "BiLSTM_Attention",
+    "seeds": 3,
+    "val": {
+      "accuracy": 0.9391143911439115,
+      "top5_accuracy": 0.985239852398524,
+      "precision_macro": 0.9504452926208651,
+      "recall_macro": 0.9427480916030534,
+      "f1_macro": 0.937068338785896,
+      "f1_weighted": 0.9347522403795466
+    },
+    "test": {
+      "accuracy": 0.9485294117647058,
+      "top5_accuracy": 0.9865196078431373,
+      "precision_macro": 0.9589876408578698,
+      "recall_macro": 0.954062159214831,
+      "f1_macro": 0.9505615038057786,
+      "f1_weighted": 0.9469600592762358
+    }
+  },
+  "models": [
+    {
+      "model": "BiLSTM_Attention",
+      "seeds": 3,
+      "params": 988678,
+      "mean_best_epoch": 33.0,
+      "val_f1_mean": 0.9204531685447715,
+      "val_acc_mean": 0.9261992619926199,
+      "test_accuracy_mean": 0.9346405228758169,
+      "test_accuracy_std": 0.003514021759412825,
+      "test_top5_accuracy_mean": 0.9808006535947712,
+      "test_top5_accuracy_std": 0.0020829328078401828,
+      "test_precision_macro_mean": 0.9443656852053799,
+      "test_precision_macro_std": 0.0014727714781497287,
+      "test_recall_macro_mean": 0.9380225372591785,
+      "test_recall_macro_std": 0.002513781000619747,
+      "test_f1_macro_mean": 0.9327297596381566,
+      "test_f1_macro_std": 0.0005951221924570505,
+      "test_f1_weighted_mean": 0.9325673577511813,
+      "test_f1_weighted_std": 0.0036077354312499966,
+      "selected_seed": 2026,
+      "selected_test_accuracy": 0.9301470588235294,
+      "selected_test_f1_macro": 0.9329053897756189,
+      "latency_ms_cpu_b1": 14.891400000002855,
+      "latency_ms_gpu_b1": 8.219167999729203,
+      "train_gap": 0.06466958405760832
+    },
+    {
+      "model": "CNN_BiLSTM_Attention",
+      "seeds": 3,
+      "params": 1799942,
+      "mean_best_epoch": 38.0,
+      "val_f1_mean": 0.9137434872167697,
+      "val_acc_mean": 0.922509225092251,
+      "test_accuracy_mean": 0.9268790849673203,
+      "test_accuracy_std": 0.006354717804781094,
+      "test_top5_accuracy_mean": 0.9799836601307189,
+      "test_top5_accuracy_std": 0.0041658656156803656,
+      "test_precision_macro_mean": 0.9344783715012722,
+      "test_precision_macro_std": 0.012068464241631513,
+      "test_recall_macro_mean": 0.9280867563310311,
+      "test_recall_macro_std": 0.009310643935581071,
+      "test_f1_macro_mean": 0.9219322309016965,
+      "test_f1_macro_std": 0.011337877848313024,
+      "test_f1_weighted_mean": 0.9239305719697876,
+      "test_f1_weighted_std": 0.007500459388225417,
+      "selected_seed": 2026,
+      "selected_test_accuracy": 0.9313725490196079,
+      "selected_test_f1_macro": 0.9277546456935769,
+      "latency_ms_cpu_b1": 19.76289833304084,
+      "latency_ms_gpu_b1": 10.227006666827947,
+      "train_gap": 0.07254600414386751
+    }
+  ]
+}

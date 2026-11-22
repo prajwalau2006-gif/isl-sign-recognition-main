@@ -1,0 +1,196 @@
+=== experiment ablation_A0_legacy | device cuda | features legacy374 | aug False | gap-fill False | train 2899 val 542 (test 816 untouched)
+--- train BiLSTM_Attention seed 42
+  [BiLSTM_Attention s42] ep   1 | train   0.6% loss 5.664 | val acc   0.9% f1 0.0003 loss 5.257 *
+  [BiLSTM_Attention s42] ep   6 | train  17.5% loss 3.911 | val acc  21.2% f1 0.1571 loss 3.830 *
+  [BiLSTM_Attention s42] ep   7 | train  23.0% loss 3.648 | val acc  24.7% f1 0.1977 loss 3.708 *
+  [BiLSTM_Attention s42] ep   8 | train  29.0% loss 3.409 | val acc  30.6% f1 0.2432 loss 3.475 *
+  [BiLSTM_Attention s42] ep   9 | train  37.0% loss 3.139 | val acc  34.7% f1 0.2797 loss 3.218 *
+  [BiLSTM_Attention s42] ep  10 | train  44.3% loss 2.863 | val acc  38.4% f1 0.3150 loss 3.031 *
+  [BiLSTM_Attention s42] ep  11 | train  50.3% loss 2.647 | val acc  43.0% f1 0.3804 loss 2.931 *
+  [BiLSTM_Attention s42] ep  12 | train  54.2% loss 2.470 | val acc  50.0% f1 0.4418 loss 2.723 *
+  [BiLSTM_Attention s42] ep  13 | train  60.1% loss 2.307 | val acc  48.5% f1 0.4369 loss 2.629 *
+  [BiLSTM_Attention s42] ep  14 | train  64.3% loss 2.177 | val acc  49.8% f1 0.4500 loss 2.587 *
+  [BiLSTM_Attention s42] ep  15 | train  68.1% loss 2.053 | val acc  54.8% f1 0.5136 loss 2.478 *
+  [BiLSTM_Attention s42] ep  16 | train  72.1% loss 1.940 | val acc  53.3% f1 0.4769 loss 2.468 *
+  [BiLSTM_Attention s42] ep  17 | train  75.8% loss 1.841 | val acc  54.1% f1 0.4964 loss 2.403 *
+  [BiLSTM_Attention s42] ep  18 | train  78.9% loss 1.755 | val acc  62.2% f1 0.5730 loss 2.219 *
+  [BiLSTM_Attention s42] ep  20 | train  83.9% loss 1.608 | val acc  64.0% f1 0.6080 loss 2.162 *
+  [BiLSTM_Attention s42] ep  21 | train  85.7% loss 1.554 | val acc  68.6% f1 0.6569 loss 2.085 *
+  [BiLSTM_Attention s42] ep  22 | train  87.6% loss 1.499 | val acc  66.6% f1 0.6314 loss 2.083 *
+  [BiLSTM_Attention s42] ep  23 | train  89.6% loss 1.449 | val acc  67.0% f1 0.6444 loss 2.041 *
+  [BiLSTM_Attention s42] ep  24 | train  90.6% loss 1.421 | val acc  70.5% f1 0.6762 loss 2.014 *
+  [BiLSTM_Attention s42] ep  25 | train  91.7% loss 1.379 | val acc  71.0% f1 0.6921 loss 1.976 *
+  [BiLSTM_Attention s42] ep  27 | train  93.9% loss 1.313 | val acc  71.2% f1 0.6798 loss 1.960 *
+  [BiLSTM_Attention s42] ep  28 | train  94.0% loss 1.295 | val acc  71.6% f1 0.6966 loss 1.940 *
+  [BiLSTM_Attention s42] ep  29 | train  95.9% loss 1.274 | val acc  73.4% f1 0.7132 loss 1.923 *
+  [BiLSTM_Attention s42] ep  30 | train  96.0% loss 1.243 | val acc  74.4% f1 0.7299 loss 1.900 *
+  [BiLSTM_Attention s42] ep  31 | train  96.6% loss 1.237 | val acc  73.2% f1 0.7099 loss 1.894 *
+  [BiLSTM_Attention s42] ep  32 | train  96.8% loss 1.225 | val acc  73.2% f1 0.7070 loss 1.866 *
+  [BiLSTM_Attention s42] ep  33 | train  97.5% loss 1.212 | val acc  73.1% f1 0.7048 loss 1.858 *
+  [BiLSTM_Attention s42] ep  34 | train  96.9% loss 1.207 | val acc  73.6% f1 0.7154 loss 1.857 *
+  [BiLSTM_Attention s42] ep  35 | train  97.4% loss 1.193 | val acc  74.0% f1 0.7210 loss 1.850 *
+  [BiLSTM_Attention s42] ep  36 | train  98.0% loss 1.187 | val acc  74.5% f1 0.7265 loss 1.842 *
+  [BiLSTM_Attention s42] ep  37 | train  97.8% loss 1.182 | val acc  74.5% f1 0.7242 loss 1.836 *
+  [BiLSTM_Attention s42] ep  39 | train  98.2% loss 1.175 | val acc  74.2% f1 0.7231 loss 1.833 *
+  [BiLSTM_Attention s42] ep  40 | train  98.1% loss 1.174 | val acc  74.5% f1 0.7265 loss 1.830 *
+--- done BiLSTM_Attention s42: best ep 40/40 val acc 74.54% f1 0.7265 (27s, 987,910 params)
+--- train BiLSTM_Attention seed 123
+  [BiLSTM_Attention s123] ep   1 | train   0.7% loss 5.683 | val acc   0.7% f1 0.0006 loss 5.314 *
+  [BiLSTM_Attention s123] ep   6 | train  16.1% loss 3.953 | val acc  17.3% f1 0.1151 loss 3.908 *
+  [BiLSTM_Attention s123] ep   7 | train  20.8% loss 3.712 | val acc  21.2% f1 0.1602 loss 3.748 *
+  [BiLSTM_Attention s123] ep   8 | train  27.0% loss 3.465 | val acc  25.1% f1 0.2047 loss 3.629 *
+  [BiLSTM_Attention s123] ep   9 | train  32.7% loss 3.263 | val acc  27.7% f1 0.2270 loss 3.414 *
+  [BiLSTM_Attention s123] ep  10 | train  39.1% loss 3.022 | val acc  34.3% f1 0.2979 loss 3.218 *
+  [BiLSTM_Attention s123] ep  11 | train  46.2% loss 2.794 | val acc  37.8% f1 0.3163 loss 3.038 *
+  [BiLSTM_Attention s123] ep  12 | train  50.5% loss 2.618 | val acc  42.1% f1 0.3621 loss 2.943 *
+  [BiLSTM_Attention s123] ep  13 | train  56.0% loss 2.428 | val acc  45.8% f1 0.4021 loss 2.758 *
+  [BiLSTM_Attention s123] ep  14 | train  61.7% loss 2.273 | val acc  48.7% f1 0.4495 loss 2.649 *
+  [BiLSTM_Attention s123] ep  15 | train  66.9% loss 2.122 | val acc  49.6% f1 0.4470 loss 2.531 *
+  [BiLSTM_Attention s123] ep  16 | train  69.7% loss 2.024 | val acc  52.8% f1 0.4818 loss 2.504 *
+  [BiLSTM_Attention s123] ep  17 | train  74.1% loss 1.920 | val acc  54.8% f1 0.5063 loss 2.442 *
+  [BiLSTM_Attention s123] ep  18 | train  77.4% loss 1.834 | val acc  58.5% f1 0.5400 loss 2.366 *
+  [BiLSTM_Attention s123] ep  19 | train  79.6% loss 1.750 | val acc  58.1% f1 0.5400 loss 2.333 *
+  [BiLSTM_Attention s123] ep  20 | train  81.0% loss 1.674 | val acc  59.8% f1 0.5608 loss 2.255 *
+  [BiLSTM_Attention s123] ep  21 | train  83.9% loss 1.631 | val acc  61.6% f1 0.5845 loss 2.226 *
+  [BiLSTM_Attention s123] ep  22 | train  85.4% loss 1.563 | val acc  64.0% f1 0.6100 loss 2.178 *
+  [BiLSTM_Attention s123] ep  23 | train  86.5% loss 1.527 | val acc  64.2% f1 0.6030 loss 2.138 *
+  [BiLSTM_Attention s123] ep  24 | train  88.7% loss 1.476 | val acc  67.5% f1 0.6355 loss 2.111 *
+  [BiLSTM_Attention s123] ep  25 | train  90.6% loss 1.431 | val acc  66.1% f1 0.6282 loss 2.093 *
+  [BiLSTM_Attention s123] ep  26 | train  91.8% loss 1.401 | val acc  66.6% f1 0.6410 loss 2.064 *
+  [BiLSTM_Attention s123] ep  27 | train  92.3% loss 1.371 | val acc  68.3% f1 0.6582 loss 2.056 *
+  [BiLSTM_Attention s123] ep  28 | train  93.4% loss 1.340 | val acc  67.7% f1 0.6467 loss 2.046 *
+  [BiLSTM_Attention s123] ep  29 | train  94.7% loss 1.311 | val acc  69.6% f1 0.6691 loss 2.009 *
+  [BiLSTM_Attention s123] ep  30 | train  94.9% loss 1.300 | val acc  70.8% f1 0.6813 loss 1.992 *
+  [BiLSTM_Attention s123] ep  31 | train  95.0% loss 1.278 | val acc  69.6% f1 0.6674 loss 1.972 *
+  [BiLSTM_Attention s123] ep  33 | train  96.1% loss 1.254 | val acc  71.6% f1 0.6895 loss 1.957 *
+  [BiLSTM_Attention s123] ep  34 | train  96.9% loss 1.238 | val acc  70.3% f1 0.6766 loss 1.951 *
+  [BiLSTM_Attention s123] ep  36 | train  97.4% loss 1.223 | val acc  70.1% f1 0.6773 loss 1.948 *
+  [BiLSTM_Attention s123] ep  37 | train  97.2% loss 1.221 | val acc  71.0% f1 0.6839 loss 1.944 *
+  [BiLSTM_Attention s123] ep  38 | train  97.5% loss 1.216 | val acc  70.7% f1 0.6801 loss 1.943 *
+  [BiLSTM_Attention s123] ep  39 | train  97.3% loss 1.217 | val acc  70.3% f1 0.6762 loss 1.940 *
+  [BiLSTM_Attention s123] ep  40 | train  97.3% loss 1.219 | val acc  70.3% f1 0.6760 loss 1.939 *
+--- done BiLSTM_Attention s123: best ep 40/40 val acc 70.30% f1 0.6760 (26s, 987,910 params)
+--- train BiLSTM_Attention seed 2026
+  [BiLSTM_Attention s2026] ep   1 | train   0.6% loss 5.688 | val acc   0.2% f1 0.0001 loss 5.281 *
+  [BiLSTM_Attention s2026] ep   6 | train  17.1% loss 3.895 | val acc  16.1% f1 0.1056 loss 3.947 *
+  [BiLSTM_Attention s2026] ep   7 | train  22.8% loss 3.617 | val acc  22.5% f1 0.1637 loss 3.637 *
+  [BiLSTM_Attention s2026] ep   8 | train  30.2% loss 3.354 | val acc  27.5% f1 0.2120 loss 3.391 *
+  [BiLSTM_Attention s2026] ep   9 | train  36.9% loss 3.064 | val acc  33.6% f1 0.2687 loss 3.181 *
+  [BiLSTM_Attention s2026] ep  10 | train  44.5% loss 2.808 | val acc  40.8% f1 0.3496 loss 2.953 *
+  [BiLSTM_Attention s2026] ep  11 | train  50.6% loss 2.608 | val acc  44.1% f1 0.3895 loss 2.871 *
+  [BiLSTM_Attention s2026] ep  12 | train  56.0% loss 2.429 | val acc  47.0% f1 0.4182 loss 2.732 *
+  [BiLSTM_Attention s2026] ep  13 | train  61.8% loss 2.266 | val acc  50.9% f1 0.4689 loss 2.569 *
+  [BiLSTM_Attention s2026] ep  14 | train  65.6% loss 2.149 | val acc  53.7% f1 0.5017 loss 2.457 *
+  [BiLSTM_Attention s2026] ep  15 | train  70.4% loss 2.012 | val acc  55.0% f1 0.5066 loss 2.433 *
+  [BiLSTM_Attention s2026] ep  16 | train  72.6% loss 1.924 | val acc  57.6% f1 0.5476 loss 2.370 *
+  [BiLSTM_Attention s2026] ep  17 | train  76.6% loss 1.815 | val acc  62.0% f1 0.5787 loss 2.243 *
+  [BiLSTM_Attention s2026] ep  18 | train  79.3% loss 1.742 | val acc  63.5% f1 0.6100 loss 2.187 *
+  [BiLSTM_Attention s2026] ep  19 | train  81.9% loss 1.667 | val acc  64.6% f1 0.6152 loss 2.114 *
+  [BiLSTM_Attention s2026] ep  20 | train  83.2% loss 1.607 | val acc  64.6% f1 0.6077 loss 2.140
+  [BiLSTM_Attention s2026] ep  21 | train  85.4% loss 1.549 | val acc  66.8% f1 0.6353 loss 2.052 *
+  [BiLSTM_Attention s2026] ep  22 | train  88.0% loss 1.505 | val acc  69.0% f1 0.6612 loss 2.020 *
+  [BiLSTM_Attention s2026] ep  24 | train  90.4% loss 1.410 | val acc  69.6% f1 0.6767 loss 1.940 *
+  [BiLSTM_Attention s2026] ep  25 | train  91.7% loss 1.375 | val acc  69.4% f1 0.6632 loss 1.939 *
+  [BiLSTM_Attention s2026] ep  26 | train  93.0% loss 1.344 | val acc  70.7% f1 0.6749 loss 1.938 *
+  [BiLSTM_Attention s2026] ep  27 | train  93.6% loss 1.324 | val acc  71.6% f1 0.6898 loss 1.923 *
+  [BiLSTM_Attention s2026] ep  28 | train  94.2% loss 1.297 | val acc  73.1% f1 0.7055 loss 1.891 *
+  [BiLSTM_Attention s2026] ep  30 | train  95.4% loss 1.263 | val acc  73.8% f1 0.7129 loss 1.859 *
+  [BiLSTM_Attention s2026] ep  31 | train  96.1% loss 1.240 | val acc  73.4% f1 0.7062 loss 1.852 *
+  [BiLSTM_Attention s2026] ep  32 | train  96.2% loss 1.234 | val acc  73.2% f1 0.6989 loss 1.841 *
+  [BiLSTM_Attention s2026] ep  33 | train  96.9% loss 1.214 | val acc  72.5% f1 0.6947 loss 1.838 *
+  [BiLSTM_Attention s2026] ep  34 | train  97.4% loss 1.203 | val acc  74.7% f1 0.7131 loss 1.814 *
+  [BiLSTM_Attention s2026] ep  35 | train  97.6% loss 1.197 | val acc  74.7% f1 0.7170 loss 1.811 *
+  [BiLSTM_Attention s2026] ep  36 | train  97.5% loss 1.193 | val acc  74.0% f1 0.7103 loss 1.811 *
+  [BiLSTM_Attention s2026] ep  37 | train  98.1% loss 1.183 | val acc  74.2% f1 0.7149 loss 1.806 *
+  [BiLSTM_Attention s2026] ep  38 | train  98.1% loss 1.183 | val acc  73.6% f1 0.7104 loss 1.804 *
+  [BiLSTM_Attention s2026] ep  39 | train  98.2% loss 1.184 | val acc  74.4% f1 0.7150 loss 1.799 *
+  [BiLSTM_Attention s2026] ep  40 | train  98.1% loss 1.178 | val acc  74.4% f1 0.7146 loss 1.798 *
+--- done BiLSTM_Attention s2026: best ep 40/40 val acc 74.35% f1 0.7146 (29s, 987,910 params)
+--- train CNN_BiLSTM_Attention seed 42
+  [CNN_BiLSTM_Attention s42] ep   1 | train   1.2% loss 5.461 | val acc   3.7% f1 0.0126 loss 5.000 *
+  [CNN_BiLSTM_Attention s42] ep   6 | train  31.4% loss 3.276 | val acc  24.5% f1 0.1907 loss 3.476 *
+  [CNN_BiLSTM_Attention s42] ep   7 | train  41.6% loss 2.914 | val acc  33.0% f1 0.2869 loss 3.298 *
+  [CNN_BiLSTM_Attention s42] ep   8 | train  52.0% loss 2.582 | val acc  44.6% f1 0.3948 loss 2.827 *
+  [CNN_BiLSTM_Attention s42] ep   9 | train  61.0% loss 2.286 | val acc  48.0% f1 0.4260 loss 2.652 *
+  [CNN_BiLSTM_Attention s42] ep  10 | train  67.3% loss 2.064 | val acc  49.3% f1 0.4560 loss 2.634 *
+  [CNN_BiLSTM_Attention s42] ep  11 | train  72.7% loss 1.911 | val acc  61.4% f1 0.5752 loss 2.229 *
+  [CNN_BiLSTM_Attention s42] ep  12 | train  78.3% loss 1.752 | val acc  60.3% f1 0.5655 loss 2.227 *
+  [CNN_BiLSTM_Attention s42] ep  15 | train  87.0% loss 1.482 | val acc  67.2% f1 0.6316 loss 2.074 *
+  [CNN_BiLSTM_Attention s42] ep  16 | train  90.6% loss 1.377 | val acc  67.7% f1 0.6349 loss 2.041 *
+  [CNN_BiLSTM_Attention s42] ep  17 | train  94.3% loss 1.306 | val acc  68.5% f1 0.6515 loss 2.006 *
+  [CNN_BiLSTM_Attention s42] ep  20 | train  96.1% loss 1.216 | val acc  76.6% f1 0.7400 loss 1.799 *
+  [CNN_BiLSTM_Attention s42] ep  22 | train  97.3% loss 1.162 | val acc  78.4% f1 0.7559 loss 1.731 *
+  [CNN_BiLSTM_Attention s42] ep  23 | train  98.0% loss 1.138 | val acc  79.5% f1 0.7672 loss 1.720 *
+  [CNN_BiLSTM_Attention s42] ep  24 | train  98.4% loss 1.122 | val acc  81.4% f1 0.7855 loss 1.631 *
+  [CNN_BiLSTM_Attention s42] ep  28 | train  99.4% loss 1.069 | val acc  81.9% f1 0.7960 loss 1.613 *
+  [CNN_BiLSTM_Attention s42] ep  29 | train  99.4% loss 1.065 | val acc  82.8% f1 0.8000 loss 1.596 *
+  [CNN_BiLSTM_Attention s42] ep  30 | train  99.7% loss 1.057 | val acc  82.7% f1 0.7975 loss 1.591 *
+  [CNN_BiLSTM_Attention s42] ep  31 | train  99.7% loss 1.051 | val acc  82.5% f1 0.7996 loss 1.589 *
+  [CNN_BiLSTM_Attention s42] ep  34 | train  99.9% loss 1.045 | val acc  83.8% f1 0.8119 loss 1.576 *
+  [CNN_BiLSTM_Attention s42] ep  35 | train  99.9% loss 1.037 | val acc  84.3% f1 0.8180 loss 1.569 *
+  [CNN_BiLSTM_Attention s42] ep  36 | train  99.7% loss 1.036 | val acc  84.3% f1 0.8196 loss 1.567 *
+  [CNN_BiLSTM_Attention s42] ep  39 | train  99.8% loss 1.036 | val acc  84.3% f1 0.8177 loss 1.567 *
+  [CNN_BiLSTM_Attention s42] ep  40 | train  99.9% loss 1.033 | val acc  83.8% f1 0.8129 loss 1.568
+--- done CNN_BiLSTM_Attention s42: best ep 39/40 val acc 84.32% f1 0.8177 (45s, 1,795,334 params)
+--- train CNN_BiLSTM_Attention seed 123
+  [CNN_BiLSTM_Attention s123] ep   1 | train   1.4% loss 5.421 | val acc   3.1% f1 0.0091 loss 5.001 *
+  [CNN_BiLSTM_Attention s123] ep   6 | train  31.6% loss 3.266 | val acc  29.3% f1 0.2224 loss 3.428 *
+  [CNN_BiLSTM_Attention s123] ep   7 | train  41.2% loss 2.922 | val acc  33.6% f1 0.2693 loss 3.179 *
+  [CNN_BiLSTM_Attention s123] ep   8 | train  51.3% loss 2.608 | val acc  44.1% f1 0.3849 loss 2.810 *
+  [CNN_BiLSTM_Attention s123] ep  10 | train  66.5% loss 2.099 | val acc  53.9% f1 0.4898 loss 2.531 *
+  [CNN_BiLSTM_Attention s123] ep  11 | train  71.7% loss 1.925 | val acc  57.7% f1 0.5330 loss 2.311 *
+  [CNN_BiLSTM_Attention s123] ep  12 | train  78.3% loss 1.772 | val acc  59.6% f1 0.5587 loss 2.228 *
+  [CNN_BiLSTM_Attention s123] ep  13 | train  81.6% loss 1.646 | val acc  66.8% f1 0.6300 loss 2.021 *
+  [CNN_BiLSTM_Attention s123] ep  17 | train  92.0% loss 1.350 | val acc  71.4% f1 0.6725 loss 1.925 *
+  [CNN_BiLSTM_Attention s123] ep  19 | train  94.8% loss 1.251 | val acc  77.3% f1 0.7515 loss 1.771 *
+  [CNN_BiLSTM_Attention s123] ep  20 | train  95.5% loss 1.228 | val acc  75.3% f1 0.7253 loss 1.776
+  [CNN_BiLSTM_Attention s123] ep  23 | train  97.2% loss 1.154 | val acc  79.7% f1 0.7769 loss 1.702 *
+  [CNN_BiLSTM_Attention s123] ep  24 | train  97.8% loss 1.140 | val acc  78.4% f1 0.7539 loss 1.686 *
+  [CNN_BiLSTM_Attention s123] ep  25 | train  98.9% loss 1.117 | val acc  80.3% f1 0.7808 loss 1.648 *
+  [CNN_BiLSTM_Attention s123] ep  27 | train  99.0% loss 1.092 | val acc  80.8% f1 0.7887 loss 1.622 *
+  [CNN_BiLSTM_Attention s123] ep  29 | train  99.4% loss 1.076 | val acc  82.1% f1 0.8017 loss 1.616 *
+  [CNN_BiLSTM_Attention s123] ep  30 | train  99.3% loss 1.070 | val acc  82.1% f1 0.8043 loss 1.611 *
+  [CNN_BiLSTM_Attention s123] ep  31 | train  99.8% loss 1.058 | val acc  82.5% f1 0.8083 loss 1.601 *
+  [CNN_BiLSTM_Attention s123] ep  32 | train  99.8% loss 1.056 | val acc  81.7% f1 0.8041 loss 1.587 *
+  [CNN_BiLSTM_Attention s123] ep  33 | train  99.7% loss 1.052 | val acc  81.9% f1 0.8032 loss 1.585 *
+  [CNN_BiLSTM_Attention s123] ep  36 | train  99.8% loss 1.043 | val acc  83.0% f1 0.8176 loss 1.577 *
+  [CNN_BiLSTM_Attention s123] ep  37 | train  99.9% loss 1.043 | val acc  83.4% f1 0.8206 loss 1.571 *
+  [CNN_BiLSTM_Attention s123] ep  40 | train  99.8% loss 1.043 | val acc  83.0% f1 0.8155 loss 1.576
+--- done CNN_BiLSTM_Attention s123: best ep 37/40 val acc 83.39% f1 0.8206 (46s, 1,795,334 params)
+--- train CNN_BiLSTM_Attention seed 2026
+  [CNN_BiLSTM_Attention s2026] ep   1 | train   1.0% loss 5.439 | val acc   3.9% f1 0.0124 loss 4.965 *
+  [CNN_BiLSTM_Attention s2026] ep   6 | train  32.5% loss 3.196 | val acc  30.6% f1 0.2493 loss 3.294 *
+  [CNN_BiLSTM_Attention s2026] ep   7 | train  42.9% loss 2.840 | val acc  43.0% f1 0.3581 loss 2.862 *
+  [CNN_BiLSTM_Attention s2026] ep   8 | train  51.4% loss 2.545 | val acc  45.2% f1 0.3844 loss 2.786 *
+  [CNN_BiLSTM_Attention s2026] ep   9 | train  59.6% loss 2.293 | val acc  47.4% f1 0.4148 loss 2.733 *
+  [CNN_BiLSTM_Attention s2026] ep  10 | train  67.1% loss 2.067 | val acc  55.0% f1 0.5071 loss 2.412 *
+  [CNN_BiLSTM_Attention s2026] ep  12 | train  77.9% loss 1.776 | val acc  57.9% f1 0.5375 loss 2.349 *
+  [CNN_BiLSTM_Attention s2026] ep  13 | train  82.0% loss 1.643 | val acc  66.1% f1 0.6258 loss 2.119 *
+  [CNN_BiLSTM_Attention s2026] ep  15 | train  87.5% loss 1.482 | val acc  69.2% f1 0.6552 loss 2.047 *
+  [CNN_BiLSTM_Attention s2026] ep  18 | train  92.6% loss 1.327 | val acc  69.7% f1 0.6550 loss 1.979 *
+  [CNN_BiLSTM_Attention s2026] ep  19 | train  94.4% loss 1.271 | val acc  69.9% f1 0.6690 loss 1.944 *
+  [CNN_BiLSTM_Attention s2026] ep  20 | train  95.6% loss 1.226 | val acc  78.6% f1 0.7661 loss 1.747 *
+  [CNN_BiLSTM_Attention s2026] ep  21 | train  95.8% loss 1.215 | val acc  77.3% f1 0.7534 loss 1.738 *
+  [CNN_BiLSTM_Attention s2026] ep  23 | train  97.2% loss 1.164 | val acc  78.4% f1 0.7593 loss 1.713 *
+  [CNN_BiLSTM_Attention s2026] ep  24 | train  98.0% loss 1.135 | val acc  80.8% f1 0.7844 loss 1.653 *
+  [CNN_BiLSTM_Attention s2026] ep  26 | train  98.8% loss 1.108 | val acc  81.2% f1 0.7824 loss 1.643 *
+  [CNN_BiLSTM_Attention s2026] ep  27 | train  99.1% loss 1.092 | val acc  81.9% f1 0.7934 loss 1.620 *
+  [CNN_BiLSTM_Attention s2026] ep  30 | train  99.6% loss 1.068 | val acc  81.0% f1 0.7865 loss 1.641
+  [CNN_BiLSTM_Attention s2026] ep  31 | train  99.5% loss 1.060 | val acc  81.5% f1 0.7859 loss 1.592 *
+  [CNN_BiLSTM_Attention s2026] ep  33 | train  99.8% loss 1.053 | val acc  81.9% f1 0.7961 loss 1.589 *
+  [CNN_BiLSTM_Attention s2026] ep  34 | train  99.7% loss 1.052 | val acc  83.0% f1 0.8087 loss 1.578 *
+  [CNN_BiLSTM_Attention s2026] ep  35 | train  99.7% loss 1.047 | val acc  82.7% f1 0.8026 loss 1.576 *
+  [CNN_BiLSTM_Attention s2026] ep  36 | train  99.8% loss 1.043 | val acc  82.1% f1 0.7950 loss 1.575 *
+  [CNN_BiLSTM_Attention s2026] ep  37 | train  99.9% loss 1.041 | val acc  82.3% f1 0.7973 loss 1.570 *
+  [CNN_BiLSTM_Attention s2026] ep  38 | train  99.9% loss 1.046 | val acc  82.7% f1 0.8044 loss 1.566 *
+  [CNN_BiLSTM_Attention s2026] ep  40 | train  99.9% loss 1.038 | val acc  82.8% f1 0.8051 loss 1.570
+--- done CNN_BiLSTM_Attention s2026: best ep 38/40 val acc 82.66% f1 0.8044 (45s, 1,795,334 params)
+=== all requested runs complete
+=== experiment ablation_A0_legacy | device cuda | features legacy374 | aug False | gap-fill False | train 2899 val 542 (test 816 untouched)
+skip BiLSTM_Attention s42 (already done)
+skip BiLSTM_Attention s123 (already done)
+skip BiLSTM_Attention s2026 (already done)
+skip CNN_BiLSTM_Attention s42 (already done)
+skip CNN_BiLSTM_Attention s123 (already done)
+skip CNN_BiLSTM_Attention s2026 (already done)
+=== all requested runs complete

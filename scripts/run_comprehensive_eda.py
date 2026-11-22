@@ -21,7 +21,7 @@ def run_comprehensive_eda():
     print("RUNNING COMPREHENSIVE EDA AND STATISTICAL AUDIT ON REAL DATA")
     print("=" * 80)
 
-    workspace = r"D:\G Cache\My Drive\ISL_Antigravity_Workspace"
+    workspace = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     manifest_path = os.path.join(workspace, "data", "manifests", "canonical_manifest.csv")
     feat_path = os.path.join(workspace, "data", "features_48_kinematic_374.npy")
     plot_dir = os.path.join(workspace, "reports", "plots")

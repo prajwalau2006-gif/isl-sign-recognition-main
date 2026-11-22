@@ -1,0 +1,16 @@
+category,accuracy,test_videos
+Home,0.8395061728395061,81
+Clothes,0.85,40
+Seasons,0.9444444444444444,18
+Means_of_Transportation,0.9444444444444444,36
+Greetings,0.9512195121951219,41
+Colours,0.9545454545454546,44
+Adjectives,0.9594594594594594,148
+Pronouns,0.96875,32
+People,0.9702970297029703,101
+Society,0.9710144927536232,69
+Animals,1.0,32
+Electronics,1.0,30
+Days_and_Time,1.0,22
+Jobs,1.0,48
+Places,1.0,74

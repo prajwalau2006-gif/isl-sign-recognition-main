@@ -1,0 +1,25 @@
+=== experiment exitprobe | device cuda | features v2 | aug True | gap-fill True | train 2899 val 542 (test 816 untouched)
+--- train BiLSTM seed 42
+  [BiLSTM s42] ep   1 | train   0.9% loss 5.654 | val acc   4.4% f1 0.0181 loss 5.193 *
+--- done BiLSTM s42: best ep 2/2 val acc 18.08% f1 0.1067 (4s, 1,023,238 params)
+=== all requested runs complete
+=== experiment exitprobe | device cuda | features v2 | aug True | gap-fill True | train 2899 val 542 (test 816 untouched)
+--- train BiLSTM seed 42
+  [BiLSTM s42] ep   1 | train   0.9% loss 5.654 | val acc   4.4% f1 0.0181 loss 5.193 *
+--- done BiLSTM s42: best ep 2/2 val acc 18.08% f1 0.1067 (4s, 1,023,238 params)
+=== all requested runs complete
+=== experiment exitprobe | device cuda | features v2 | aug True | gap-fill True | train 2899 val 542 (test 816 untouched)
+--- train BiLSTM seed 42
+  [BiLSTM s42] ep   1 | train   0.9% loss 5.654 | val acc   4.4% f1 0.0181 loss 5.193 *
+--- done BiLSTM s42: best ep 2/2 val acc 18.08% f1 0.1067 (4s, 1,023,238 params)
+=== all requested runs complete
+=== experiment exitprobe | device cuda | features v2 | aug True | gap-fill True | train 2899 val 542 (test 816 untouched)
+--- train BiLSTM seed 42
+  [BiLSTM s42] ep   1 | train   0.9% loss 5.654 | val acc   4.4% f1 0.0181 loss 5.193 *
+--- done BiLSTM s42: best ep 2/2 val acc 18.08% f1 0.1067 (3s, 1,023,238 params)
+=== all requested runs complete
+=== experiment exitprobe | device cuda | features v2 | aug True | gap-fill True | train 2899 val 542 (test 816 untouched)
+--- train BiLSTM seed 42
+  [BiLSTM s42] ep   1 | train   0.9% loss 5.654 | val acc   4.4% f1 0.0181 loss 5.193 *
+--- done BiLSTM s42: best ep 2/2 val acc 18.08% f1 0.1067 (4s, 1,023,238 params)
+=== all requested runs complete

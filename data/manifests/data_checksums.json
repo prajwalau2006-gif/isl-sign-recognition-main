@@ -1,0 +1,18 @@
+{
+  "features_48_flattened.npy": {
+    "sha256": "15cb9fb418a2681fd3b606e4aa903c22df3bc34452e5f06f98d9119a696799af",
+    "bytes": 104620160
+  },
+  "features_48_kinematic_374.npy": {
+    "sha256": "780bb99c6ce11c80d358a67a04d3cca2195efc48e1565be8039f7a75037de432",
+    "bytes": 305686784
+  },
+  "manifests/canonical_manifest.csv": {
+    "sha256": "aad948b0be39e801a1d49d1c6ef31068650fa2e1e69e98e9de51cd5baa6f2293",
+    "bytes": 720041
+  },
+  "manifests/split_v2.csv": {
+    "sha256": "8517e004799a32b4974c27139d4510015f0e4d47e2d5303ca89af717503b5d48",
+    "bytes": 74742
+  }
+}
