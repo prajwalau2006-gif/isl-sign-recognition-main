@@ -1,0 +1,24 @@
+{
+  "experiment": "v3_main",
+  "finished": "2026-11-23 20:19:30",
+  "runs": [
+    "BiLSTM_Attention_s123.json",
+    "BiLSTM_Attention_s2026.json",
+    "BiLSTM_Attention_s42.json",
+    "CNN_BiLSTM_Attention_s123.json",
+    "CNN_BiLSTM_Attention_s2026.json",
+    "CNN_BiLSTM_Attention_s42.json",
+    "CNN_LSTM_s123.json",
+    "CNN_LSTM_s2026.json",
+    "CNN_LSTM_s42.json",
+    "CNN_s123.json",
+    "CNN_s2026.json",
+    "CNN_s42.json",
+    "LSTM_s123.json",
+    "LSTM_s2026.json",
+    "LSTM_s42.json",
+    "MLP_s123.json",
+    "MLP_s2026.json",
+    "MLP_s42.json"
+  ]
+}

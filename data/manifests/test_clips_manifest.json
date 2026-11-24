@@ -1,0 +1,972 @@
+{
+  "sources": {
+    "emergency": {
+      "title": "A Video Dataset of the Hand Gestures of Indian Sign Language Words used in Emergency Situations",
+      "doi": "10.17632/2vfdm42337.1",
+      "licence": "CC BY 4.0"
+    },
+    "islvt": {
+      "title": "Indian Sign Language Video and Text dataset for sentences (ISLVT)",
+      "doi": "10.17632/98mzk82wbb.1",
+      "licence": "CC BY 4.0"
+    }
+  },
+  "files": [
+    {
+      "dataset": "emergency",
+      "filename": "accident_Cropped.zip",
+      "size": 90127673,
+      "url": "https://data.mendeley.com/public-files/datasets/2vfdm42337/files/23732108-bb23-4f4c-b948-1c5e56f0c79b/file_downloaded",
+      "sha256": "5ac67da78123a8db294507c202847ddbf65bdd3d37ef5cb3f80d0c7846223917"
+    },
+    {
+      "dataset": "emergency",
+      "filename": "call_Cropped.zip",
+      "size": 93051230,
+      "url": "https://data.mendeley.com/public-files/datasets/2vfdm42337/files/ac130684-f8bd-48ac-ae9b-aefec5a178d9/file_downloaded",
+      "sha256": "ab9acb57aaa719d7349759f10957363a548b6ab8cb470e863974e3f7492575f3"
+    },
+    {
+      "dataset": "emergency",
+      "filename": "doctor_Cropped.zip",
+      "size": 123141753,
+      "url": "https://data.mendeley.com/public-files/datasets/2vfdm42337/files/2e9005cc-f09d-4e45-8f6e-6b204d0ef9b4/file_downloaded",
+      "sha256": "40cd3cd3c1b6d9c555db4bf693f431a9590e0ebc491fd740489e6533c3847891"
+    },
+    {
+      "dataset": "emergency",
+      "filename": "help_Cropped.zip",
+      "size": 107687130,
+      "url": "https://data.mendeley.com/public-files/datasets/2vfdm42337/files/07b0ddbd-b1c3-4e2a-ac08-bf31afe2fd4a/file_downloaded",
+      "sha256": "7c6ab982a97b5d98c573f54d3aeb067ee4ed456ed1a8343d3d47d72e538d3d95"
+    },
+    {
+      "dataset": "emergency",
+      "filename": "hot_Cropped.zip",
+      "size": 98822566,
+      "url": "https://data.mendeley.com/public-files/datasets/2vfdm42337/files/7ee5437b-47d4-42e5-96e2-279839555abc/file_downloaded",
+      "sha256": "7b522d3749ae3614b3a219bec0a6644f817d746de91829a825024b1b87ed6c82"
+    },
+    {
+      "dataset": "emergency",
+      "filename": "lose_Cropped.zip",
+      "size": 86209037,
+      "url": "https://data.mendeley.com/public-files/datasets/2vfdm42337/files/76d55459-ebbf-4fc3-8558-460adffca442/file_downloaded",
+      "sha256": "9591664a6626fa862567fe9c11788c5710586836f3fa6690460b242e4d17843c"
+    },
+    {
+      "dataset": "emergency",
+      "filename": "pain_Cropped.zip",
+      "size": 98589613,
+      "url": "https://data.mendeley.com/public-files/datasets/2vfdm42337/files/34248c54-87f9-4612-a02f-6955c41fda67/file_downloaded",
+      "sha256": "682992aa786ea2650d406c2aaa84a4aa2824be9fd0ee5ee6e6891350740cf926"
+    },
+    {
+      "dataset": "emergency",
+      "filename": "thief_Cropped.zip",
+      "size": 91942378,
+      "url": "https://data.mendeley.com/public-files/datasets/2vfdm42337/files/94e8c96c-56a3-4425-941f-445a130809b5/file_downloaded",
+      "sha256": "8a93d2f4c681ded103d4a13282e4758f8818c846586b5c157687138092feb2f0"
+    },
+    {
+      "dataset": "emergency_raw",
+      "filename": "doctor_Raw.zip",
+      "size": 385562681,
+      "url": "https://data.mendeley.com/public-files/datasets/2vfdm42337/files/f565799d-9be7-4b0f-a456-157f7ba3a8cf/file_downloaded",
+      "sha256": "d0a4fd1bbdf5121bf31c05ee4a24611f666559151f9d4ae81f4b41493454794c"
+    },
+    {
+      "dataset": "emergency_raw",
+      "filename": "hot_Raw.zip",
+      "size": 329041356,
+      "url": "https://data.mendeley.com/public-files/datasets/2vfdm42337/files/09089ade-56d4-4890-9c37-2a7181dbcee1/file_downloaded",
+      "sha256": "2e1e9f2bf09bd472ac8394e0e0f89dc8dee80447af6677033cf1ddcbc9284446"
+    },
+    {
+      "dataset": "islvt",
+      "filename": "1 hello you how .MOV",
+      "size": 10387750,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/1a39bb2a-8098-4794-a44b-9af63bae0c37/file_downloaded",
+      "sha256": "60beabccb3c5e7ce21e4d6a710d580c9ac5a20fee93afea14b58b1b5c3f3b3ee",
+      "gloss": [
+        "hello",
+        "you",
+        "how"
+      ],
+      "known_words": [
+        "hello",
+        "you"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "10 granfather sick  (2).MOV",
+      "size": 16316566,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/6d37bbda-b341-41d8-9c94-0e47056ac5dd/file_downloaded",
+      "sha256": "e0246118e0617d34f509bc37aa17447b8e3474ee9c8f911fb447602e4031aca5",
+      "gloss": [
+        "grandfather",
+        "sick"
+      ],
+      "known_words": [
+        "grandfather",
+        "sick"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "11 grand mother market go  (2).MOV",
+      "size": 21306832,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/0f24a2d5-17fb-40d8-9677-ecc777749e1a/file_downloaded",
+      "sha256": "10d324396b93ed5649682477cbcb998d7d1f629c6c3b4b0193de76d9ad4b4448",
+      "gloss": [
+        "grandmother",
+        "market",
+        "go"
+      ],
+      "known_words": [
+        "grandmother",
+        "market"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "12 grandmother market go will  (2).MOV",
+      "size": 29608719,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/434850d0-dca4-407c-9306-919885915d00/file_downloaded",
+      "sha256": "15c546401cb742b76fbc88e2428eb0bd6323d7841fda4deed36f77b10cfb9f36",
+      "gloss": [
+        "grandmother",
+        "market",
+        "go",
+        "will"
+      ],
+      "known_words": [
+        "grandmother",
+        "market"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "13 before grand mother market go finish  (2).MOV",
+      "size": 24906098,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/f54d5521-7a21-47d2-9cc4-8ed29da078c5/file_downloaded",
+      "sha256": "1a1aa4bbcc7e032380c8f52c42bce80d083632fe6be6ee9fd0a784df71d2654d",
+      "gloss": [
+        "before",
+        "grandmother",
+        "market",
+        "go",
+        "finish"
+      ],
+      "known_words": [
+        "grandmother",
+        "market"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "14 baby cute  (2).MOV",
+      "size": 12641985,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/dfdaba6c-8d65-4dd4-ae2a-9e282e0a2e24/file_downloaded",
+      "sha256": "c66c4a44b7a222328a1a87e427b458cf8ec2457cf3524c3d1ad652b4f3f97ef3",
+      "gloss": [
+        "baby",
+        "cute"
+      ],
+      "known_words": [
+        "baby"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "16 they apply divorce  (2).MOV",
+      "size": 19596488,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/4f0bc651-d0bb-419b-bba9-708beaf70118/file_downloaded",
+      "sha256": "e4ebb1685793ad1e83f72d4f88c5b0188e1f6cc1dd59a5dc60f0eeafc3f8c464",
+      "gloss": [
+        "they",
+        "apply",
+        "divorce"
+      ],
+      "known_words": [
+        "they"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "17 we place see go which  (2).MOV",
+      "size": 22465237,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/351bb0ef-0673-437e-9c23-7e6a7091420d/file_downloaded",
+      "sha256": "fbaf1b5739bbb9a904864f6d749acb0f5697ca20023c02282c7defa7baa0e3bc",
+      "gloss": [
+        "we",
+        "place",
+        "see",
+        "go",
+        "which"
+      ],
+      "known_words": [
+        "we"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "18 i home reach very late  (2).MOV",
+      "size": 19196496,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/3777a055-d424-4a2c-bc79-15400be6a5ae/file_downloaded",
+      "sha256": "a26634ad565b031f1af337c0cc4cbeded31b7af3db3dfc2512cab76d25fffdeb",
+      "gloss": [
+        "i",
+        "home",
+        "reach",
+        "very",
+        "late"
+      ],
+      "known_words": [
+        "i"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "20 this day i inform you  (2).MOV",
+      "size": 15259776,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/28a7a596-4908-408b-9c6d-c42e72041835/file_downloaded",
+      "sha256": "efcb6f41ccfd598bd7e01d9983cc311d33f642e02377f8dd8df543e2f2f1b569",
+      "gloss": [
+        "this",
+        "day",
+        "i",
+        "inform",
+        "you"
+      ],
+      "known_words": [
+        "i",
+        "you"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "21 we night go out  (2).MOV",
+      "size": 16445835,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/178a7a9e-cd6f-49d6-8d91-a26f4d2939fb/file_downloaded",
+      "sha256": "8ff509c16286fd1588d79abb9dba2f867db1a75b958fb0a5dacb1e4f0847c637",
+      "gloss": [
+        "we",
+        "night",
+        "go",
+        "out"
+      ],
+      "known_words": [
+        "we",
+        "night"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "22 we this week holiday  (2).MOV",
+      "size": 17715979,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/460ba737-460f-4d47-8eb8-675895089787/file_downloaded",
+      "sha256": "a52a5ae95fcc27ed3956429e44172add6fc1b202f6f992e74c0fea36ba677bc3",
+      "gloss": [
+        "we",
+        "this",
+        "week",
+        "holiday"
+      ],
+      "known_words": [
+        "we",
+        "week"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "23 christmas month celebration  (2).MOV",
+      "size": 25759766,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/b6f2f0d7-113e-4a0b-a1de-3d108fe81e15/file_downloaded",
+      "sha256": "2dac1ab660a2ec9bb51d904421493584fc127b22706480632ab21b2dada7e9a5",
+      "gloss": [
+        "christmas",
+        "month",
+        "celebration"
+      ],
+      "known_words": [
+        "month"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "24 this year  feb 29 date leap not  (2).MOV",
+      "size": 30488866,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/a201f239-8ff5-451d-a92e-340d5714af0f/file_downloaded",
+      "sha256": "255550642e834b0162b15e7af97280c45a4f22eb3ebcef61a17f2a666f9d4761",
+      "gloss": [
+        "this",
+        "year",
+        "feb",
+        "29",
+        "date",
+        "leap",
+        "not"
+      ],
+      "known_words": [
+        "year"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "26 first him eat after i eat  (2).MOV",
+      "size": 23434794,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/07110c52-7c56-47a3-b54e-7f5a1df00fe5/file_downloaded",
+      "sha256": "7a2e0a619b9509c658e2b3685fdc548d04d79fcb08379ec92f8acc96360da2c1",
+      "gloss": [
+        "first",
+        "him",
+        "eat",
+        "after",
+        "i",
+        "eat"
+      ],
+      "known_words": [
+        "i"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "28 you work finish  (2).MOV",
+      "size": 14005508,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/612aceeb-0e97-4521-ac6f-e11946150a88/file_downloaded",
+      "sha256": "6b6f77b7cdc378d39384c976f4d5529da1e16c0fd50970f20640200905fbb89e",
+      "gloss": [
+        "you",
+        "work",
+        "finish"
+      ],
+      "known_words": [
+        "you"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "29 furnac machine near teamrature hot  (2).MOV",
+      "size": 31648987,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/6e724bd7-e9a3-4f73-b574-0ff03f8e47ef/file_downloaded",
+      "sha256": "48526b0b19d2fb0086c1012afd39be2ca622ad43e572a9958f2631903ebd82a6",
+      "gloss": [
+        "furnac",
+        "machine",
+        "near",
+        "temperature",
+        "hot"
+      ],
+      "known_words": [
+        "hot"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "3 family big  (2).MOV",
+      "size": 13020932,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/d978f68d-c3ab-4a9e-b624-dc3ffb73ecd9/file_downloaded",
+      "sha256": "02d3e66c32b67f97d7859547803bafa7c8eaa4b11eea0e6016f2fd89733ec635",
+      "gloss": [
+        "family",
+        "big"
+      ],
+      "known_words": [
+        "family"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "30 hot very here  (2).MOV",
+      "size": 16899606,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/cb7837c8-c18b-47a9-8806-642fd40be45b/file_downloaded",
+      "sha256": "a7f4ab4af4e62ab2ed6b7475b68997b01554f4bf17f462e8bd3789d128adadfa",
+      "gloss": [
+        "hot",
+        "very",
+        "here"
+      ],
+      "known_words": [
+        "hot"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "31 food taste good  (2).MOV",
+      "size": 14551324,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/60263820-e006-4530-9fe9-e6f68423038f/file_downloaded",
+      "sha256": "66e1541245d84586a5e6c8532a529ff60f461bf169163db83d5f826b4c60a981",
+      "gloss": [
+        "food",
+        "taste",
+        "good"
+      ],
+      "known_words": [
+        "good"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "32 it cold coffee  (2).MOV",
+      "size": 17079034,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/466fa05f-575d-4150-a0d6-4c4ef5524eba/file_downloaded",
+      "sha256": "0fcda357628d9ed581592ca8f50ee6e49bc143637c785d0668104356eb3eaada",
+      "gloss": [
+        "it",
+        "cold",
+        "coffee"
+      ],
+      "known_words": [
+        "it",
+        "cold"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "33 pune cold  (2).MOV",
+      "size": 15939342,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/72d26c65-5bcd-47f1-8bf5-9e30bd438daf/file_downloaded",
+      "sha256": "9f0087ec3b964fcfb29b4f57b25f4b6ef28b34c13d5474c5389967444ddead71",
+      "gloss": [
+        "pune",
+        "cold"
+      ],
+      "known_words": [
+        "cold"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "34 pizza food healthy not  (2).MOV",
+      "size": 23180803,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/6d07bccf-2469-4a7b-8fa1-4d70a96c2ed4/file_downloaded",
+      "sha256": "aa81a96f1d6033dea7a0777b0e2102f093fac430dfcbe000797cb811ff9d7954",
+      "gloss": [
+        "pizza",
+        "food",
+        "healthy",
+        "not"
+      ],
+      "known_words": [
+        "healthy"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "35 milk health good  (2).MOV",
+      "size": 16326461,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/98db8de8-c7da-4782-bd6c-35f0164a9dd1/file_downloaded",
+      "sha256": "024c1144d4e5874b6ae26d6c7851fa9c21b6cbabc2c463b7ff832105e317946d",
+      "gloss": [
+        "milk",
+        "health",
+        "good"
+      ],
+      "known_words": [
+        "good"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "36 children milk drink like  (2).MOV",
+      "size": 19682664,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/37961169-09a1-4fa7-b8b4-a1f51eb905b0/file_downloaded",
+      "sha256": "504dc2eaaac9112807cadc78677a2ab72208ae82af94c34ee7913e453384b2f7",
+      "gloss": [
+        "child",
+        "milk",
+        "drink",
+        "like"
+      ],
+      "known_words": [
+        "child"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "37 coffee hot  (2).MOV",
+      "size": 14545027,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/6802d726-4e1f-4a2e-9988-2dce309f6d6b/file_downloaded",
+      "sha256": "7629e0070d08fa7c3e754b98d3dbd248c70839ef308ff349dd73bf39bf06120b",
+      "gloss": [
+        "coffee",
+        "hot"
+      ],
+      "known_words": [
+        "hot"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "39 egg white  (2).MOV",
+      "size": 14910009,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/c6c20404-15df-4afe-a988-3af256889bfc/file_downloaded",
+      "sha256": "95865c74c1b18ac9cfa4cfe02f2a4a1543ab3aac4cca2358214b4f492749726f",
+      "gloss": [
+        "egg",
+        "white"
+      ],
+      "known_words": [
+        "white"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "4 mother food cook  - Copy-CokUY0.MOV",
+      "size": 14914652,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/f0a89223-e2ab-4f5f-9062-61eb0a2d515b/file_downloaded",
+      "sha256": "a9479d14d2b8db610523a659da9392e5d486475d601351d4cc6f49e7299baae6",
+      "gloss": [
+        "mother",
+        "food",
+        "cook"
+      ],
+      "known_words": [
+        "mother"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "40 my bag color blue  (2).MOV",
+      "size": 19550547,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/7e35fbc0-ad49-4a34-81c1-57a65a449b71/file_downloaded",
+      "sha256": "8eb4e44ff36ba27c2700b9e2f2ae5c021083e855e5c35b5fb994a9c590db804a",
+      "gloss": [
+        "my",
+        "bag",
+        "colour",
+        "blue"
+      ],
+      "known_words": [
+        "bag",
+        "colour",
+        "blue"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "41 dress color green  (2).MOV",
+      "size": 14687964,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/8b882c03-6c9d-400e-8b49-1d4e07ac7baa/file_downloaded",
+      "sha256": "760f353cbf156da885d60530566bb3f0216829c33f19c8ec37013cb0c2807f8e",
+      "gloss": [
+        "dress",
+        "colour",
+        "green"
+      ],
+      "known_words": [
+        "dress",
+        "colour",
+        "green"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "43 eyescolor black .MOV",
+      "size": 18741991,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/c8389c0d-9e64-43bf-b399-515733d2efc2/file_downloaded",
+      "sha256": "bfb881729ca7d56bd82889a9390d90497bad53bf37cc0795a1e20c807dbc553a",
+      "gloss": [
+        "colour",
+        "black"
+      ],
+      "known_words": [
+        "colour",
+        "black"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "44 i black coffe like  (2).MOV",
+      "size": 17341335,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/60edff77-8766-4a85-8e3b-e53cadc540f0/file_downloaded",
+      "sha256": "a9086ab4324b0165a00dc96a471c0375df7a4bd38238a32952ed3837ea60b635",
+      "gloss": [
+        "i",
+        "black",
+        "coffee",
+        "like"
+      ],
+      "known_words": [
+        "i",
+        "black"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "45 she money not  (2).MOV",
+      "size": 16145791,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/57fd7b39-fa7b-4903-b9eb-55edfa40d4b7/file_downloaded",
+      "sha256": "61c84a8e0abcb37e7dacb6075eb56d4ee9f51f562c79f2d6889b219e5e1fb69f",
+      "gloss": [
+        "she",
+        "money",
+        "not"
+      ],
+      "known_words": [
+        "she",
+        "money"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "47 cheese topings good  (2).MOV",
+      "size": 13867909,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/6eaa91c5-aea3-4316-b60a-83a04d66dd60/file_downloaded",
+      "sha256": "a73f29b852b0b47bccf2f6897b624cb6cc17ae2bfd26f317eed53e46c2dc2a42",
+      "gloss": [
+        "cheese",
+        "topings",
+        "good"
+      ],
+      "known_words": [
+        "good"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "48 he drink more  (2).MOV",
+      "size": 14790355,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/7965af68-538c-49cd-8311-6f1fb175f776/file_downloaded",
+      "sha256": "f58097f4a2345d1c97fb6b9c738ddd1e9865fc1c93354ae730978f080d459c7f",
+      "gloss": [
+        "he",
+        "drink",
+        "more"
+      ],
+      "known_words": [
+        "he"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "49 she live life like queen  (2).MOV",
+      "size": 23074476,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/954f29fb-7b44-4489-85a2-0e4720a710c4/file_downloaded",
+      "sha256": "ee00bd8b1325dfcdba415ad4cd9d66f2451af110e6b61d13ad0c1428b64747d9",
+      "gloss": [
+        "she",
+        "live",
+        "life",
+        "like",
+        "queen"
+      ],
+      "known_words": [
+        "she",
+        "queen"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "5 boy short  (2).MOV",
+      "size": 18407732,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/eb188844-2521-4244-a712-912e82b33c14/file_downloaded",
+      "sha256": "1584f22748d4d087186800f90d78dfd2aae2f6d7a456f2cc5f2902fb7d49ff3d",
+      "gloss": [
+        "boy",
+        "short"
+      ],
+      "known_words": [
+        "boy",
+        "short"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "50 i fruit fork eat  (2).MOV",
+      "size": 17754049,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/57987f42-cf85-4388-ae52-b89252d0c655/file_downloaded",
+      "sha256": "40436ca1424d3f46cc81089c6d1081599c326dd75be8c235df0f776ba810b88d",
+      "gloss": [
+        "i",
+        "fruit",
+        "fork",
+        "eat"
+      ],
+      "known_words": [
+        "i"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "51 Cup color white light  (2).MOV",
+      "size": 22353913,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/9a019436-9e74-4e41-8ee5-6eb5d0c0134d/file_downloaded",
+      "sha256": "b7f927ee217d987bc0be115c14b488633925471bc4ed3b8a141a871e0ac10386",
+      "gloss": [
+        "cup",
+        "colour",
+        "white",
+        "light"
+      ],
+      "known_words": [
+        "colour",
+        "white",
+        "light"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "53 water cold  - Copy.MOV",
+      "size": 12449810,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/9872bece-45e3-42d5-b323-99d29b99550e/file_downloaded",
+      "sha256": "6b7f6f956472748166d8607083b5058d421b9d12b37fa1ad4f68de7a286e20dc",
+      "gloss": [
+        "water",
+        "cold"
+      ],
+      "known_words": [
+        "cold"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "56 clothes old .MOV",
+      "size": 18892678,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/b198770d-17f8-4d66-b161-e2fce174db10/file_downloaded",
+      "sha256": "1e694e452abc8c3e9e9270b368f3bc4faab6c1995839a14680d1d86c13c239a2",
+      "gloss": [
+        "clothing",
+        "old"
+      ],
+      "known_words": [
+        "clothing",
+        "old"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "57 shirt white  (2).MOV",
+      "size": 21486672,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/e18505a0-1351-4503-8781-6fa08d567298/file_downloaded",
+      "sha256": "f231090ffba07a9fb69c66486e09370bd2ecc8a1a1f92ea883cb7f9d09a6a049",
+      "gloss": [
+        "shirt",
+        "white"
+      ],
+      "known_words": [
+        "shirt",
+        "white"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "58 pants  old .MOV",
+      "size": 14213330,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/74eaa771-9653-4db1-b603-28413666b4a4/file_downloaded",
+      "sha256": "58c2fad280cdac871ff4ac7889b544f02b1884f9a56e98c6fe4b43d35f003b87",
+      "gloss": [
+        "pant",
+        "old"
+      ],
+      "known_words": [
+        "pant",
+        "old"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "6 girl hungry  (2).MOV",
+      "size": 21570044,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/d916790b-c21b-44e6-94f7-9dcd3de1c7ad/file_downloaded",
+      "sha256": "370b57ec03e8f234831f2048403515ba1fb3ff54eb91411e9719d44d513dfe28",
+      "gloss": [
+        "girl",
+        "hungry"
+      ],
+      "known_words": [
+        "girl"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "60 shoes dirty  (2).MOV",
+      "size": 13327436,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/28574a40-3eb0-4324-b19c-33ab5ef96650/file_downloaded",
+      "sha256": "69e7c73b23bce23e0ca4c9c1ec3d3aa00e989a345f09d661b49a2898a194bce7",
+      "gloss": [
+        "shoes",
+        "dirty"
+      ],
+      "known_words": [
+        "shoes",
+        "dirty"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "63 i her give ten rupees have   (2).MOV",
+      "size": 25032310,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/62e95a8b-a6bb-48ca-b1a2-291ea254090d/file_downloaded",
+      "sha256": "cd78c2cac8e51e2ac391e91ae22d69270064599681c1e393ca5921d4e8036a7c",
+      "gloss": [
+        "i",
+        "her",
+        "give",
+        "ten",
+        "rupees",
+        "have"
+      ],
+      "known_words": [
+        "i"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "64 Money american use dollars  -GZoEyI.MOV",
+      "size": 21895653,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/e34c0e5d-5068-4c7b-90cc-fcb89a669e52/file_downloaded",
+      "sha256": "d1637fd622637de228d26eb58a263281339b8899346237d6f93aa567dd0220e4",
+      "gloss": [
+        "money",
+        "american",
+        "use",
+        "dollars"
+      ],
+      "known_words": [
+        "money"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "67  i paisa five have   (2).MOV",
+      "size": 18667169,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/e36fddc0-f81e-4b94-bc0e-42fc545bb55e/file_downloaded",
+      "sha256": "a5cd8ba0560baff8e7ff32c067297ba531213fce60d90b9de656c3f6a30471fd",
+      "gloss": [
+        "i",
+        "paisa",
+        "five",
+        "have"
+      ],
+      "known_words": [
+        "i"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "69 Cat  apet animal  (2).MOV",
+      "size": 18911209,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/b617d6cb-121e-4b41-bc55-c56fb1123646/file_downloaded",
+      "sha256": "6cfa5e4cac9162cd42a305c8cf00a1d1a0c30901e48912a08df6c39bb9ebf6bc",
+      "gloss": [
+        "cat",
+        "apet",
+        "animal"
+      ],
+      "known_words": [
+        "cat",
+        "animal"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "7 marraige today  (2).MOV",
+      "size": 13065903,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/6b4d12bd-eb3f-409d-bbed-d1a000d25241/file_downloaded",
+      "sha256": "f187ea488e8d45b6ef8fa10f518bd027e294e896199b1e8a4321475e9e9bdd13",
+      "gloss": [
+        "marriage",
+        "today"
+      ],
+      "known_words": [
+        "marriage",
+        "today"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "70 dog  pet animal  (2).MOV",
+      "size": 17206323,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/b3aef62a-81a0-4cdc-9e9e-80cc96f8df86/file_downloaded",
+      "sha256": "b9e4846d928b329e4987964949664728134f050c97cacd8368bfa04995d36c87",
+      "gloss": [
+        "dog",
+        "pet",
+        "animal"
+      ],
+      "known_words": [
+        "dog",
+        "animal"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "71 birds sky fly   .MOV",
+      "size": 28863359,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/b56af530-d3cf-41c1-8a1b-34cd5add0d29/file_downloaded",
+      "sha256": "638c0d4780f1e0b9cecef7c10037e1bcb39f1703f93b64745b05faf6fd1a9e71",
+      "gloss": [
+        "bird",
+        "sky",
+        "fly"
+      ],
+      "known_words": [
+        "bird"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "72 i  bathroom go   (2).MOV",
+      "size": 17721271,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/6fcb6487-8e3e-4c82-84f0-3600ed0269a4/file_downloaded",
+      "sha256": "36570a0528c26422a0e68ea08ae48c6f00201aeca0da5545c6525beacc59c5d4",
+      "gloss": [
+        "i",
+        "bathroom",
+        "go"
+      ],
+      "known_words": [
+        "i",
+        "bathroom"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "77 room in sun  light .MOV",
+      "size": 20785592,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/f27eae6f-d6e4-4c5a-9e70-134093259250/file_downloaded",
+      "sha256": "64de8edb5f54f9ccf12dd9451031d799de654ed9b45dd3f4721338d2673f5b25",
+      "gloss": [
+        "room",
+        "in",
+        "sun",
+        "light"
+      ],
+      "known_words": [
+        "light"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "79 your Teeth clean 2.MOV",
+      "size": 15718987,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/f2c58536-fd0c-4f07-b4fd-1a31585de3eb/file_downloaded",
+      "sha256": "6d234c5b533c6f6e42827cb5d43872cb4f10956c72fe932aa1becc8dd7e2179c",
+      "gloss": [
+        "your",
+        "teeth",
+        "clean"
+      ],
+      "known_words": [
+        "clean"
+      ]
+    },
+    {
+      "dataset": "islvt",
+      "filename": "80 floor clean  (2).MOV",
+      "size": 27926055,
+      "url": "https://data.mendeley.com/public-files/datasets/98mzk82wbb/files/6d0b3031-af73-4c1e-9386-e866ad4ab5ea/file_downloaded",
+      "sha256": "c5cd36bed6745903a654cdad8d88c9c7ceea440ce6fe58f29fe0e06acb138a1b",
+      "gloss": [
+        "floor",
+        "clean"
+      ],
+      "known_words": [
+        "clean"
+      ]
+    }
+  ]
+}

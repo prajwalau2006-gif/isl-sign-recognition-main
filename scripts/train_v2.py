@@ -38,7 +38,7 @@ import yaml
 from src import paths
 from src.augmentation.torch_aug import AugConfig, LandmarkAugmentTorch
 from src.data.features_v2 import fill_short_gaps, make_feature_builder
-from src.data.splits import class_list, encode_labels, load_manifest, load_raw_landmarks, load_split
+from src.data.splits import class_list, encode_labels, load_manifest, load_raw_frames, load_split
 from src.models.sequence_models import build_model
 from src.training.metrics import compute_classification_metrics
 from src.training.trainer import seed_everything
@@ -196,7 +196,7 @@ def main():
     ap.add_argument("--models", nargs="+")
     ap.add_argument("--seeds", nargs="+", type=int)
     ap.add_argument("--epochs", type=int)
-    ap.add_argument("--features", choices=["v2", "legacy374"])
+    ap.add_argument("--features", choices=["v2", "v3", "legacy374"])
     ap.add_argument("--no-aug", action="store_true")
     ap.add_argument("--no-gap-fill", action="store_true")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -230,11 +230,12 @@ def main():
     classes = class_list(manifest)
     y_np = encode_labels(manifest, classes)
     idx = load_split(manifest, y_np)
-    raw_np = load_raw_landmarks()
+    raw_np = load_raw_frames(cfg["data"]["features"])
     assert len(raw_np) == len(manifest), "landmark cache and manifest are not aligned"
     if cfg["data"]["fill_gaps"]:
         raw_np = fill_short_gaps(raw_np, cfg["data"]["max_gap"])
 
+    # raw: (N, 48, 128) hands, or (N, 48, 194) hands + pose for v3
     data = {"device": dev, "raw": torch.from_numpy(raw_np).to(dev), "y": torch.from_numpy(y_np).to(dev),
             "idx": idx, "classes": classes, "num_classes": len(classes)}
     log(f"=== experiment {exp} | device {dev} | features {cfg['data']['features']} | "

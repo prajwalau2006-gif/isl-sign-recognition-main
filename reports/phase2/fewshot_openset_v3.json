@@ -1,0 +1,392 @@
+{
+  "summary": {
+    "protocol": "3 class splits x 50 held-out classes; model CNN trained on base classes",
+    "feature_set": "v3",
+    "base_test_accuracy": {
+      "mean": 0.9673918631622559,
+      "std": 0.004393778265683564
+    },
+    "openset_msp_auroc": {
+      "mean": 0.9387929789037543,
+      "std": 0.01467980851115863
+    },
+    "openset_msp_fpr_at_95tpr": {
+      "mean": 0.2882251082251082,
+      "std": 0.03205108582555009
+    },
+    "openset_msp_ood_rejected_at_val_threshold": {
+      "mean": 0.638903318903319,
+      "std": 0.03445585296660089
+    },
+    "openset_msp_id_accepted_at_val_threshold": {
+      "mean": 0.9703918419930503,
+      "std": 0.008784021185356301
+    },
+    "openset_msp_temperature_auroc": {
+      "mean": 0.9353787824130221,
+      "std": 0.014542584312561663
+    },
+    "openset_msp_temperature_fpr_at_95tpr": {
+      "mean": 0.31642135642135644,
+      "std": 0.06470880574807494
+    },
+    "openset_msp_temperature_ood_rejected_at_val_threshold": {
+      "mean": 0.5924675324675325,
+      "std": 0.03014089795034233
+    },
+    "openset_msp_temperature_id_accepted_at_val_threshold": {
+      "mean": 0.9678711944572971,
+      "std": 0.012466877677556441
+    },
+    "openset_energy_auroc": {
+      "mean": 0.912764386389764,
+      "std": 0.017285956153778818
+    },
+    "openset_energy_fpr_at_95tpr": {
+      "mean": 0.38975468975468974,
+      "std": 0.009480244932890621
+    },
+    "openset_energy_ood_rejected_at_val_threshold": {
+      "mean": 0.49339105339105344,
+      "std": 0.027216675108302002
+    },
+    "openset_energy_id_accepted_at_val_threshold": {
+      "mean": 0.9663787654724212,
+      "std": 0.007305772600590303
+    },
+    "fewshot_1shot_50way": {
+      "mean": 0.8286868686868686,
+      "std": 0.03679373036294388
+    },
+    "fewshot_3shot_50way": {
+      "mean": 0.919948051948052,
+      "std": 0.034527047213913205
+    },
+    "fewshot_5shot_50way": {
+      "mean": 0.9385685425685425,
+      "std": 0.022397433743691384
+    },
+    "generalised_base_test_acc_after": {
+      "mean": 0.9338280879066377,
+      "std": 0.009583892069562602
+    },
+    "generalised_novel_test_acc": {
+      "mean": 0.8943722943722944,
+      "std": 0.018166144553286117
+    },
+    "generalised_harmonic_mean": {
+      "mean": 0.9135326694547622,
+      "std": 0.009308847127815077
+    },
+    "generalised_sim_threshold": {
+      "mean": 0.4666666666666666,
+      "std": 0.02357022603955158
+    },
+    "generalised_margin": {
+      "mean": -0.08333333333333333,
+      "std": 0.023570226039551584
+    }
+  },
+  "splits": [
+    {
+      "split_seed": 0,
+      "novel_classes": [
+        "1. Dog",
+        "10. Mean",
+        "18. Exercise",
+        "20. Price",
+        "21. Sign",
+        "22. Restaurant",
+        "22. Science",
+        "22. loose",
+        "23. Court",
+        "24. low",
+        "27. Park",
+        "27. deep",
+        "29. Door",
+        "3. Fish",
+        "3. happy",
+        "37. Hat",
+        "38. Page",
+        "40. Skirt",
+        "41. you",
+        "43. she",
+        "44. Shoes",
+        "45. Pocket",
+        "45. we",
+        "48. Hello",
+        "5. Beautiful",
+        "56. Grey",
+        "57. Screen",
+        "6. Ugly",
+        "60. Mother",
+        "64. Fall",
+        "67. Monday",
+        "68. Family",
+        "68. Tuesday",
+        "69. Wednesday",
+        "71. Friday",
+        "77. Boy",
+        "79. Child",
+        "8. Blind",
+        "8. Race (ethnicity)",
+        "80. tall",
+        "83. Afternoon",
+        "83. big large",
+        "85. Night",
+        "85. slow",
+        "89. Waiter",
+        "89. warm",
+        "9. Technology",
+        "90. Secretary",
+        "93. Soldier",
+        "95. bad"
+      ],
+      "temperature": 0.6351826190948486,
+      "base_test_accuracy": 0.9669669669669669,
+      "open_set": {
+        "msp": {
+          "auroc": 0.9487587587587588,
+          "fpr_at_95tpr": 0.24666666666666667,
+          "ood_rejected_at_val_threshold": 0.6866666666666666,
+          "id_accepted_at_val_threshold": 0.9684684684684685
+        },
+        "msp_temperature": {
+          "auroc": 0.9467167167167168,
+          "fpr_at_95tpr": 0.24666666666666667,
+          "ood_rejected_at_val_threshold": 0.6266666666666667,
+          "id_accepted_at_val_threshold": 0.96996996996997
+        },
+        "energy": {
+          "auroc": 0.9211311311311311,
+          "fpr_at_95tpr": 0.38666666666666666,
+          "ood_rejected_at_val_threshold": 0.46,
+          "id_accepted_at_val_threshold": 0.96996996996997
+        }
+      },
+      "fewshot_50way": {
+        "1_shot": {
+          "mean": 0.7826666666666666,
+          "std": 0.039911012125588695
+        },
+        "3_shot": {
+          "mean": 0.8733333333333334,
+          "std": 0.017384539747207065
+        },
+        "5_shot": {
+          "mean": 0.908,
+          "std": 0.002666666666666684
+        }
+      },
+      "generalised": {
+        "k": 3,
+        "sim_threshold": 0.44999999999999996,
+        "margin": -0.1,
+        "base_test_acc_before_enrolment": 0.9669669669669669,
+        "base_test_acc_after": 0.924924924924925,
+        "novel_test_acc": 0.88,
+        "harmonic_mean": 0.9019033669966495
+      }
+    },
+    {
+      "split_seed": 1,
+      "novel_classes": [
+        "10. Energy",
+        "14. Bus",
+        "14. Election",
+        "16. Gun",
+        "16. cheap",
+        "17. Sport",
+        "17. Transportation",
+        "18. Exercise",
+        "19. Ball",
+        "2. quiet",
+        "21. Sign",
+        "21. Train Station",
+        "21. tight",
+        "23. Court",
+        "24. low",
+        "25. Chair",
+        "28. Store or Shop",
+        "28. Window",
+        "3. Medicine",
+        "30. Bedroom",
+        "34. alive",
+        "36. Soap",
+        "39. Key",
+        "4. Bird",
+        "42. T-Shirt",
+        "42. he",
+        "43. Pant",
+        "44. it",
+        "46. Box",
+        "5. Bill",
+        "53. Fan",
+        "57. Screen",
+        "60. Mother",
+        "62. Spring",
+        "64. Fall",
+        "64. Man",
+        "66. Sunday",
+        "69. Grandfather",
+        "69. Wednesday",
+        "71. Friday",
+        "72. Wife",
+        "73. King",
+        "78. Girl",
+        "83. Crowd",
+        "85. Night",
+        "87. Doctor",
+        "89. warm",
+        "91. new",
+        "97. dry",
+        "Ex. Monsoon"
+      ],
+      "temperature": 0.618675172328949,
+      "base_test_accuracy": 0.9622356495468278,
+      "open_set": {
+        "msp": {
+          "auroc": 0.9495821399144662,
+          "fpr_at_95tpr": 0.3246753246753247,
+          "ood_rejected_at_val_threshold": 0.6233766233766234,
+          "id_accepted_at_val_threshold": 0.9607250755287009
+        },
+        "msp_temperature": {
+          "auroc": 0.9445697806724996,
+          "fpr_at_95tpr": 0.4025974025974026,
+          "ood_rejected_at_val_threshold": 0.5974025974025974,
+          "id_accepted_at_val_threshold": 0.9516616314199395
+        },
+        "energy": {
+          "auroc": 0.9284733393494723,
+          "fpr_at_95tpr": 0.4025974025974026,
+          "ood_rejected_at_val_threshold": 0.4935064935064935,
+          "id_accepted_at_val_threshold": 0.9561933534743202
+        }
+      },
+      "fewshot_50way": {
+        "1_shot": {
+          "mean": 0.8727272727272727,
+          "std": 0.021181177182207942
+        },
+        "3_shot": {
+          "mean": 0.9558441558441558,
+          "std": 0.011171850996159244
+        },
+        "5_shot": {
+          "mean": 0.961038961038961,
+          "std": 0.011615937545453469
+        }
+      },
+      "generalised": {
+        "k": 3,
+        "sim_threshold": 0.44999999999999996,
+        "margin": -0.05,
+        "base_test_acc_before_enrolment": 0.9622356495468278,
+        "base_test_acc_after": 0.947129909365559,
+        "novel_test_acc": 0.8831168831168831,
+        "harmonic_mean": 0.9140039654151836
+      }
+    },
+    {
+      "split_seed": 2,
+      "novel_classes": [
+        "1. Dog",
+        "10. Plane",
+        "11. War",
+        "13. Bicycle",
+        "15. Newspaper",
+        "18. City",
+        "19. male",
+        "20. Price",
+        "20. female",
+        "21. tight",
+        "22. Restaurant",
+        "29. Library",
+        "3. happy",
+        "30. dirty",
+        "31. strong",
+        "32. weak",
+        "33. dead",
+        "34. Ground",
+        "34. Pen",
+        "35. Photograph",
+        "36. Location",
+        "37. Book",
+        "37. Hat",
+        "38. Dress",
+        "38. Page",
+        "43. Lock",
+        "43. Pant",
+        "48. Card",
+        "49. How are you",
+        "50. Alright",
+        "50. Tool",
+        "59. Television",
+        "6. Ugly",
+        "60. Radio",
+        "61. Summer",
+        "63. Baby",
+        "69. Grandfather",
+        "70. Thursday",
+        "73. Today",
+        "74. Queen",
+        "78. Girl",
+        "8. Blind",
+        "8. Race (ethnicity)",
+        "82. Morning",
+        "82. Player",
+        "86. Lawyer",
+        "89. warm",
+        "97. Reporter",
+        "98. Actor",
+        "Ex. Monsoon"
+      ],
+      "temperature": 0.5380676984786987,
+      "base_test_accuracy": 0.972972972972973,
+      "open_set": {
+        "msp": {
+          "auroc": 0.9180380380380381,
+          "fpr_at_95tpr": 0.29333333333333333,
+          "ood_rejected_at_val_threshold": 0.6066666666666667,
+          "id_accepted_at_val_threshold": 0.9819819819819819
+        },
+        "msp_temperature": {
+          "auroc": 0.9148498498498497,
+          "fpr_at_95tpr": 0.3,
+          "ood_rejected_at_val_threshold": 0.5533333333333333,
+          "id_accepted_at_val_threshold": 0.9819819819819819
+        },
+        "energy": {
+          "auroc": 0.8886886886886886,
+          "fpr_at_95tpr": 0.38,
+          "ood_rejected_at_val_threshold": 0.5266666666666666,
+          "id_accepted_at_val_threshold": 0.972972972972973
+        }
+      },
+      "fewshot_50way": {
+        "1_shot": {
+          "mean": 0.8306666666666667,
+          "std": 0.04836895239257881
+        },
+        "3_shot": {
+          "mean": 0.9306666666666666,
+          "std": 0.011623730516108457
+        },
+        "5_shot": {
+          "mean": 0.9466666666666665,
+          "std": 0.004216370213557866
+        }
+      },
+      "generalised": {
+        "k": 3,
+        "sim_threshold": 0.49999999999999994,
+        "margin": -0.1,
+        "base_test_acc_before_enrolment": 0.972972972972973,
+        "base_test_acc_after": 0.9294294294294294,
+        "novel_test_acc": 0.92,
+        "harmonic_mean": 0.9246906759524534
+      }
+    }
+  ]
+}

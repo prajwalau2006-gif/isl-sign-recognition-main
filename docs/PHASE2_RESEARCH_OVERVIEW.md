@@ -1,6 +1,13 @@
 # Phase 2 — Real-Time Sign Detection & Dashboard: Research Overview and Proposed Plan
 
-**Status:** proposal, waiting for team approval before any Phase 2 code is written.
+**Status:** approved and **implemented**. Results and the decisions actually taken are in `docs/PHASE2_TECHNICAL_REPORT.md`.
+
+**Decisions taken (2026-11-22):**
+1. UI: FastAPI + React instead of Streamlit (rationale in technical report, section 3).
+2. Continuous approach as proposed (segmentation + sliding window).
+3. No team recordings: openly licensed CC BY 4.0 web videos (emergency words, 26 signers; ISLVT sentences) were used instead.
+4. Novelty features researched and integrated (technical report, section 4).
+5. Pose landmarks: deferred, then shown to be important by the new-signer evaluation. Recommended as the next step.
 **Builds on:** the corrected Phase 1 v2 pipeline (`docs/PHASE1_AUDIT_AND_CORRECTIONS.md`).
 **Matches the proposal deck:** Objective 4 (*"integrate the suitable approach into a webcam-based recognition system"*), Methodology stages 7–8 (*Real-Time Testing*, *Deployment / Streamlit UI*), and the expected outcome *"real-time recognition through a webcam and sequential sign output"*.
 

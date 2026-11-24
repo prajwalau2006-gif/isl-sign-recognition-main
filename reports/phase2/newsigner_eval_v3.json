@@ -1,0 +1,321 @@
+{
+  "sources": {
+    "emergency": {
+      "title": "A Video Dataset of the Hand Gestures of Indian Sign Language Words used in Emergency Situations",
+      "doi": "10.17632/2vfdm42337.1",
+      "licence": "CC BY 4.0"
+    },
+    "islvt": {
+      "title": "Indian Sign Language Video and Text dataset for sentences (ISLVT)",
+      "doi": "10.17632/98mzk82wbb.1",
+      "licence": "CC BY 4.0"
+    }
+  },
+  "A_known_words_new_signers": {
+    "doctor": {
+      "clips": 52,
+      "top1": 0.0,
+      "top5": 0.1346153846153846,
+      "coverage": 0.23076923076923078,
+      "accuracy_on_accepted": 0.0,
+      "most_common_wrong": [
+        "clothing",
+        "dress",
+        "photograph"
+      ]
+    },
+    "hot": {
+      "clips": 52,
+      "top1": 0.0,
+      "top5": 0.0,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "most_common_wrong": [
+        "war",
+        "dress",
+        "clothing"
+      ]
+    },
+    "all_known": {
+      "clips": 104,
+      "top1": 0.0,
+      "top5": 0.0673076923076923,
+      "coverage": 0.11538461538461539
+    }
+  },
+  "A2_known_words_new_signers_uncropped": {
+    "doctor": {
+      "clips": 52,
+      "top1": 0.019230769230769232,
+      "top5": 0.057692307692307696,
+      "coverage": 0.057692307692307696
+    },
+    "hot": {
+      "clips": 52,
+      "top1": 0.0,
+      "top5": 0.0,
+      "coverage": 0.019230769230769232
+    },
+    "all_known": {
+      "clips": 104,
+      "top1": 0.009615384615384616,
+      "top5": 0.028846153846153848
+    }
+  },
+  "B_unknown_words_new_signers": {
+    "clips": 308,
+    "rejected_by_gate": 0.948051948051948,
+    "per_word_rejected": {
+      "accident": 0.9423076923076923,
+      "call": 0.9615384615384616,
+      "help": 0.8653846153846154,
+      "lose": 1.0,
+      "pain": 0.9615384615384616,
+      "thief": 0.96
+    },
+    "auroc_maxprob_known_vs_unknown": 0.850838115372999,
+    "known_reference": "INCLUDE test clips (240) + doctor/hot clips from new signers",
+    "known_accepted_by_gate": 0.6773255813953488,
+    "most_frequent_false_labels": [
+      "dress",
+      "race (ethnicity)",
+      "it",
+      "door",
+      "loose"
+    ]
+  },
+  "C_cross_signer_fewshot": {
+    "tuning_signers": 8,
+    "test_signers": 18,
+    "1_signer_enrolment_6way": {
+      "mean": 0.750990099009901,
+      "std": 0.07346274447634973
+    },
+    "3_signer_enrolment_6way": {
+      "mean": 0.8470599250936329,
+      "std": 0.03721026559907997
+    },
+    "5_signer_enrolment_6way": {
+      "mean": 0.8874625374625376,
+      "std": 0.02374297044699184
+    },
+    "generalised_3_signer_enrolment": {
+      "sim_threshold": 0.5,
+      "margin": -0.05,
+      "custom_words_accuracy": 0.7115543071161049,
+      "known_words_doctor_hot_accuracy": 0.0,
+      "include_test_clips_accuracy_after_enrolment": 0.9083333333333334,
+      "include_test_clips_accuracy_before": 0.9083333333333333
+    }
+  },
+  "D_islvt_continuous_sentences": {
+    "videos": 56,
+    "in_vocabulary_words": 83,
+    "sliding": {
+      "word_recall": 0.0,
+      "precision": 0.0,
+      "emitted_per_video": 0.25
+    },
+    "segmenter": {
+      "word_recall": 0.0,
+      "precision": 0.0,
+      "emitted_per_video": 0.10714285714285714
+    },
+    "examples": [
+      {
+        "video": "1 hello you how .MOV",
+        "gloss": [
+          "hello",
+          "you",
+          "how"
+        ],
+        "in_vocabulary": [
+          "hello",
+          "you"
+        ],
+        "hyp_sliding": [
+          "healthy"
+        ],
+        "hyp_segmenter": [
+          "healthy"
+        ]
+      },
+      {
+        "video": "10 granfather sick  (2).MOV",
+        "gloss": [
+          "grandfather",
+          "sick"
+        ],
+        "in_vocabulary": [
+          "grandfather",
+          "sick"
+        ],
+        "hyp_sliding": [],
+        "hyp_segmenter": []
+      },
+      {
+        "video": "11 grand mother market go  (2).MOV",
+        "gloss": [
+          "grandmother",
+          "market",
+          "go"
+        ],
+        "in_vocabulary": [
+          "grandmother",
+          "market"
+        ],
+        "hyp_sliding": [],
+        "hyp_segmenter": []
+      },
+      {
+        "video": "12 grandmother market go will  (2).MOV",
+        "gloss": [
+          "grandmother",
+          "market",
+          "go",
+          "will"
+        ],
+        "in_vocabulary": [
+          "grandmother",
+          "market"
+        ],
+        "hyp_sliding": [],
+        "hyp_segmenter": []
+      },
+      {
+        "video": "13 before grand mother market go finish  (2).MOV",
+        "gloss": [
+          "before",
+          "grandmother",
+          "market",
+          "go",
+          "finish"
+        ],
+        "in_vocabulary": [
+          "grandmother",
+          "market"
+        ],
+        "hyp_sliding": [],
+        "hyp_segmenter": []
+      },
+      {
+        "video": "14 baby cute  (2).MOV",
+        "gloss": [
+          "baby",
+          "cute"
+        ],
+        "in_vocabulary": [
+          "baby"
+        ],
+        "hyp_sliding": [],
+        "hyp_segmenter": []
+      },
+      {
+        "video": "16 they apply divorce  (2).MOV",
+        "gloss": [
+          "they",
+          "apply",
+          "divorce"
+        ],
+        "in_vocabulary": [
+          "they"
+        ],
+        "hyp_sliding": [
+          "soldier"
+        ],
+        "hyp_segmenter": [
+          "year"
+        ]
+      },
+      {
+        "video": "17 we place see go which  (2).MOV",
+        "gloss": [
+          "we",
+          "place",
+          "see",
+          "go",
+          "which"
+        ],
+        "in_vocabulary": [
+          "we"
+        ],
+        "hyp_sliding": [],
+        "hyp_segmenter": []
+      },
+      {
+        "video": "18 i home reach very late  (2).MOV",
+        "gloss": [
+          "i",
+          "home",
+          "reach",
+          "very",
+          "late"
+        ],
+        "in_vocabulary": [
+          "i"
+        ],
+        "hyp_sliding": [
+          "sister"
+        ],
+        "hyp_segmenter": []
+      },
+      {
+        "video": "20 this day i inform you  (2).MOV",
+        "gloss": [
+          "this",
+          "day",
+          "i",
+          "inform",
+          "you"
+        ],
+        "in_vocabulary": [
+          "i",
+          "you"
+        ],
+        "hyp_sliding": [],
+        "hyp_segmenter": []
+      },
+      {
+        "video": "21 we night go out  (2).MOV",
+        "gloss": [
+          "we",
+          "night",
+          "go",
+          "out"
+        ],
+        "in_vocabulary": [
+          "night",
+          "we"
+        ],
+        "hyp_sliding": [],
+        "hyp_segmenter": []
+      },
+      {
+        "video": "22 we this week holiday  (2).MOV",
+        "gloss": [
+          "we",
+          "this",
+          "week",
+          "holiday"
+        ],
+        "in_vocabulary": [
+          "we",
+          "week"
+        ],
+        "hyp_sliding": [],
+        "hyp_segmenter": []
+      }
+    ]
+  },
+  "summary": {
+    "feature_set": "v3",
+    "known_words_new_signers_top1": 0.0,
+    "known_words_new_signers_top5": 0.0673076923076923,
+    "known_words_uncropped_top1": 0.009615384615384616,
+    "known_words_uncropped_top5": 0.028846153846153848,
+    "unknown_words_rejected": 0.948051948051948,
+    "unknown_vs_known_auroc": 0.850838115372999,
+    "teach_3_signers_6way": 0.8470599250936329,
+    "islvt_sentence_word_recall": 0.0
+  }
+}

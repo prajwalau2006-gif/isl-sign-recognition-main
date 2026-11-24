@@ -1,7 +1,7 @@
 # Real-Time and Continuous Sign Language Recognition — End-to-End Project Documentation
 
 RV College of Engineering · Experiential Learning, III Semester · ANN & DL
-**Phase 1 status:** complete (audited and corrected, 2026-11-22) · **Phase 2:** proposed (`docs/PHASE2_RESEARCH_OVERVIEW.md`)
+**Phase 1 status:** complete (audited and corrected, 2026-11-22) · **Phase 2:** implemented and evaluated (`docs/PHASE2_TECHNICAL_REPORT.md`)
 
 ---
 
@@ -163,6 +163,28 @@ Note on the before/after rows: for MLP and CNN, the architecture also changed (l
 
 ---
 
+## 5b. Phase 2: real-time system (summary)
+
+Phase 2 turns the Phase 1 models into **SignBridge**, a FastAPI + React web app:
+
+* live webcam recognition in sign-by-sign or continuous mode;
+* sentence and speech output, plus two-way conversation (text/speech → signs performed by a human avatar);
+* few-shot **Teach a sign**, calibrated "not sure" rejection, explanations, signer guidance;
+* video upload, insights and dictionary.
+
+The full write-up is `docs/PHASE2_TECHNICAL_REPORT.md`; how to run it is `docs/PHASE2_USER_GUIDE.md`.
+
+The live model is now **v3**: hand features relative to the signer's **body** (MediaPipe pose; origin at the shoulder midpoint, unit = shoulder width). The pose comes from the AI4Bharat keypoints on Drive, so no videos were re-extracted. All six retrained models improved by 1.5–2.6 pp: CNN 96.7 %, ensemble 96.45 %.
+
+| Phase 2 evaluation (v3; v2 in brackets) | Result |
+|---|---|
+| Live bundle on INCLUDE test / accuracy on accepted signs | 96.4 % / 98.1 % (95.0 % / 97.4 %) |
+| Continuous test streams, sign-by-sign mode with pauses | sign error rate 11.7 % (16.7 %) |
+| Continuous test streams, sliding decoder, no pauses | sign error rate 12.9 % (15.4 %) |
+| Teach a never-seen sign (1 / 3 / 5 examples, 50-way) | 82.9 / 92.0 / 93.9 % (77.8 / 89.3 / 92.1 %) |
+| Unknown words from new signers rejected | 94.8 % (63.6 %) |
+| Known words from new signers (CC BY web videos) | ≈ 0–1 % (4.8 %): does not generalise yet; see `docs/KNOWN_ISSUES_AND_SOLUTIONS.md` |
+
 ## 6. Reproducibility
 
 See `docs/REPRODUCIBILITY_GUIDE.md`. In short:
@@ -199,9 +221,9 @@ tests/                        unit tests
 
 ## 8. Limitations
 
-1. **No signer-independent evaluation.** INCLUDE metadata has no signer IDs, so test accuracy is a random-split estimate. Expect lower accuracy on unseen signers, which Phase 2 will measure with new signers.
-2. **Hands only.** No body pose or face landmarks. Signs with the same handshape at different body locations rely on the wrist position relative to the image, which is not body-relative.
-3. **Isolated signs only.** Phase 1 classifies pre-cut single-sign clips. Continuous recognition is the Phase 2 task.
+1. **No signer-independent evaluation inside INCLUDE.** INCLUDE metadata has no signer IDs. Phase 2 measured new signers on web videos: known-word accuracy collapses to about 0–5 % (v2 and v3), so the INCLUDE number reflects seen-signer performance. Causes and solutions: `docs/KNOWN_ISSUES_AND_SOLUTIONS.md`.
+2. **No face landmarks.** v3 adds body pose (hands relative to the shoulders, nose and elbows), but facial expressions and mouthing are not modelled.
+3. **Continuous recognition** is evaluated on concatenated isolated clips (Phase 2). Natural sentences from a new signer (ISLVT) are not yet recognised.
 4. **Small data:** 3–17 training videos per class, so per-class metrics for rare classes are noisy.
 5. **Landmark quality bound:** about 11 % of frames have no detected hand. Results depend on MediaPipe.
 

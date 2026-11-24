@@ -111,7 +111,8 @@ class SequenceClassifier(nn.Module):
             raise ValueError(pooling)
         self.head = _head(head_dim, num_classes, dropout)
 
-    def forward(self, x: torch.Tensor, return_attention: bool = False):
+    def pooled(self, x: torch.Tensor):
+        """Sequence -> pooled representation z (before the classifier head) and attention weights."""
         if self.frontend_type == "conv":
             h = self.frontend(x.transpose(1, 2)).transpose(1, 2)
         else:
@@ -126,6 +127,15 @@ class SequenceClassifier(nn.Module):
             z = torch.cat([h.mean(1), h.amax(1)], dim=-1)
         else:  # last_mean (for unidirectional LSTMs: final state carries the full sequence)
             z = torch.cat([h[:, -1], h.mean(1)], dim=-1)
+        return z, attn
+
+    def embed(self, x: torch.Tensor) -> torch.Tensor:
+        """L2-normalised embedding (LayerNorm of z, as seen by the head) for few-shot prototypes."""
+        z, _ = self.pooled(x)
+        return nn.functional.normalize(self.head[0](z), dim=-1)
+
+    def forward(self, x: torch.Tensor, return_attention: bool = False):
+        z, attn = self.pooled(x)
         logits = self.head(z)
         return (logits, attn) if return_attention else logits
 

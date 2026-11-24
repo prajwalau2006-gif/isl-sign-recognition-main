@@ -65,3 +65,15 @@ checkpoints/v2/**/preds/
 
 # MediaPipe model asset (downloaded by src/extraction/hand_landmarks.py)
 assets/
+
+# Phase 2 local data (custom-sign embeddings, logs)
+user_data/
+
+# test reports (regenerated)
+reports/tests/
+
+# The built web UI is committed so the app runs without Node.js
+!app/web/dist/
+!app/web/dist/**
+# Local editor/agent preview configuration (machine-specific paths)
+.claude/

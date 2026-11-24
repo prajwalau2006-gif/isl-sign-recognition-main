@@ -225,6 +225,9 @@ class LegacyFeatureBuilder374(nn.Module):
 def make_feature_builder(name: str) -> nn.Module:
     if name == "v2":
         return FeatureBuilderV2()
+    if name == "v3":
+        from src.data.features_v3 import FeatureBuilderV3
+        return FeatureBuilderV3()
     if name == "legacy374":
         return LegacyFeatureBuilder374()
     raise ValueError(f"Unknown feature set: {name}")

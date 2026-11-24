@@ -1,0 +1,19 @@
+{
+  "segmenter": {
+    "motion_on": 0.002,
+    "ema": 0.5,
+    "min_active": 2,
+    "end_idle": 12,
+    "min_len": 16,
+    "max_len": 150,
+    "pre_roll": 4
+  },
+  "sliding": {
+    "window": 60,
+    "stride": 5,
+    "k_consecutive": 3,
+    "min_prob": 0.8,
+    "cooldown": 20,
+    "min_hand_frac": 0.5
+  }
+}

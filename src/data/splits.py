@@ -71,6 +71,19 @@ def load_split(manifest: pd.DataFrame, y: np.ndarray) -> dict[str, np.ndarray]:
     return idx
 
 
+def load_raw_frames(feature_set: str) -> np.ndarray:
+    """Raw per-frame input for a feature set: (N, 48, 128) hands, or (N, 48, 194) hands + pose for v3."""
+    raw = load_raw_landmarks()
+    if feature_set != "v3":
+        return raw
+    p = paths.pose_cache_path()
+    if not p.exists():
+        raise FileNotFoundError(f"{p} not found. Run `python scripts/build_pose_cache.py` first.")
+    from src.data.features_v3 import fill_pose
+    pose = np.load(p).reshape(len(raw), raw.shape[1], 66)
+    return fill_pose(np.concatenate([raw, pose], -1).astype(np.float32))
+
+
 def load_raw_landmarks() -> np.ndarray:
     """Raw (N, 48, 128) landmarks aligned row-for-row with the manifest."""
     p = paths.landmarks_cache_path()

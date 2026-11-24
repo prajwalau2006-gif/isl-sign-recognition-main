@@ -1,0 +1,136 @@
+{
+  "protocol": {
+    "clips_per_stream": 8,
+    "val_clips": 119,
+    "test_clips": 240,
+    "tuned_on": "validation streams only",
+    "bundle_members": [
+      "BiLSTM_Attention_s42",
+      "LSTM_s123"
+    ],
+    "gate": "max_prob",
+    "fps": 25.0,
+    "feature_set": "v3"
+  },
+  "val": {
+    "segmenter_with_pauses": {
+      "ser": 0.14285714285714285,
+      "config": {
+        "motion_on": 0.15,
+        "ema": 0.5,
+        "min_active_s": 0.12,
+        "end_idle_s": 0.48,
+        "min_len_s": 0.4,
+        "max_len_s": 6.0,
+        "pre_roll_s": 0.16
+      }
+    },
+    "sliding_with_pauses": {
+      "ser": 0.16964285714285715,
+      "config": {
+        "window_s": 2.4,
+        "stride_s": 0.2,
+        "k_consecutive": 4,
+        "min_prob": 0.0,
+        "cooldown_s": 0.8,
+        "min_hand_frac": 0.5
+      }
+    },
+    "segmenter_back_to_back": {
+      "ser": 0.42857142857142855,
+      "config": {
+        "motion_on": 0.5,
+        "ema": 0.5,
+        "min_active_s": 0.04,
+        "end_idle_s": 0.3,
+        "min_len_s": 0.4,
+        "max_len_s": 6.0,
+        "pre_roll_s": 0.16
+      }
+    },
+    "sliding_back_to_back": {
+      "ser": 0.14285714285714285,
+      "config": {
+        "window_s": 2.4,
+        "stride_s": 0.2,
+        "k_consecutive": 3,
+        "min_prob": 0.0,
+        "cooldown_s": 0.8,
+        "min_hand_frac": 0.5
+      }
+    }
+  },
+  "test": {
+    "segmenter_with_pauses": {
+      "ser": 0.11666666666666667,
+      "precision": 0.9771689497716894,
+      "recall": 0.8916666666666667,
+      "substitutions": 3,
+      "deletions": 23,
+      "insertions": 2,
+      "reference_signs": 240,
+      "hypotheses": 219
+    },
+    "sliding_with_pauses": {
+      "ser": 0.15833333333333333,
+      "precision": 0.9217391304347826,
+      "recall": 0.8833333333333333,
+      "substitutions": 8,
+      "deletions": 20,
+      "insertions": 10,
+      "reference_signs": 240,
+      "hypotheses": 230
+    },
+    "segmenter_back_to_back": {
+      "ser": 0.7666666666666667,
+      "precision": 0.9491525423728814,
+      "recall": 0.23333333333333334,
+      "substitutions": 3,
+      "deletions": 181,
+      "insertions": 0,
+      "reference_signs": 240,
+      "hypotheses": 59
+    },
+    "sliding_back_to_back": {
+      "ser": 0.12916666666666668,
+      "precision": 0.9678899082568807,
+      "recall": 0.8791666666666667,
+      "substitutions": 5,
+      "deletions": 24,
+      "insertions": 2,
+      "reference_signs": 240,
+      "hypotheses": 218
+    }
+  },
+  "isolated_clip_accuracy": {
+    "val": {
+      "accuracy": 0.8907563025210085,
+      "coverage": 0.9159663865546218,
+      "accuracy_on_accepted": 0.963302752293578
+    },
+    "test": {
+      "accuracy": 0.9291666666666667,
+      "coverage": 0.9208333333333333,
+      "accuracy_on_accepted": 0.9864253393665159
+    }
+  },
+  "deployed_settings": {
+    "segmenter": {
+      "motion_on": 0.15,
+      "ema": 0.5,
+      "min_active_s": 0.12,
+      "end_idle_s": 0.48,
+      "min_len_s": 0.4,
+      "max_len_s": 6.0,
+      "pre_roll_s": 0.16
+    },
+    "sliding": {
+      "window_s": 2.4,
+      "stride_s": 0.2,
+      "k_consecutive": 3,
+      "min_prob": 0.0,
+      "cooldown_s": 0.8,
+      "min_hand_frac": 0.5
+    }
+  }
+}

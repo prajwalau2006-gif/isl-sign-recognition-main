@@ -1,0 +1,249 @@
+{
+  "clips": 12,
+  "mean_pose_error_shoulder_widths": 0.02384523832837918,
+  "top1_drive_pose": 0.6666666666666666,
+  "top1_live_pose": 0.6666666666666666,
+  "top1_live_hands_and_pose": 0.6666666666666666,
+  "rows": [
+    {
+      "video": "People/61. Father/MVI_3764.MOV",
+      "label": "father",
+      "frames": 9,
+      "ok_drive_pose": false,
+      "ok_live_pose": false,
+      "ok_live_hands_and_pose": false,
+      "pose_err_sw": {
+        "0": 0.004000000189989805,
+        "11": 0.00800000037997961,
+        "12": 0.006000000052154064,
+        "13": 0.003000000026077032,
+        "14": 0.007000000216066837,
+        "15": 0.004000000189989805,
+        "16": 0.03700000047683716
+      },
+      "pred_drive_pose": "mouse",
+      "pred_live_pose": "mouse",
+      "pred_live_hands_and_pose": "mouse"
+    },
+    {
+      "video": "Adjectives/1. loud/MVI_9448.MOV",
+      "label": "loud",
+      "frames": 56,
+      "ok_drive_pose": false,
+      "ok_live_pose": false,
+      "ok_live_hands_and_pose": false,
+      "pose_err_sw": {
+        "0": 0.019999999552965164,
+        "11": 0.014000000432133675,
+        "12": 0.009999999776482582,
+        "13": 0.02199999988079071,
+        "14": 0.017000000923871994,
+        "15": 0.02800000086426735,
+        "16": 0.028999999165534973
+      },
+      "pred_drive_pose": "big large",
+      "pred_live_pose": "big large",
+      "pred_live_hands_and_pose": "big large"
+    },
+    {
+      "video": "Adjectives/92. old/MVI_9506.MOV",
+      "label": "old",
+      "frames": 62,
+      "ok_drive_pose": true,
+      "ok_live_pose": true,
+      "ok_live_hands_and_pose": true,
+      "pose_err_sw": {
+        "0": 0.013000000268220901,
+        "11": 0.02800000086426735,
+        "12": 0.024000000208616257,
+        "13": 0.032999999821186066,
+        "14": 0.02199999988079071,
+        "15": 0.017000000923871994,
+        "16": 0.02800000086426735
+      },
+      "pred_drive_pose": "old",
+      "pred_live_pose": "old",
+      "pred_live_hands_and_pose": "old"
+    },
+    {
+      "video": "Clothes/38. Dress/MVI_5159.MOV",
+      "label": "dress",
+      "frames": 51,
+      "ok_drive_pose": false,
+      "ok_live_pose": false,
+      "ok_live_hands_and_pose": false,
+      "pose_err_sw": {
+        "0": 0.012000000104308128,
+        "11": 0.010999999940395355,
+        "12": 0.024000000208616257,
+        "13": 0.02500000037252903,
+        "14": 0.02500000037252903,
+        "15": 0.05400000140070915,
+        "16": 0.04500000178813934
+      },
+      "pred_drive_pose": "clothing",
+      "pred_live_pose": "clothing",
+      "pred_live_hands_and_pose": "clothing"
+    },
+    {
+      "video": "Adjectives/81. wide/MVI_5118.MOV",
+      "label": "wide",
+      "frames": 48,
+      "ok_drive_pose": true,
+      "ok_live_pose": true,
+      "ok_live_hands_and_pose": true,
+      "pose_err_sw": {
+        "0": 0.017000000923871994,
+        "11": 0.013000000268220901,
+        "12": 0.012000000104308128,
+        "13": 0.03799999877810478,
+        "14": 0.03099999949336052,
+        "15": 0.03999999910593033,
+        "16": 0.04800000041723251
+      },
+      "pred_drive_pose": "wide",
+      "pred_live_pose": "wide",
+      "pred_live_hands_and_pose": "wide"
+    },
+    {
+      "video": "Adjectives/3. happy/MVI_9542.MOV",
+      "label": "happy",
+      "frames": 58,
+      "ok_drive_pose": true,
+      "ok_live_pose": true,
+      "ok_live_hands_and_pose": true,
+      "pose_err_sw": {
+        "0": 0.010999999940395355,
+        "11": 0.014999999664723873,
+        "12": 0.014999999664723873,
+        "13": 0.027000000700354576,
+        "14": 0.01600000075995922,
+        "15": 0.039000000804662704,
+        "16": 0.026000000536441803
+      },
+      "pred_drive_pose": "happy",
+      "pred_live_pose": "happy",
+      "pred_live_hands_and_pose": "happy"
+    },
+    {
+      "video": "Adjectives/79. short/MVI_5112.MOV",
+      "label": "short",
+      "frames": 61,
+      "ok_drive_pose": true,
+      "ok_live_pose": true,
+      "ok_live_hands_and_pose": true,
+      "pose_err_sw": {
+        "0": 0.017000000923871994,
+        "11": 0.010999999940395355,
+        "12": 0.013000000268220901,
+        "13": 0.02800000086426735,
+        "14": 0.03700000047683716,
+        "15": 0.04899999871850014,
+        "16": 0.04100000113248825
+      },
+      "pred_drive_pose": "short",
+      "pred_live_pose": "short",
+      "pred_live_hands_and_pose": "short"
+    },
+    {
+      "video": "Adjectives/13. thick/MVI_9607.MOV",
+      "label": "thick",
+      "frames": 72,
+      "ok_drive_pose": true,
+      "ok_live_pose": true,
+      "ok_live_hands_and_pose": true,
+      "pose_err_sw": {
+        "0": 0.013000000268220901,
+        "11": 0.013000000268220901,
+        "12": 0.019999999552965164,
+        "13": 0.013000000268220901,
+        "14": 0.02500000037252903,
+        "15": 0.017000000923871994,
+        "16": 0.032999999821186066
+      },
+      "pred_drive_pose": "thick",
+      "pred_live_pose": "thick",
+      "pred_live_hands_and_pose": "thick"
+    },
+    {
+      "video": "Colours/54. Black/MVI_4039.MOV",
+      "label": "black",
+      "frames": 48,
+      "ok_drive_pose": true,
+      "ok_live_pose": true,
+      "ok_live_hands_and_pose": true,
+      "pose_err_sw": {
+        "0": 0.020999999716877937,
+        "11": 0.014000000432133675,
+        "12": 0.026000000536441803,
+        "13": 0.017999999225139618,
+        "14": 0.028999999165534973,
+        "15": 0.019999999552965164,
+        "16": 0.04100000113248825
+      },
+      "pred_drive_pose": "black",
+      "pred_live_pose": "black",
+      "pred_live_hands_and_pose": "black"
+    },
+    {
+      "video": "People/58. Son/MVI_5072.MOV",
+      "label": "son",
+      "frames": 7,
+      "ok_drive_pose": false,
+      "ok_live_pose": false,
+      "ok_live_hands_and_pose": false,
+      "pose_err_sw": {
+        "0": 0.010999999940395355,
+        "11": 0.01600000075995922,
+        "12": 0.007000000216066837,
+        "13": 0.023000000044703484,
+        "14": 0.03799999877810478,
+        "15": 0.024000000208616257,
+        "16": 0.028999999165534973
+      },
+      "pred_drive_pose": "mouse",
+      "pred_live_pose": "mouse",
+      "pred_live_hands_and_pose": "mouse"
+    },
+    {
+      "video": "Places/33. India/MVI_3574.MOV",
+      "label": "india",
+      "frames": 40,
+      "ok_drive_pose": true,
+      "ok_live_pose": true,
+      "ok_live_hands_and_pose": true,
+      "pose_err_sw": {
+        "0": 0.023000000044703484,
+        "11": 0.01600000075995922,
+        "12": 0.02800000086426735,
+        "13": 0.01899999938905239,
+        "14": 0.027000000700354576,
+        "15": 0.012000000104308128,
+        "16": 0.09300000220537186
+      },
+      "pred_drive_pose": "india",
+      "pred_live_pose": "india",
+      "pred_live_hands_and_pose": "india"
+    },
+    {
+      "video": "Adjectives/18. curved/MVI_9759.MOV",
+      "label": "curved",
+      "frames": 72,
+      "ok_drive_pose": true,
+      "ok_live_pose": true,
+      "ok_live_hands_and_pose": true,
+      "pose_err_sw": {
+        "0": 0.01600000075995922,
+        "11": 0.017000000923871994,
+        "12": 0.017999999225139618,
+        "13": 0.02500000037252903,
+        "14": 0.03700000047683716,
+        "15": 0.04600000008940697,
+        "16": 0.061000000685453415
+      },
+      "pred_drive_pose": "curved",
+      "pred_live_pose": "curved",
+      "pred_live_hands_and_pose": "curved"
+    }
+  ]
+}

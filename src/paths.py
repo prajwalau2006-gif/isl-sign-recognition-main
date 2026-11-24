@@ -39,6 +39,11 @@ def landmarks_cache_path() -> Path:
     return data_dir() / "features_48_flattened.npy"
 
 
+def pose_cache_path() -> Path:
+    """Upper-body pose (4257, 48, 33, 2) aligned with the landmark cache (scripts/build_pose_cache.py)."""
+    return data_dir() / "pose_48.npy"
+
+
 def legacy_kinematic_cache_path() -> Path:
     """Legacy 374-D cache used by the original (pre-audit) benchmark."""
     return data_dir() / "features_48_kinematic_374.npy"

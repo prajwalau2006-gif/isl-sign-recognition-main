@@ -1,0 +1,883 @@
+{
+  "mode": "sign",
+  "summary": {
+    "fps25": {
+      "include_exact_single_correct_sign": 8,
+      "include_clips": 10,
+      "include_not_sure": 1,
+      "islvt_words_recognised": 0
+    },
+    "fps8": {
+      "include_exact_single_correct_sign": 9,
+      "include_clips": 10,
+      "include_not_sure": 1,
+      "islvt_words_recognised": 0
+    }
+  },
+  "rows": [
+    {
+      "demo": "loud",
+      "kind": "include",
+      "expected": "loud",
+      "frames": 56,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [],
+        "not_sure": 1,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.6668,
+            "top5": [
+              "big large",
+              "loud",
+              "crowd"
+            ]
+          }
+        ],
+        "correct": true
+      },
+      "fps8": {
+        "signs": [],
+        "not_sure": 1,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.385,
+            "top5": [
+              "big large",
+              "loud",
+              "crowd"
+            ]
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "demo": "old",
+      "kind": "include",
+      "expected": "old",
+      "frames": 62,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [
+          "old"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "old",
+            "confidence": 0.999,
+            "top5": [
+              "old",
+              "yesterday",
+              "hat"
+            ]
+          }
+        ],
+        "correct": true
+      },
+      "fps8": {
+        "signs": [
+          "old"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "old",
+            "confidence": 0.9986,
+            "top5": [
+              "old",
+              "yesterday",
+              "hat"
+            ]
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "demo": "dress",
+      "kind": "include",
+      "expected": "dress",
+      "frames": 51,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [
+          "clothing"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "clothing",
+            "confidence": 0.9754,
+            "top5": [
+              "clothing",
+              "dress",
+              "man"
+            ]
+          }
+        ],
+        "correct": false
+      },
+      "fps8": {
+        "signs": [
+          "dress"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "dress",
+            "confidence": 0.9864,
+            "top5": [
+              "dress",
+              "clothing",
+              "man"
+            ]
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "demo": "wide",
+      "kind": "include",
+      "expected": "wide",
+      "frames": 48,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [
+          "wide"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "wide",
+            "confidence": 0.9989,
+            "top5": [
+              "wide",
+              "narrow",
+              "bird"
+            ]
+          }
+        ],
+        "correct": true
+      },
+      "fps8": {
+        "signs": [
+          "wide"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "wide",
+            "confidence": 0.9988,
+            "top5": [
+              "wide",
+              "narrow",
+              "bird"
+            ]
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "demo": "happy",
+      "kind": "include",
+      "expected": "happy",
+      "frames": 58,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [
+          "happy"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "happy",
+            "confidence": 0.9986,
+            "top5": [
+              "happy",
+              "thank you",
+              "light"
+            ]
+          }
+        ],
+        "correct": true
+      },
+      "fps8": {
+        "signs": [
+          "happy"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "happy",
+            "confidence": 0.9988,
+            "top5": [
+              "happy",
+              "thank you",
+              "market"
+            ]
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "demo": "short",
+      "kind": "include",
+      "expected": "short",
+      "frames": 61,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [
+          "short"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "short",
+            "confidence": 0.9993,
+            "top5": [
+              "short",
+              "bedroom",
+              "soldier"
+            ]
+          }
+        ],
+        "correct": true
+      },
+      "fps8": {
+        "signs": [
+          "short"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "short",
+            "confidence": 0.9986,
+            "top5": [
+              "short",
+              "soldier",
+              "sport"
+            ]
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "demo": "thick",
+      "kind": "include",
+      "expected": "thick",
+      "frames": 72,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [
+          "thick"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "thick",
+            "confidence": 0.9992,
+            "top5": [
+              "thick",
+              "woman",
+              "cool"
+            ]
+          }
+        ],
+        "correct": true
+      },
+      "fps8": {
+        "signs": [
+          "thick"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "thick",
+            "confidence": 0.9993,
+            "top5": [
+              "thick",
+              "cool",
+              "woman"
+            ]
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "demo": "black",
+      "kind": "include",
+      "expected": "black",
+      "frames": 48,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [
+          "black"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "black",
+            "confidence": 0.9986,
+            "top5": [
+              "black",
+              "saturday",
+              "dream"
+            ]
+          }
+        ],
+        "correct": true
+      },
+      "fps8": {
+        "signs": [
+          "black"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "black",
+            "confidence": 0.9983,
+            "top5": [
+              "black",
+              "saturday",
+              "grey"
+            ]
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "demo": "india",
+      "kind": "include",
+      "expected": "india",
+      "frames": 40,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [
+          "india"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "india",
+            "confidence": 0.9985,
+            "top5": [
+              "india",
+              "attack",
+              "king"
+            ]
+          }
+        ],
+        "correct": true
+      },
+      "fps8": {
+        "signs": [
+          "india"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "india",
+            "confidence": 0.9989,
+            "top5": [
+              "india",
+              "court",
+              "attack"
+            ]
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "demo": "curved",
+      "kind": "include",
+      "expected": "curved",
+      "frames": 72,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [
+          "curved"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "curved",
+            "confidence": 0.9981,
+            "top5": [
+              "curved",
+              "low",
+              "hello"
+            ]
+          }
+        ],
+        "correct": true
+      },
+      "fps8": {
+        "signs": [
+          "curved"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "curved",
+            "confidence": 0.9978,
+            "top5": [
+              "curved",
+              "low",
+              "hello"
+            ]
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "demo": "1 hello you how",
+      "kind": "islvt",
+      "expected": "hello you how",
+      "frames": 93,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [
+          "healthy"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "healthy",
+            "confidence": 0.9594,
+            "top5": [
+              "healthy",
+              "laptop",
+              "how are you"
+            ]
+          }
+        ]
+      },
+      "fps8": {
+        "signs": [
+          "healthy"
+        ],
+        "not_sure": 0,
+        "events": [
+          {
+            "type": "sign",
+            "label": "healthy",
+            "confidence": 0.9722,
+            "top5": [
+              "healthy",
+              "table",
+              "shoes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "demo": "10 granfather sick  (2)",
+      "kind": "islvt",
+      "expected": "granfather sick",
+      "frames": 162,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [],
+        "not_sure": 1,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.3282,
+            "top5": [
+              "soldier",
+              "sister",
+              "we"
+            ]
+          }
+        ]
+      },
+      "fps8": {
+        "signs": [],
+        "not_sure": 1,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.2696,
+            "top5": [
+              "soldier",
+              "we",
+              "sister"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "demo": "11 grand mother market go  (2)",
+      "kind": "islvt",
+      "expected": "grand mother market go",
+      "frames": 207,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [],
+        "not_sure": 2,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.3071,
+            "top5": [
+              "sister",
+              "horse",
+              "soldier"
+            ]
+          },
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.2667,
+            "top5": [
+              "sister",
+              "you (plural)",
+              "soldier"
+            ]
+          }
+        ]
+      },
+      "fps8": {
+        "signs": [],
+        "not_sure": 2,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.2699,
+            "top5": [
+              "sister",
+              "horse",
+              "soldier"
+            ]
+          },
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.4785,
+            "top5": [
+              "sister",
+              "soldier",
+              "you (plural)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "demo": "12 grandmother market go will  (2)",
+      "kind": "islvt",
+      "expected": "grandmother market go will",
+      "frames": 291,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [],
+        "not_sure": 2,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.4127,
+            "top5": [
+              "soldier",
+              "horse",
+              "sister"
+            ]
+          },
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.498,
+            "top5": [
+              "sister",
+              "you (plural)",
+              "pocket"
+            ]
+          }
+        ]
+      },
+      "fps8": {
+        "signs": [],
+        "not_sure": 2,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.3965,
+            "top5": [
+              "soldier",
+              "horse",
+              "we"
+            ]
+          },
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.5271,
+            "top5": [
+              "sister",
+              "pocket",
+              "you (plural)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "demo": "13 before grand mother market go finish  (2)",
+      "kind": "islvt",
+      "expected": "before grand mother market go finish",
+      "frames": 243,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [],
+        "not_sure": 2,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.3206,
+            "top5": [
+              "soldier",
+              "horse",
+              "sister"
+            ]
+          },
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.4749,
+            "top5": [
+              "soldier",
+              "we",
+              "fish"
+            ]
+          }
+        ]
+      },
+      "fps8": {
+        "signs": [],
+        "not_sure": 2,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.3486,
+            "top5": [
+              "soldier",
+              "horse",
+              "sister"
+            ]
+          },
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.4668,
+            "top5": [
+              "soldier",
+              "we",
+              "year"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "demo": "14 baby cute  (2)",
+      "kind": "islvt",
+      "expected": "baby cute",
+      "frames": 120,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [],
+        "not_sure": 1,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.3625,
+            "top5": [
+              "soldier",
+              "we",
+              "fish"
+            ]
+          }
+        ]
+      },
+      "fps8": {
+        "signs": [],
+        "not_sure": 1,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.2996,
+            "top5": [
+              "soldier",
+              "we",
+              "fish"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "demo": "16 they apply divorce  (2)",
+      "kind": "islvt",
+      "expected": "they apply divorce",
+      "frames": 195,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [
+          "year"
+        ],
+        "not_sure": 1,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.3272,
+            "top5": [
+              "soldier",
+              "sister",
+              "horse"
+            ]
+          },
+          {
+            "type": "sign",
+            "label": "year",
+            "confidence": 0.8195,
+            "top5": [
+              "year",
+              "month",
+              "friend"
+            ]
+          }
+        ]
+      },
+      "fps8": {
+        "signs": [],
+        "not_sure": 2,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.2618,
+            "top5": [
+              "sister",
+              "soldier",
+              "horse"
+            ]
+          },
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.6685,
+            "top5": [
+              "year",
+              "soldier",
+              "horse"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "demo": "17 we place see go which  (2)",
+      "kind": "islvt",
+      "expected": "we place see go which",
+      "frames": 225,
+      "fps": 25.0,
+      "fps25": {
+        "signs": [],
+        "not_sure": 2,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.4343,
+            "top5": [
+              "soldier",
+              "horse",
+              "we"
+            ]
+          },
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.4987,
+            "top5": [
+              "soldier",
+              "we",
+              "horse"
+            ]
+          }
+        ]
+      },
+      "fps8": {
+        "signs": [],
+        "not_sure": 2,
+        "events": [
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.3485,
+            "top5": [
+              "soldier",
+              "horse",
+              "medicine"
+            ]
+          },
+          {
+            "type": "unknown",
+            "label": null,
+            "confidence": 0.2628,
+            "top5": [
+              "we",
+              "soldier",
+              "horse"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

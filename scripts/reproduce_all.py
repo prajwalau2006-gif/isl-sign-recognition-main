@@ -52,6 +52,27 @@ def run(args: list[str], marker: Path | None = None):
     raise SystemExit(f"step failed with exit status {rc}: {' '.join(args)}")
 
 
+def run_tests():
+    """pytest, judged by its JUnit report: a native crash during interpreter shutdown (seen on this
+    Windows/PyTorch setup after all tests finished) must not hide or fake the real result."""
+    import xml.etree.ElementTree as ET
+    report = ROOT / "reports" / "tests" / "junit.xml"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    args = [PY, "-m", "pytest", "tests", "-q", f"--junitxml={report}"]
+    print("\n>>>", " ".join(args), flush=True)
+    t0 = time.time()
+    rc = subprocess.run(args, cwd=ROOT).returncode
+    if not report.exists() or report.stat().st_mtime < t0 - 1:
+        raise SystemExit(f"tests did not produce a report (exit status {rc})")
+    suite = ET.parse(report).getroot()
+    suite = suite if suite.tag == "testsuite" else suite.find("testsuite")
+    fails, errs, total = int(suite.get("failures", 0)), int(suite.get("errors", 0)), int(suite.get("tests", 0))
+    if fails or errs or total == 0:
+        raise SystemExit(f"tests failed: {fails} failures, {errs} errors of {total}")
+    if rc != 0:
+        print(f"    note: pytest exit status {rc} after {total} tests passed (shutdown crash); report is clean.")
+
+
 def done(exp: str) -> Path:
     return ROOT / "reports" / "v2" / exp / "COMPLETE.json"
 
@@ -68,7 +89,7 @@ def main():
 
     run([PY, "scripts/verify_data.py"])
     if not a.skip_tests:
-        run([PY, "-m", "pytest", "tests", "-q"])
+        run_tests()
     run([PY, "scripts/audit_phase1_integrity.py"], ROOT / "reports" / "audit" / "phase1_integrity_audit.json")
 
     if a.quick:

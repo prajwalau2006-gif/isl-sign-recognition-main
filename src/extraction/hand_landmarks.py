@@ -160,6 +160,99 @@ def extract_video(video_path: str | Path, n_frames: int = 48, model_path: Path |
     return feats, flags, stats
 
 
+POSE_MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/pose_landmarker/"
+                  "pose_landmarker_full/float16/latest/pose_landmarker_full.task")
+DEFAULT_POSE_MODEL_PATH = DEFAULT_MODEL_PATH.parent / "pose_landmarker_full.task"
+
+
+def ensure_pose_model(path: Path = DEFAULT_POSE_MODEL_PATH) -> Path:
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        urllib.request.urlretrieve(POSE_MODEL_URL, tmp)
+        tmp.replace(path)
+    return path
+
+
+class PoseExtractor:
+    """MediaPipe PoseLandmarker (BlazePose full, VIDEO mode): 33 body points (x, y) per frame.
+
+    v3 features use the shoulders, nose, elbows and wrists as a body reference frame. The training
+    pose comes from the AI4Bharat MediaPipe keypoints of the same INCLUDE videos (BlazePose family).
+    """
+
+    def __init__(self, model_path: Path | None = None):
+        import mediapipe as mp
+        self.mp = mp
+        opts = mp.tasks.vision.PoseLandmarkerOptions(
+            base_options=mp.tasks.BaseOptions(model_asset_path=str(model_path or ensure_pose_model())),
+            running_mode=mp.tasks.vision.RunningMode.VIDEO, num_poses=1,
+            min_pose_detection_confidence=0.5, min_pose_presence_confidence=0.5, min_tracking_confidence=0.5)
+        self.landmarker = mp.tasks.vision.PoseLandmarker.create_from_options(opts)
+
+    def close(self):
+        self.landmarker.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def detect(self, frame_bgr: np.ndarray, timestamp_ms: int) -> np.ndarray:
+        """Returns (66,) = 33 x (x, y); zeros when no person is detected."""
+        import cv2
+        mp = self.mp
+        res = self.landmarker.detect_for_video(
+            mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)), timestamp_ms)
+        out = np.zeros(66, np.float32)
+        if res.pose_landmarks:
+            out[:] = np.asarray([[p.x, p.y] for p in res.pose_landmarks[0]], np.float32).ravel()
+        return out
+
+
+def extract_video_fullrate(video_path: str | Path, model_path: Path | None = None, max_side: int | None = None,
+                           with_pose: bool = False):
+    """Landmarks for EVERY frame (for continuous-stream experiments).
+
+    Returns (seq, fps): seq is (T, 128) hands, or (T, 194) hands + 33 pose points when with_pose.
+    Same detector settings and slot policy as training. ``max_side`` optionally downsizes large
+    frames first (normalised coordinates are unaffected).
+    """
+    import cv2
+    cap = cv2.VideoCapture(str(video_path))
+    if not cap.isOpened():
+        raise RuntimeError(f"Could not open video {video_path}")
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    rows = []
+    frame_no = 0
+    pose_ex = PoseExtractor() if with_pose else None
+    try:
+        with HandLandmarkExtractor(model_path) as ex:
+            while True:
+                ok, frame = cap.read()
+                if not ok:
+                    break
+                if max_side and max(frame.shape[:2]) > max_side:
+                    s = max_side / max(frame.shape[:2])
+                    frame = cv2.resize(frame, (int(frame.shape[1] * s), int(frame.shape[0] * s)))
+                ts = int(frame_no * 1000 / fps) * 2
+                hands, handed, _ = ex.detect(frame, ts)
+                f, fl, _ = assign_slots(hands, handed)
+                row = [f.reshape(126), fl.astype(np.float32)]
+                if pose_ex is not None:
+                    row.append(pose_ex.detect(frame, ts))
+                rows.append(np.concatenate(row))
+                frame_no += 1
+    finally:
+        cap.release()
+        if pose_ex is not None:
+            pose_ex.close()
+    if not rows:
+        raise RuntimeError("No frames decoded")
+    return np.stack(rows).astype(np.float32), float(fps)
+
+
 def to_sequence(feats: np.ndarray, flags: np.ndarray) -> np.ndarray:
     """(T,2,21,3)+(T,2) -> (T,128), the layout of data/features_48_flattened.npy."""
     T = feats.shape[0]

@@ -33,7 +33,7 @@ from sklearn.metrics import (accuracy_score, classification_report, f1_score, pr
 
 from src import paths
 from src.data.features_v2 import fill_short_gaps, make_feature_builder
-from src.data.splits import class_list, encode_labels, load_manifest, load_raw_landmarks, load_split
+from src.data.splits import class_list, encode_labels, load_manifest, load_raw_frames, load_raw_landmarks, load_split
 from src.models.sequence_models import build_model
 
 MODEL_ORDER = ["MLP", "CNN", "LSTM", "BiLSTM", "LSTM_Attention", "BiLSTM_Attention",
@@ -95,9 +95,10 @@ def evaluate_experiment(exp: str, data: dict, device) -> pd.DataFrame | None:
     raw_cache = {}
     for ck_path in sorted(ck_dir.glob("*.pth")):
         ck, fb, model = load_ckpt_model(ck_path, device)
-        key = (ck["fill_gaps"], ck["max_gap"])
+        key = (ck["feature_set"], ck["fill_gaps"], ck["max_gap"])
         if key not in raw_cache:
-            r = fill_short_gaps(data["raw_np"], ck["max_gap"]) if ck["fill_gaps"] else data["raw_np"]
+            base = load_raw_frames(ck["feature_set"]) if ck["feature_set"] == "v3" else data["raw_np"]
+            r = fill_short_gaps(base, ck["max_gap"]) if ck["fill_gaps"] else base
             raw_cache[key] = torch.from_numpy(r).to(device)
         raw = raw_cache[key]
         vp = predict(fb, model, raw, data["idx"]["val"])
