@@ -57,20 +57,37 @@ class PrototypeMemory:
         os.replace(tmp, self.dir / "custom_signs.json")
 
     # ------------------------------------------------------------------ API
-    def add_example(self, label: str, embedding: np.ndarray) -> int:
+    def add_example(self, label: str, embedding: np.ndarray, segment: np.ndarray | None = None) -> int:
         label = label.strip()
         if not label:
             raise ValueError("label must not be empty")
         self.examples.setdefault(label, []).append(np.asarray(embedding, np.float32))
+        if segment is not None:
+            fn_frames = f"sign_{hashlib.md5(label.encode('utf-8')).hexdigest()[:12]}_frames.npy"
+            np.save(self.dir / fn_frames, np.asarray(segment, np.float32))
         self._save()
         return len(self.examples[label])
+
+    def get_frames(self, label: str) -> np.ndarray | None:
+        fn = f"sign_{hashlib.md5(label.encode('utf-8')).hexdigest()[:12]}_frames.npy"
+        p = self.dir / fn
+        if p.exists():
+            try:
+                return np.load(p)
+            except Exception:
+                return None
+        return None
 
     def remove(self, label: str) -> bool:
         if label in self.examples:
             del self.examples[label]
-            stale = self.dir / f"sign_{hashlib.md5(label.encode('utf-8')).hexdigest()[:12]}.npy"
+            h = hashlib.md5(label.encode('utf-8')).hexdigest()[:12]
+            stale = self.dir / f"sign_{h}.npy"
             if stale.exists():
                 stale.unlink()
+            stale_f = self.dir / f"sign_{h}_frames.npy"
+            if stale_f.exists():
+                stale_f.unlink()
             self._save()
             return True
         return False

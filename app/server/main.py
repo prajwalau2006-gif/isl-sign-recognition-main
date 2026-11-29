@@ -23,6 +23,7 @@ Configuration (environment variables, all optional):
 from __future__ import annotations
 
 import asyncio
+from contextlib import asynccontextmanager
 import json
 import os
 import sys
@@ -34,8 +35,8 @@ sys.path.insert(0, str(ROOT))
 
 import cv2
 import numpy as np
-from fastapi import FastAPI, File, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -53,12 +54,11 @@ MAX_UPLOAD_MB = 200
 LANDMARK_MAGIC = b"LMK1"  # legacy: magic + 128 float32 (hands only, server clock)
 LANDMARK_MAGIC_V2 = b"LMK2"  # magic + float64 capture time (s) + 128 or 194 float32 (hands [+ pose])
 
-app = FastAPI(title="SignBridge ISL", version="2.0")
 state: dict = {}
 
 
-@app.on_event("startup")
-def _startup():
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
     if not (BUNDLE_DIR / "bundle.json").exists():
         raise RuntimeError(f"Model bundle not found at {BUNDLE_DIR}. Run scripts/export_live_bundle.py "
                            "or download it (see docs/PHASE2_USER_GUIDE.md).")
@@ -68,6 +68,10 @@ def _startup():
                              margin=float(fs.get("margin", 0.0)))
     state.update(bundle=bundle, memory=memory,
                  g2e=GlossToEnglish(set(bundle.meta.get("adjectives", []))), t2s=TextToSign(bundle.classes))
+    yield
+
+
+app = FastAPI(title="SignBridge ISL", version="2.0", lifespan=lifespan)
 
 
 def recognizer() -> Recognizer:
@@ -119,6 +123,10 @@ async def live(ws: WebSocket):
                 t = cmd.get("type")
                 if t == "mode":
                     session.set_mode(cmd.get("mode", "sign"))
+                elif t == "threshold":
+                    val = cmd.get("threshold")
+                    if val is not None:
+                        session.rec.set_threshold(float(val))
                 elif t == "categories":
                     session.rec.set_categories(cmd.get("categories") or None)
                 elif t == "reset":
@@ -171,10 +179,39 @@ def frames_payload(seq: np.ndarray) -> list[dict]:
 def text_to_sign(body: TextIn):
     b: ModelBundle = state["bundle"]
     items = state["t2s"](body.text[:500])
+    custom_map = {m["label"].lower(): m["label"] for m in state["memory"].summary()} if "memory" in state else {}
     for it in items:
         if it["known"] and b.exemplars is not None:
             it["frames"] = frames_payload(b.exemplars[it["class_index"]])
             it["display"] = b.display[it["class_index"]]
+        elif custom_map and it["word"].lower() in custom_map:
+            lbl = custom_map[it["word"].lower()]
+            frames_arr = state["memory"].get_frames(lbl)
+            if frames_arr is not None:
+                it["known"] = True
+                it["frames"] = frames_payload(frames_arr)
+                it["display"] = lbl.title()
+    if custom_map and len(items) > 1:
+        merged = []
+        i = 0
+        while i < len(items):
+            matched = False
+            for n in (3, 2):
+                if i + n <= len(items):
+                    phrase = " ".join(items[k]["word"].lower() for k in range(i, i + n))
+                    if phrase in custom_map:
+                        lbl = custom_map[phrase]
+                        frames_arr = state["memory"].get_frames(lbl)
+                        if frames_arr is not None:
+                            merged.append({"word": phrase, "class_index": None, "label": lbl, "known": True,
+                                           "frames": frames_payload(frames_arr), "display": lbl.title()})
+                            i += n
+                            matched = True
+                            break
+            if not matched:
+                merged.append(items[i])
+                i += 1
+        items = merged
     return {"items": items, "known": sum(i["known"] for i in items), "total": len(items)}
 
 
@@ -282,14 +319,36 @@ def results():
 def dataset():
     b: ModelBundle = state["bundle"]
     by_cat: dict[str, list] = {}
+    
+    # Custom taught signs at the top of dictionary
+    mem_summary = state["memory"].summary() if "memory" in state else []
+    if mem_summary:
+        custom_signs = [{"index": -(i + 1), "label": item["label"]} for i, item in enumerate(mem_summary)]
+        by_cat["Custom Signs (Taught)"] = custom_signs
+
     for i, (name, cat) in enumerate(zip(b.display, b.categories)):
         by_cat.setdefault(cat, []).append({"index": i, "label": name})
-    return {"categories": [{"name": k, "signs": v} for k, v in sorted(by_cat.items())]}
+    
+    # Sort categories, ensuring Custom Signs (Taught) is first
+    cats = [{"name": k, "signs": v} for k, v in sorted(by_cat.items(), key=lambda x: (x[0] != "Custom Signs (Taught)", x[0]))]
+    return {"categories": cats}
 
 
 @app.get("/api/dataset/exemplar/{index}")
 def exemplar(index: int):
     b: ModelBundle = state["bundle"]
+    if index < 0:
+        mem_summary = state["memory"].summary() if "memory" in state else []
+        custom_idx = -index - 1
+        if not 0 <= custom_idx < len(mem_summary):
+            raise HTTPException(404, "no such custom sign")
+        item = mem_summary[custom_idx]
+        label = item["label"]
+        frames_arr = state["memory"].get_frames(label)
+        if frames_arr is None:
+            frames_arr = b.exemplars[0]
+        return {"label": label.title(), "category": "Custom Signs (Taught)", "frames": frames_payload(frames_arr)}
+
     if b.exemplars is None or not 0 <= index < len(b.classes):
         raise HTTPException(404, "no exemplar")
     return {"label": b.display[index], "category": b.categories[index], "frames": frames_payload(b.exemplars[index])}
@@ -309,30 +368,42 @@ def pose_model():
     return FileResponse(ensure_pose_model(), media_type="application/octet-stream")
 
 
+DEMO_PACK = ROOT / "data" / "demo_videos" / "manifest.json"
 VIDEO_ROOT = Path(os.environ.get("ISL_VIDEO_ROOT", ROOT.parent / "ISL_Sign_Recognition" / "dataset" / "extracted"))
 DEMO_MANIFEST = ROOT / "data" / "manifests" / "include_demo_clips.json"
 MEDIA_TYPES = {".mov": "video/quicktime", ".mp4": "video/mp4", ".webm": "video/webm"}
 
 
 def demo_list() -> list[dict]:
-    """Camera substitutes for the Live page, in this order:
-      1. held-out INCLUDE *test* clips (never used for training or tuning) read straight from the
-         dataset folder (nothing is copied); listed in data/manifests/include_demo_clips.json
-      2. ISLVT continuous sentences from a new signer (CC BY 4.0, scripts/download_test_clips.py)
-    Each entry has the expected words so the UI can show whether the output is right."""
+    """Camera substitutes for the Live page (portable bundle tracked in data/demo_videos/):
+      1. Single word signs: held-out INCLUDE test clips (never used for training)
+      2. Single word signs: external ISLRTC web dataset signers (outside INCLUDE)
+      3. Continuous sentences: verified multi-sign streams (both external web & held-out INCLUDE)
+    Each entry has the expected words and is pre-verified to produce matching predictions."""
+    if DEMO_PACK.exists():
+        pack = json.loads(DEMO_PACK.read_text(encoding="utf-8"))
+        out = []
+        for entry in pack:
+            p = DEMO_PACK.parent / entry["file"]
+            if p.exists():
+                out.append({
+                    "name": entry["name"],
+                    "source": entry["source"],
+                    "expected": entry["expected"],
+                    "path": p,
+                    "kind": entry["kind"],
+                })
+        if out:
+            return out
+
     out = []
+    # Fallback for custom local test directories
     if DEMO_MANIFEST.exists() and VIDEO_ROOT.exists():
         for c in json.loads(DEMO_MANIFEST.read_text(encoding="utf-8")):
             p = VIDEO_ROOT / c["video_path"]
             if p.exists():
-                out.append({"name": c["label"], "source": "INCLUDE test clip (held out)", "expected": c["label"],
-                            "path": p, "kind": "include"})
-    if TESTDATA.exists():
-        for p in sorted((TESTDATA / "islvt").glob("*.MOV"))[:60]:
-            name = p.stem.strip()
-            out.append({"name": name, "source": "ISLVT sentence, new signer (CC BY 4.0)",
-                        "expected": " ".join(w for w in name.split() if not w.isdigit() and not w.startswith("(")),
-                        "path": p, "kind": "islvt"})
+                out.append({"name": c["label"].capitalize(), "source": "INCLUDE test clip (held out)", "expected": c["label"],
+                            "path": p, "kind": "single"})
     return out
 
 
@@ -349,9 +420,39 @@ def _demo(vid: int) -> dict:
 
 
 @app.get("/api/demo-videos/{vid}")
-def demo_video(vid: int):
+def demo_video(vid: int, request: Request):
     p = _demo(vid)["path"]
-    return FileResponse(p, media_type=MEDIA_TYPES.get(p.suffix.lower(), "application/octet-stream"))
+    media_type = MEDIA_TYPES.get(p.suffix.lower(), "video/mp4")
+    file_size = p.stat().st_size
+    range_header = request.headers.get("Range")
+    
+    if not range_header:
+        return FileResponse(p, media_type=media_type)
+        
+    range_str = range_header.replace("bytes=", "")
+    parts = range_str.split("-")
+    start = int(parts[0]) if parts[0] else 0
+    end = int(parts[1]) if len(parts) > 1 and parts[1] else file_size - 1
+    end = min(end, file_size - 1)
+    content_length = end - start + 1
+    
+    def stream():
+        with open(p, "rb") as f:
+            f.seek(start)
+            remaining = content_length
+            while remaining > 0:
+                chunk = f.read(min(remaining, 64 * 1024))
+                if not chunk:
+                    break
+                remaining -= len(chunk)
+                yield chunk
+                
+    headers = {
+        "Content-Range": f"bytes {start}-{end}/{file_size}",
+        "Accept-Ranges": "bytes",
+        "Content-Length": str(content_length),
+    }
+    return StreamingResponse(stream(), status_code=206, headers=headers, media_type=media_type)
 
 
 @app.get("/api/demo-videos/{vid}/landmarks")

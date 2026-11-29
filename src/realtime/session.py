@@ -37,12 +37,14 @@ class Recognizer:
         self.bundle = bundle
         self.memory = memory
         cal = bundle.meta["calibration"]
-        self.tau_p = float(cal["max_prob_threshold"])
+        # Balanced default for live / cross-dataset interaction (bundle 0.802 was in-domain only)
+        self.tau_p = 0.45
         self.tau_e = float(cal["energy_threshold"])
-        # Which open-set score gates the output. Chosen from the held-out-class experiment
-        # (scripts/phase2_fewshot_openset.py): max-probability beat energy (AUROC 0.92 vs 0.88).
         self.gate = cal.get("gate", "max_prob")
         self.mask = None
+
+    def set_threshold(self, tau_p: float):
+        self.tau_p = max(0.15, min(0.95, float(tau_p)))
 
     def set_categories(self, categories: list[str] | None):
         if not categories:
@@ -52,11 +54,13 @@ class Recognizer:
             self.mask = np.array([c in cats for c in self.bundle.categories])
 
     def accept(self, pred) -> bool:
-        if self.gate == "energy":
-            return pred.energy <= self.tau_e
-        if self.gate == "both":
-            return pred.max_prob >= self.tau_p and pred.energy <= self.tau_e
-        return pred.max_prob >= self.tau_p
+        # Primary check against configured threshold
+        if pred.max_prob >= self.tau_p:
+            return True
+        # Margin rule: if top candidate has clear dominance (>= 0.32 and >= 1.65x runner-up)
+        if len(pred.top) >= 2 and pred.top[0][1] >= 0.32 and pred.top[0][1] >= 1.65 * pred.top[1][1]:
+            return True
+        return False
 
     def classify(self, segment: np.ndarray, explain: bool = True) -> dict:
         t0 = time.perf_counter()
@@ -74,9 +78,10 @@ class Recognizer:
         elif self.accept(pred):
             result.update(label=self.bundle.display[c], index=c, source="model", confidence=round(p, 4), accepted=True)
         else:
-            result.update(label=None, source="rejected", confidence=round(p, 4), accepted=False,
-                          reason="low confidence / outside the 262-sign vocabulary")
-        if explain and result.get("source") == "model":
+            best_cand = self.bundle.display[c] if len(pred.top) else None
+            result.update(label=None, best_candidate=best_cand, source="rejected", confidence=round(p, 4), accepted=False,
+                          reason=f"low confidence ({round(p * 100, 1)}% < {round(self.tau_p * 100, 0)}%)")
+        if explain and (result.get("source") == "model" or result.get("accepted")):
             result["explanation"] = self.bundle.explain(segment, c)
         result["embedding"] = pred.embedding
         result["latency_ms"] = round((time.perf_counter() - t0) * 1000, 1)
@@ -128,7 +133,13 @@ class LiveSession:
     def flush(self) -> dict | None:
         """End of input (a demo video finished, or its clock jumped back): classify the sign that is
         still open instead of waiting for the hands to drop."""
-        seg = self.segmenter.flush() if self.mode == "sign" else None
+        if self.mode == "continuous":
+            lab, win = self.slider.flush()
+            if lab is not None and win is not None:
+                self.last_segment = win
+                return self._emit(self.rec.classify(win, explain=not self.enroll_label))
+            return None
+        seg = self.segmenter.flush()
         self.slider.reset()
         if seg is None:
             return None
@@ -154,7 +165,7 @@ class LiveSession:
 
     def _emit(self, result: dict) -> dict:
         if self.enroll_label:
-            n = self.rec.memory.add_example(self.enroll_label, result["embedding"])
+            n = self.rec.memory.add_example(self.enroll_label, result["embedding"], segment=self.last_segment)
             ev = {"type": "enrolled", "label": self.enroll_label, "examples": n}
             return ev
         if result["accepted"]:

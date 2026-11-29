@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Explanation, Frame, TopK } from "../lib/api";
 import { clipBox, drawAvatar, SOURCE_ASPECT, withAspect } from "../lib/skeleton";
 
@@ -62,38 +63,137 @@ export function TopKBars({ items, highlight }: { items: TopK[]; highlight?: numb
   );
 }
 
-/** Animated human avatar for exemplar signs (text-to-sign, dictionary): body + arms + hands. */
-export function SkeletonPlayer({ frames: raw, fps = 16, size = 260, loop = true, onDone, label, aspect = SOURCE_ASPECT }: {
-  frames: Frame[]; fps?: number; size?: number; loop?: boolean; onDone?: () => void; label?: string; aspect?: number;
+/** Animated humanoid avatar for exemplar signs with interactive playback speed & delay controls. */
+export function SkeletonPlayer({ frames: raw, fps = 16, size = 320, loop = true, onDone, label, aspect = SOURCE_ASPECT, showControls = true }: {
+  frames: Frame[]; fps?: number; size?: number; loop?: boolean; onDone?: () => void; label?: string; aspect?: number; showControls?: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [i, setI] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [speed, setSpeed] = useState(1.0);
   const frames = useMemo(() => raw.map((f) => withAspect(f, aspect)), [raw, aspect]);
-  const box = useMemo(() => clipBox(frames, 0.03, 1.6), [frames]);
+  const box = useMemo(() => clipBox(frames, 0.03, 1.15), [frames]);
+
   useEffect(() => setI(0), [frames]);
+
+  const effectiveFps = Math.max(1, fps * speed);
+  const delayMs = Math.round(1000 / effectiveFps);
+
   useEffect(() => {
-    if (!frames.length) return;
+    if (!frames.length || !playing) return;
     const id = setInterval(() => {
       setI((k) => {
         if (k + 1 >= frames.length) {
-          if (!loop) { clearInterval(id); onDone?.(); return k; }
+          if (!loop) { clearInterval(id); setPlaying(false); onDone?.(); return k; }
           return 0;
         }
         return k + 1;
       });
-    }, 1000 / fps);
+    }, delayMs);
     return () => clearInterval(id);
-  }, [frames, fps, loop, onDone]);
+  }, [frames, effectiveFps, delayMs, playing, loop, onDone]);
+
   useEffect(() => {
     const ctx = ref.current?.getContext("2d");
-    if (ctx && frames[i]) drawAvatar(ctx, frames[i], { box, handScale: 1.6 });
+    if (ctx && frames[i]) drawAvatar(ctx, frames[i], { box, handScale: 1.15 });
   }, [i, frames, box]);
+
+  const handleSeek = (newIdx: number) => {
+    setI(Math.max(0, Math.min(frames.length - 1, newIdx)));
+  };
+
   return (
-    <div className="relative w-full overflow-hidden rounded-xl bg-[#f3f2ef]" style={{ maxWidth: size, aspectRatio: "4 / 3" }}>
-      <canvas ref={ref} width={size * 2} height={size * 1.5} className="h-full w-full" aria-label={label ? `Avatar performing the sign ${label}` : "Sign avatar animation"} />
-      {label && <div className="absolute left-2 top-2 rounded-md bg-white/90 px-2 py-0.5 text-xs font-semibold">{label}</div>}
-      <div className="absolute bottom-1 left-2 text-[10px] text-muted">avatar from a real recording · hands shown 1.6× larger</div>
-      <div className="absolute bottom-1 right-2 text-[10px] text-muted tabular">{i + 1}/{frames.length}</div>
+    <div className="flex w-full flex-col gap-2" style={{ maxWidth: size }}>
+      <div className="relative w-full overflow-hidden rounded-2xl border border-line/60 bg-[#f8f9fa] shadow-sm" style={{ aspectRatio: "4 / 3" }}>
+        <canvas ref={ref} width={size * 2} height={size * 1.5} className="h-full w-full" aria-label={label ? `Avatar performing the sign ${label}` : "Sign avatar animation"} />
+        {label && (
+          <div className="absolute left-3 top-3 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-semibold shadow-sm backdrop-blur">
+            {label}
+          </div>
+        )}
+        <div className="absolute bottom-2 left-3 rounded-md bg-white/80 px-2 py-0.5 text-[10px] text-muted backdrop-blur">
+          Left (blue cuff) · Right (orange cuff)
+        </div>
+        <div className="absolute bottom-2 right-3 rounded-md bg-white/80 px-2 py-0.5 text-[10px] text-muted tabular backdrop-blur">
+          {i + 1}/{frames.length} ({delayMs}ms)
+        </div>
+      </div>
+
+      {showControls && frames.length > 1 && (
+        <div className="flex flex-col gap-2 rounded-xl border border-line bg-white p-2.5 shadow-sm text-xs">
+          {/* Scrubber slider */}
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] text-muted tabular w-6 text-right">{i + 1}</span>
+            <input
+              type="range"
+              min={0}
+              max={frames.length - 1}
+              value={i}
+              onChange={(e) => handleSeek(Number(e.target.value))}
+              className="h-1.5 flex-1 cursor-pointer appearance-none rounded-lg bg-line accent-brand"
+              aria-label="Seek frame"
+            />
+            <span className="text-[11px] text-muted tabular w-6">{frames.length}</span>
+          </div>
+
+          {/* Transport buttons & Speed selectors */}
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
+            <div className="flex items-center gap-1">
+              <button
+                onClick={() => setPlaying(!playing)}
+                className="flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1 font-medium hover:bg-line/40 transition"
+                aria-label={playing ? "Pause avatar animation" : "Play avatar animation"}
+              >
+                {playing ? <Pause size={13} className="text-brand" /> : <Play size={13} className="text-good" />}
+                <span>{playing ? "Pause" : "Play"}</span>
+              </button>
+              <button
+                onClick={() => { handleSeek(0); setPlaying(true); }}
+                className="rounded-lg border border-line p-1 text-ink-2 hover:bg-surface"
+                title="Restart"
+                aria-label="Restart animation"
+              >
+                <RotateCcw size={13} />
+              </button>
+              <button
+                onClick={() => handleSeek(i - 1)}
+                disabled={i <= 0}
+                className="rounded-lg border border-line p-1 text-ink-2 hover:bg-surface disabled:opacity-30"
+                title="Step back 1 frame"
+                aria-label="Step back 1 frame"
+              >
+                <ChevronLeft size={13} />
+              </button>
+              <button
+                onClick={() => handleSeek(i + 1)}
+                disabled={i >= frames.length - 1}
+                className="rounded-lg border border-line p-1 text-ink-2 hover:bg-surface disabled:opacity-30"
+                title="Step forward 1 frame"
+                aria-label="Step forward 1 frame"
+              >
+                <ChevronRight size={13} />
+              </button>
+            </div>
+
+            {/* Delay / Speed multiplier presets */}
+            <div className="flex items-center gap-1">
+              <span className="text-[10px] text-muted">Speed:</span>
+              {[0.5, 0.75, 1.0, 1.5].map((s) => (
+                <button
+                  key={s}
+                  onClick={() => setSpeed(s)}
+                  className={`rounded-md px-1.5 py-0.5 text-[11px] font-medium transition ${
+                    speed === s ? "bg-brand text-white" : "border border-line text-ink-2 hover:bg-surface"
+                  }`}
+                  title={`${s}x speed (${Math.round(1000 / (fps * s))} ms delay)`}
+                >
+                  {s}x
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

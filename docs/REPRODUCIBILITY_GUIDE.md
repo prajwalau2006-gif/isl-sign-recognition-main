@@ -25,10 +25,16 @@ Tested: Windows 11, Python 3.14.2, PyTorch 2.14.1 + CUDA 12.6, NVIDIA RTX 2050 (
 A CPU works too, but the full benchmark is much slower.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
-pip install -r requirements.txt
+python -m venv .venv_isl
+# macOS / Linux: source .venv_isl/bin/activate
+# Windows:       .\.venv_isl\Scripts\Activate.ps1
+pip install -r requirements-rt.txt
+
+# Launch SignBridge real-time web server (http://localhost:8000):
+python -m uvicorn app.server.main:app --host 127.0.0.1 --port 8000
+
+# Populate & launch MLflow UI (http://localhost:5001):
+python scripts/setup_mlflow.py --ui --port 5001
 ```
 
 ## 3. Get the landmark data (pick one) and verify it

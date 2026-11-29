@@ -43,7 +43,11 @@ dataset/extracted/
 checkpoints/
 # NOTE: anchored to the repo root. The old unanchored 'models/' rule silently
 # excluded src/models/ (all model code) from git.
-/models/
+/models/*
+!/models/live_bundle/
+!/models/live_bundle/*
+!/data/demo_videos/
+!/data/demo_videos/*
 
 # Logs & Scratch
 logs/
@@ -52,6 +56,9 @@ temp/
 *.tmp.*
 mlruns/
 experiments/mlruns/
+*.db-shm
+*.db-wal
+*.db-journal
 
 # OS
 Thumbs.db
@@ -71,6 +78,10 @@ user_data/
 
 # test reports (regenerated)
 reports/tests/
+
+# Node & Web
+node_modules/
+app/web/node_modules/
 
 # The built web UI is committed so the app runs without Node.js
 !app/web/dist/

@@ -69,7 +69,7 @@ export async function getHandLandmarker(): Promise<HandLandmarker> {
   return loading;
 }
 
-/** Slot policy identical to assign_slots() in Python: ambiguous handedness -> leave empty. */
+/** Slot policy: maps MediaPipe results to left (0) / right (1) slots with spatial-position fallback. */
 export function toFrame(res: HandLandmarkerResult): Float32Array {
   const f = new Float32Array(128);
   const hands = res.landmarks ?? [];
@@ -85,11 +85,17 @@ export function toFrame(res: HandLandmarkerResult): Float32Array {
   if (hands.length === 1) {
     if (labels[0] === "Left") put(0, hands[0]);
     else if (labels[0] === "Right") put(1, hands[0]);
+    else put(hands[0][0].x < 0.5 ? 0 : 1, hands[0]);
   } else if (hands.length >= 2) {
     const [a, b] = labels;
     if ((a === "Left" || a === "Right") && (b === "Left" || b === "Right") && a !== b) {
       put(a === "Left" ? 0 : 1, hands[0]);
       put(b === "Left" ? 0 : 1, hands[1]);
+    } else {
+      // Spatial fallback: left-most hand in frame to slot 0, right-most to slot 1
+      const sorted = hands.slice(0, 2).map((h) => ({ h, x: h[0].x })).sort((p, q) => p.x - q.x);
+      put(0, sorted[0].h);
+      put(1, sorted[1].h);
     }
   }
   return f;

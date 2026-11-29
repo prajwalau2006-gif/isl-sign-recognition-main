@@ -10,18 +10,14 @@ const PALM = [0, 1, 5, 9, 13, 17];
 
 export const HAND_COLOR = { left: "#2a78d6", right: "#eb6834" } as const;
 
-// Avatar palette (neutral, high contrast against the light stage)
-const SKIN = "#e8b893", SKIN_DARK = "#c98f68", SHIRT = "#2f3a4a", SHIRT_LIGHT = "#3d4b5f", HAIR = "#2b211c";
+// Avatar palette (natural warm skin tones, modern athletic apparel, high contrast)
+const SKIN = "#edd2be", SKIN_SHADOW = "#cca183", SKIN_PALM = "#e4bfa3";
+const SHIRT = "#1e293b", SHIRT_TRIM = "#334155", SHIRT_ACCENT = "#293548";
+const HAIR = "#261a15", EYE_COLOR = "#2a1a14", LIP_COLOR = "#b5594b";
 
 type P = [number, number];
 type Box = [number, number, number, number];
 
-/**
- * MediaPipe normalises x by the image width and y by the image height. The INCLUDE recordings
- * (exemplar / dictionary clips) are 1920 x 1080, so drawing x and y with one scale squeezes the body
- * sideways by 16:9 (narrow shoulders, long neck). withAspect() converts a frame to true proportions
- * (x in units of the image height) before the avatar is drawn.
- */
 export const SOURCE_ASPECT = 16 / 9;
 
 export function withAspect(f: Frame, aspect: number): Frame {
@@ -122,13 +118,11 @@ function framePoints(f: Frame, handScale: number): P[] {
   return pts;
 }
 
-export function clipBox(frames: Frame[], pad = 0.03, handScale = 1): Box | undefined {
+export function clipBox(frames: Frame[], pad = 0.03, handScale = 1.15): Box | undefined {
   const pts = frames.flatMap((f) => framePoints(f, handScale));
   if (!pts.length) return undefined;
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   let y1 = Math.max(...ys) + pad;
-  // Crop to the signing space: hands resting at the start/end of a clip sit far below the chest and
-  // would make the avatar tiny. Keep everything down to ~0.95 shoulder-widths below the shoulders.
   const withPose = frames.find((f) => f.pose && f.pose[11][0] > 0 && f.pose[12][0] > 0);
   if (withPose?.pose) {
     const ls = withPose.pose[11], rs = withPose.pose[12];
@@ -146,93 +140,334 @@ function limb(ctx: CanvasRenderingContext2D, a: P, b: P, width: number, color: s
 }
 
 /**
- * Human avatar: head (face), neck, torso, arms and detailed hands, driven by the 33 MediaPipe pose
- * points and the 2 x 21 hand landmarks of a real recording. Falls back to hands only without pose.
+ * Modern natural human avatar: realistic proportions, contoured athletic apparel,
+ * articulated anatomical hands with palm shading and finger joints, and facial expression.
  */
 export function drawAvatar(ctx: CanvasRenderingContext2D, f: Frame, opts: DrawOpts = {}) {
   const { width: W, height: H } = ctx.canvas;
   ctx.clearRect(0, 0, W, H);
-  const k = opts.handScale ?? 1.6;
+  const k = opts.handScale ?? 1.15; // Natural proportion
   if (!f.pose) { drawHands(ctx, f.hands, { ...opts, handScale: k, clear: false, fit: !opts.box }); return; }
   const { tx, ty } = transform(W, H, framePoints(f, k), opts);
   const T = (p: P): P => [tx(p[0]), ty(p[1])];
   const pose = f.pose;
   const ls = T(pose[11]), rs = T(pose[12]);
-  const sw = Math.hypot(ls[0] - rs[0], ls[1] - rs[1]);
+  const sw = Math.max(Math.hypot(ls[0] - rs[0], ls[1] - rs[1]), W * 0.22);
   const mid: P = [(ls[0] + rs[0]) / 2, (ls[1] + rs[1]) / 2];
   const nose = T(pose[0]);
 
-  // neck + head (head size from shoulder width, position from the nose)
-  // real proportions: the head is about half a shoulder-width wide; the nose sits near its centre
-  const headR = sw * 0.26;                       // vertical half-height of the head
+  // --- 1. Neck and Trapezius ---
+  const headR = sw * 0.26;
   const headC: P = [nose[0], nose[1] - headR * 0.12];
-  // the pose "shoulders" are the joints; the base of the neck sits ~0.2 shoulder-widths above the
-  // line joining them (trapezius), so the collar rises towards the neck instead of sagging
-  const neckW = sw * 0.26;
-  const neckBase: P = [mid[0], mid[1] - sw * 0.11];
-  limb(ctx, [neckBase[0], neckBase[1] + sw * 0.06], [headC[0], headC[1] + headR * 0.9], neckW, SKIN_DARK);
+  const neckW = sw * 0.24;
+  const neckBase: P = [mid[0], mid[1] - sw * 0.08];
 
-  // torso (shirt): shoulders down to a synthesised waist (hips are usually out of frame)
-  const drop = sw * 0.9;
-  const out = (p: P, s: number): P => [p[0] + (p[0] - mid[0]) * s, p[1]];
-  ctx.fillStyle = SHIRT;
+  // Neck shadow & base
+  ctx.fillStyle = SKIN_SHADOW;
   ctx.beginPath();
-  ctx.moveTo(...out(ls, 0.06));
-  ctx.quadraticCurveTo(ls[0] + (mid[0] - ls[0]) * 0.45, neckBase[1] - sw * 0.01, neckBase[0] + (ls[0] > rs[0] ? 1 : -1) * neckW * 0.55, neckBase[1]);
-  ctx.quadraticCurveTo(neckBase[0], neckBase[1] + sw * 0.07, neckBase[0] - (ls[0] > rs[0] ? 1 : -1) * neckW * 0.55, neckBase[1]);
-  ctx.quadraticCurveTo(rs[0] + (mid[0] - rs[0]) * 0.45, neckBase[1] - sw * 0.01, ...out(rs, 0.06));
-  ctx.lineTo(rs[0] + (rs[0] - mid[0]) * 0.05, rs[1] + drop);
-  ctx.lineTo(ls[0] + (ls[0] - mid[0]) * 0.05, ls[1] + drop);
+  ctx.moveTo(headC[0] - neckW * 0.42, headC[1] + headR * 0.6);
+  ctx.lineTo(headC[0] + neckW * 0.42, headC[1] + headR * 0.6);
+  ctx.lineTo(neckBase[0] + neckW * 0.52, neckBase[1] + sw * 0.06);
+  ctx.lineTo(neckBase[0] - neckW * 0.52, neckBase[1] + sw * 0.06);
   ctx.closePath();
   ctx.fill();
 
+  // Neck front highlight
   ctx.fillStyle = SKIN;
-  ctx.beginPath(); ctx.ellipse(headC[0], headC[1], headR * 0.78, headR * 1.05, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = HAIR;
-  ctx.beginPath(); ctx.ellipse(headC[0], headC[1] - headR * 0.45, headR * 0.82, headR * 0.62, 0, Math.PI, Math.PI * 2); ctx.fill();
-  // face: eyes + mouth from the pose, so the head turns with the signer
-  ctx.fillStyle = "#3a2a20";
-  for (const i of [2, 5]) {
-    if (pose[i] && pose[i][0] > 0) { const e = T(pose[i]); ctx.beginPath(); ctx.arc(e[0], e[1], Math.max(1.5, sw * 0.016), 0, Math.PI * 2); ctx.fill(); }
-  }
-  if (pose[9][0] > 0 && pose[10][0] > 0) {
-    const m1 = T(pose[9]), m2 = T(pose[10]);
-    ctx.strokeStyle = "#9b4a3c"; ctx.lineWidth = Math.max(1.5, sw * 0.012);
-    ctx.beginPath(); ctx.moveTo(m1[0], m1[1]); ctx.quadraticCurveTo((m1[0] + m2[0]) / 2, (m1[1] + m2[1]) / 2 + sw * 0.018, m2[0], m2[1]); ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(headC[0], headC[1] + headR * 0.85, neckW * 0.38, sw * 0.08, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // --- 2. Modern Torso & Shirt ---
+  const drop = sw * 0.95;
+  const out = (p: P, s: number): P => [p[0] + (p[0] - mid[0]) * s, p[1]];
+
+  // Torso base
+  ctx.fillStyle = SHIRT;
+  ctx.beginPath();
+  ctx.moveTo(...out(ls, 0.08));
+  // Natural curved shoulders to collar
+  ctx.quadraticCurveTo(ls[0] + (mid[0] - ls[0]) * 0.5, neckBase[1] - sw * 0.02, neckBase[0] + (ls[0] > rs[0] ? 1 : -1) * neckW * 0.55, neckBase[1]);
+  ctx.quadraticCurveTo(neckBase[0], neckBase[1] + sw * 0.06, neckBase[0] - (ls[0] > rs[0] ? 1 : -1) * neckW * 0.55, neckBase[1]);
+  ctx.quadraticCurveTo(rs[0] + (mid[0] - rs[0]) * 0.5, neckBase[1] - sw * 0.02, ...out(rs, 0.08));
+  // Torso side contours
+  ctx.lineTo(rs[0] + (rs[0] - mid[0]) * 0.04, rs[1] + drop);
+  ctx.lineTo(ls[0] + (ls[0] - mid[0]) * 0.04, ls[1] + drop);
+  ctx.closePath();
+  ctx.fill();
+
+  // Shirt chest contour highlight
+  ctx.fillStyle = SHIRT_ACCENT;
+  ctx.beginPath();
+  ctx.ellipse(mid[0], mid[1] + sw * 0.25, sw * 0.35, sw * 0.28, 0, 0, Math.PI);
+  ctx.fill();
+
+  // Modern crewneck collar trim
+  ctx.strokeStyle = SHIRT_TRIM;
+  ctx.lineWidth = Math.max(2.5, sw * 0.025);
+  ctx.beginPath();
+  ctx.arc(neckBase[0], neckBase[1] - sw * 0.01, neckW * 0.5, 0.2 * Math.PI, 0.8 * Math.PI);
+  ctx.stroke();
+
+  // --- 3. Anatomical Head, Realistic Ears, Hair & Facial Features ---
+  // Realistic ears
+  for (const earSign of [-1, 1]) {
+    const earX = headC[0] + earSign * headR * 0.76;
+    const earY = headC[1] + headR * 0.05;
+    ctx.fillStyle = SKIN_SHADOW;
+    ctx.beginPath();
+    ctx.ellipse(earX, earY, headR * 0.16, headR * 0.3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = SKIN;
+    ctx.beginPath();
+    ctx.ellipse(earX - earSign * headR * 0.03, earY, headR * 0.11, headR * 0.22, 0, 0, Math.PI * 2);
+    ctx.fill();
   }
 
-  // arms: sleeve (shoulder->elbow), forearm (elbow->wrist). The hand's own wrist landmark is used
-  // when available (more precise than the pose wrist). Pose 11/13/15 and hand slot "left" are both
-  // MediaPipe's "left" (the signer's own left side).
+  // Head oval with gentle tapered chin contour
+  ctx.fillStyle = SKIN;
+  ctx.beginPath();
+  ctx.ellipse(headC[0], headC[1], headR * 0.76, headR * 1.02, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Natural cheek warmth & chin contour
+  ctx.fillStyle = "rgba(235, 150, 130, 0.22)";
+  ctx.beginPath();
+  ctx.arc(headC[0] - headR * 0.42, headC[1] + headR * 0.2, headR * 0.26, 0, Math.PI * 2);
+  ctx.arc(headC[0] + headR * 0.42, headC[1] + headR * 0.2, headR * 0.26, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = SKIN_SHADOW;
+  ctx.beginPath();
+  ctx.arc(headC[0], headC[1] + headR * 0.88, headR * 0.22, 0, Math.PI);
+  ctx.fill();
+
+  // Natural hair style (neatly combed crown above the forehead, parted left, NO eye mask)
+  ctx.fillStyle = HAIR;
+  ctx.beginPath();
+  // Hair crown volume over top of head
+  ctx.ellipse(headC[0], headC[1] - headR * 0.45, headR * 0.82, headR * 0.65, 0, Math.PI, Math.PI * 2);
+  ctx.fill();
+
+  // Forehead hairline curve - strictly above the eyebrows (y <= headC[1] - headR * 0.28)
+  ctx.beginPath();
+  ctx.moveTo(headC[0] - headR * 0.74, headC[1] - headR * 0.32);
+  ctx.quadraticCurveTo(headC[0] - headR * 0.25, headC[1] - headR * 0.52, headC[0] + headR * 0.1, headC[1] - headR * 0.36);
+  ctx.quadraticCurveTo(headC[0] + headR * 0.45, headC[1] - headR * 0.28, headC[0] + headR * 0.74, headC[1] - headR * 0.32);
+  ctx.quadraticCurveTo(headC[0], headC[1] - headR * 0.88, headC[0] - headR * 0.74, headC[1] - headR * 0.32);
+  ctx.closePath();
+  ctx.fill();
+
+  // Facial features: Expressive almond eyes, delicate brows, nose, and lips
+  for (const [ei, eyeSign] of [[2, -1], [5, 1]] as [number, number][]) {
+    const eyePt = pose[ei] && pose[ei][0] > 0 ? T(pose[ei]) : [headC[0] + eyeSign * headR * 0.32, headC[1] - headR * 0.04] as P;
+    const eyeW = Math.max(3.5, sw * 0.026);
+
+    // Natural arched eyebrow
+    ctx.strokeStyle = HAIR;
+    ctx.lineWidth = Math.max(2.2, sw * 0.017);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(eyePt[0] - eyeW * 1.25, eyePt[1] - sw * 0.028);
+    ctx.quadraticCurveTo(eyePt[0] - eyeSign * eyeW * 0.1, eyePt[1] - sw * 0.038, eyePt[0] + eyeW * 1.2, eyePt[1] - sw * 0.024);
+    ctx.stroke();
+
+    // Upper eyelid shadow/crease
+    ctx.strokeStyle = "rgba(70, 45, 35, 0.4)";
+    ctx.lineWidth = Math.max(1, sw * 0.008);
+    ctx.beginPath();
+    ctx.arc(eyePt[0], eyePt[1] - eyeW * 0.35, eyeW * 1.15, 1.1 * Math.PI, 1.9 * Math.PI);
+    ctx.stroke();
+
+    // Almond eye white (sclera)
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.ellipse(eyePt[0], eyePt[1], eyeW * 1.15, eyeW * 0.72, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(100, 60, 45, 0.35)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Iris (warm expressive brown)
+    ctx.fillStyle = EYE_COLOR;
+    ctx.beginPath();
+    ctx.arc(eyePt[0], eyePt[1], eyeW * 0.62, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Pupil
+    ctx.fillStyle = "#0c0807";
+    ctx.beginPath();
+    ctx.arc(eyePt[0], eyePt[1], eyeW * 0.34, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Crisp white specular catchlight
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(eyePt[0] - eyeW * 0.22, eyePt[1] - eyeW * 0.22, eyeW * 0.22, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Refined nose bridge & nostrils
+  ctx.strokeStyle = SKIN_SHADOW;
+  ctx.lineWidth = Math.max(1.8, sw * 0.013);
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(nose[0], headC[1] - headR * 0.08);
+  ctx.lineTo(nose[0] - sw * 0.004, nose[1] - sw * 0.005);
+  ctx.lineTo(nose[0] + sw * 0.018, nose[1]);
+  ctx.stroke();
+
+  // Natural lips with Cupid's bow
+  if (pose[9][0] > 0 && pose[10][0] > 0) {
+    const m1 = T(pose[9]), m2 = T(pose[10]);
+    const mMid: P = [(m1[0] + m2[0]) / 2, (m1[1] + m2[1]) / 2];
+    ctx.fillStyle = LIP_COLOR;
+    ctx.beginPath();
+    ctx.moveTo(m1[0], m1[1]);
+    ctx.quadraticCurveTo((m1[0] + mMid[0]) / 2, mMid[1] - sw * 0.018, mMid[0], mMid[1] - sw * 0.012);
+    ctx.quadraticCurveTo((m2[0] + mMid[0]) / 2, mMid[1] - sw * 0.018, m2[0], m2[1]);
+    ctx.quadraticCurveTo(mMid[0], mMid[1] + sw * 0.024, m1[0], m1[1]);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // --- 4. Educational Posture Skeleton Overlay & Anatomical Arms ---
   const handBySide: Record<string, Hand | undefined> = Object.fromEntries(f.hands.map((h) => [h.side, h]));
   const arms: [number, number, number, "left" | "right"][] = [[11, 13, 15, "left"], [12, 14, 16, "right"]];
+
+  // Posture Crossbar (Shoulder-to-Shoulder)
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.4)";
+  ctx.lineWidth = Math.max(2, sw * 0.015);
+  ctx.beginPath();
+  ctx.moveTo(ls[0], ls[1]);
+  ctx.lineTo(rs[0], rs[1]);
+  ctx.stroke();
+
   for (const [s, e, w, side] of arms) {
     if (pose[e][0] <= 0) continue;
     const S = T(pose[s]), E = T(pose[e]);
     const hw = handBySide[side]?.points[0];
     const Wr = hw ? T(hw) : T(pose[w]);
-    limb(ctx, S, E, sw * 0.13, SHIRT_LIGHT);
-    limb(ctx, E, Wr, sw * 0.095, SKIN_DARK);
+    const isLeft = side === "left";
+    const armGuideCol = isLeft ? "#0ea5e9" : "#f97316";
+
+    // 4A. Luminous Educational Posture Guide Lines (behind the arms)
+    ctx.strokeStyle = isLeft ? "rgba(14, 165, 233, 0.45)" : "rgba(249, 115, 22, 0.45)";
+    ctx.lineWidth = Math.max(4, sw * 0.03);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(S[0], S[1]);
+    ctx.lineTo(E[0], E[1]);
+    ctx.lineTo(Wr[0], Wr[1]);
+    ctx.stroke();
+
+    // 4B. Realistic Arm Flesh & Sleeves
+    // Deltoid / Shoulder cap
+    ctx.fillStyle = SHIRT;
+    ctx.beginPath();
+    ctx.arc(S[0], S[1], sw * 0.082, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bicep / Sleeve
+    limb(ctx, S, E, sw * 0.14, SHIRT_TRIM);
+
+    // Elbow joint
+    ctx.fillStyle = SKIN_SHADOW;
+    ctx.beginPath();
+    ctx.arc(E[0], E[1], sw * 0.065, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Forearm (tapering to wrist)
+    limb(ctx, E, Wr, sw * 0.105, SKIN);
+
+    // 4C. Posture Joint Tracking Nodes (Shoulder, Elbow, Wrist)
+    for (const [pt, r] of [[S, sw * 0.038], [E, sw * 0.032], [Wr, sw * 0.035]] as [P, number][]) {
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(pt[0], pt[1], r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = armGuideCol;
+      ctx.lineWidth = Math.max(2, sw * 0.015);
+      ctx.stroke();
+    }
+
+    // Wrist tracking ring with side identification
+    ctx.strokeStyle = armGuideCol;
+    ctx.lineWidth = Math.max(3.5, sw * 0.026);
+    ctx.beginPath();
+    ctx.arc(Wr[0], Wr[1], sw * 0.05, 0, Math.PI * 2);
+    ctx.stroke();
   }
 
-  // hands: filled palm + fingers, coloured outline per hand slot
+  // --- 5. Articulated Anatomical Hand Mapping ---
   for (const hand of scaleHands(f.hands, k)) {
     const pts = hand.points.map(T);
-    const col = HAND_COLOR[hand.side];
-    ctx.fillStyle = SKIN;
+    const isLeft = hand.side === "left";
+    const handCol = isLeft ? "#0284c7" : "#ea580c";
+    const jointGlow = isLeft ? "#38bdf8" : "#fb923c";
+
+    // Palm base (natural warm skin tone)
+    ctx.fillStyle = SKIN_PALM;
     ctx.beginPath();
     PALM.forEach((j, i) => (i ? ctx.lineTo(pts[j][0], pts[j][1]) : ctx.moveTo(pts[j][0], pts[j][1])));
-    ctx.closePath(); ctx.fill();
+    ctx.closePath();
+    ctx.fill();
+
+    // Palm perimeter shading
+    ctx.strokeStyle = SKIN_SHADOW;
+    ctx.lineWidth = Math.max(1.8, sw * 0.014);
+    ctx.stroke();
+
+    // Palm crease line
+    ctx.strokeStyle = "rgba(180, 110, 75, 0.4)";
+    ctx.lineWidth = Math.max(1, sw * 0.008);
+    ctx.beginPath();
+    ctx.moveTo(pts[1][0], pts[1][1]);
+    ctx.quadraticCurveTo(pts[0][0] + (pts[9][0] - pts[0][0]) * 0.4, pts[0][1] + (pts[9][1] - pts[0][1]) * 0.4, pts[17][0], pts[17][1]);
+    ctx.stroke();
+
+    // Articulated fingers: Flesh pass + bone structure + glowing knuckle joint nodes
     for (const fing of FINGERS) {
       const chain = [pts[0], ...fing.map((j) => pts[j])];
-      ctx.lineCap = "round"; ctx.lineJoin = "round";
-      ctx.strokeStyle = SKIN; ctx.lineWidth = Math.max(3, sw * 0.042);
-      ctx.beginPath(); chain.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.stroke();
-      ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, sw * 0.011);
-      ctx.beginPath(); chain.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.stroke();
+
+      // Flesh pass (natural finger body)
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = SKIN;
+      ctx.lineWidth = Math.max(4.5, sw * 0.04);
+      ctx.beginPath();
+      chain.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+      ctx.stroke();
+
+      // Educational bone alignment segment line
+      ctx.strokeStyle = handCol;
+      ctx.lineWidth = Math.max(1.8, sw * 0.014);
+      ctx.beginPath();
+      chain.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+      ctx.stroke();
+
+      // Glowing knuckle joint nodes (MCP, PIP, DIP)
+      fing.slice(0, 3).forEach((j) => {
+        ctx.fillStyle = jointGlow;
+        ctx.beginPath();
+        ctx.arc(pts[j][0], pts[j][1], Math.max(2.4, sw * 0.018), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
     }
+
+    // Fingertips (clean rounded pads with glowing tracker dot & nail contour)
     for (const j of [4, 8, 12, 16, 20]) {
-      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(pts[j][0], pts[j][1], Math.max(1.5, sw * 0.013), 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = jointGlow;
+      ctx.beginPath();
+      ctx.arc(pts[j][0], pts[j][1], Math.max(3.2, sw * 0.024), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(pts[j][0], pts[j][1], Math.max(1.4, sw * 0.01), 0, Math.PI * 2);
+      ctx.fill();
     }
   }
 }

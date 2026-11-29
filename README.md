@@ -70,19 +70,28 @@ FastAPI + React web app:
 | Unknown words from new signers rejected ("Not sure") | **94.8 %** (v2: 63.6 %) |
 | Known words from *new signers* (web videos) | **≈ 0–1 %**: the main open problem. See [known issues & solutions](docs/KNOWN_ISSUES_AND_SOLUTIONS.md) |
 
-### Run the app (teammates)
+### Run the app & MLflow (teammates — Windows, macOS, Linux)
 
-```powershell
+`models/live_bundle/` (14 MB v3 model) and `data/demo_videos/` (portable external & held-out demo clips) are included directly in the repository, so **no extra model download or Node.js is required**:
+
+```bash
 git clone https://github.com/prajwalau2006-gif/isl-sign-recognition-main.git
 cd isl-sign-recognition-main
-py -3.12 -m venv D:\isl_envs\rt312                       # keep envs outside Google Drive
-D:\isl_envs\rt312\Scripts\pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-rt.txt
-gh auth login                                            # once; the repo and its releases are private
-D:\isl_envs\rt312\Scripts\python scripts/fetch_model.py --no-pose   # model bundle -> models/live_bundle (13 MB)
-D:\isl_envs\rt312\Scripts\python -m uvicorn app.server.main:app --port 8000
+
+# Python 3.10–3.12 recommended (keep venv outside Google Drive if using Drive sync)
+python3 -m venv .venv_isl
+source .venv_isl/bin/activate      # Windows PowerShell: .\.venv_isl\Scripts\Activate.ps1
+
+pip install -r requirements-rt.txt
+
+# 1. Start SignBridge Web Server (http://localhost:8000)
+python -m uvicorn app.server.main:app --host 127.0.0.1 --port 8000
+
+# 2. Populate & open MLflow UI in another terminal (http://localhost:5001)
+python scripts/setup_mlflow.py --ui --port 5001
 ```
 
-Then open http://localhost:8000 in Chrome or Edge. The web UI is prebuilt (`app/web/dist`), so Node.js is not needed. Demo videos need the dataset folder or the CC BY test clips (user guide §3). Full guide: [`docs/PHASE2_USER_GUIDE.md`](docs/PHASE2_USER_GUIDE.md).
+Then open **http://localhost:8000** for SignBridge and **http://localhost:5001** for MLflow (port 5001 avoids macOS AirPlay Receiver on 5000). The web UI is prebuilt (`app/web/dist`), so Node.js is not needed. Full guide: [`docs/PHASE2_USER_GUIDE.md`](docs/PHASE2_USER_GUIDE.md).
 
 ## Quick start
 

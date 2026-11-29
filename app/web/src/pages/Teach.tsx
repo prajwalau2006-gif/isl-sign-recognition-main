@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { GraduationCap, Play, Square, Trash2, CheckCircle2 } from "lucide-react";
+import { GraduationCap, Play, Square, Trash2, CheckCircle2, AlertTriangle } from "lucide-react";
 import { api } from "../lib/api";
 import { useLiveSession } from "../lib/useLiveSession";
 import { CameraStage } from "../components/CameraStage";
@@ -29,8 +29,10 @@ export default function TeachPage() {
     const l = label.trim();
     if (!l) return;
     setActive(l);
-    const existing = signs.find((s) => s.label === l)?.examples ?? 0;
+    const existing = signs.find((s) => s.label.toLowerCase() === l.toLowerCase())?.examples ?? 0;
     setCount(existing);
+    live.clearEvents();
+    live.send({ type: "reset" });
     live.send({ type: "enroll", label: l });
   };
 
@@ -38,11 +40,21 @@ export default function TeachPage() {
     <div className="mx-auto max-w-6xl">
       <PageHeader title="Teach a new sign"
         subtitle={`Add a sign the model has never seen, or your personal way of signing a word. Record ${TARGET} examples; the sign is learned instantly from their embeddings, with no retraining and no video stored.`} />
+      {live.error && (
+        <div className="mb-4 flex items-center gap-2 rounded-xl border border-bad/30 bg-bad/5 px-4 py-3 text-sm text-bad">
+          <AlertTriangle size={16} /> {live.error}
+        </div>
+      )}
       <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
         <Card title="Record examples" right={live.status === "live"
           ? <button className="btn-ghost !py-1" onClick={live.stop}><Square size={14} /> Stop</button>
           : <button className="btn-primary !py-1" onClick={() => live.start("sign")}><Play size={14} /> Start camera</button>}>
           <CameraStage videoRef={live.videoRef} result={live.result} status={live.status} engine={live.engine} />
+          {live.result?.quality && live.result.quality.tips.length > 0 && (
+            <div className="mt-2 rounded-lg bg-warn/10 px-3 py-1.5 text-xs text-ink-2">
+              {live.result.quality.tips.join(" · ")}
+            </div>
+          )}
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Name of the sign, e.g. help"
               className="flex-1 rounded-xl border border-line px-3 py-2 text-sm outline-none focus:border-brand" aria-label="New sign name" disabled={!!active} />

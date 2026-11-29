@@ -9,7 +9,7 @@ seaborn>=0.13         # tested 0.13.2 (legacy EDA scripts)
 pyyaml>=6.0           # tested 6.0.3
 tqdm>=4.65
 pytest>=8.0
-mlflow-skinny>=3.0    # optional: legacy experiment logging
+mlflow>=3.0            # experiment tracking + MLflow UI (full package, not mlflow-skinny)
 # Landmark extraction from raw videos / live webcam (Phase 2) needs mediapipe + opencv,
 # which do not yet ship wheels for Python 3.14. Use a separate Python 3.11/3.12 env:
 #   pip install mediapipe==0.10.* opencv-python

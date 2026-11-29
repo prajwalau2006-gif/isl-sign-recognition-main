@@ -29,6 +29,7 @@ export function useLiveSession(opts: { width?: number; jpegQuality?: number } = 
   const lastPose = useRef<Float32Array>(new Float32Array(66));
   const frameCount = useRef(0);
   const t0 = useRef(0);
+  const modeRef = useRef<"sign" | "continuous">("sign");
   const sourceRef = useRef<Source>({ kind: "camera" });
   const resultWaiter = useRef<(() => void) | null>(null);   // resolves when the server answers a frame
   const DEMO_STEP_S = 1 / 15;   // demo videos are analysed at 15 frames per video-second
@@ -130,6 +131,7 @@ export function useLiveSession(opts: { width?: number; jpegQuality?: number } = 
       setError(null);
       setStatus("connecting");
       setSource(src);
+      modeRef.current = mode;
       sourceRef.current = src;
       extractionRef.current = extraction;
       lastVideoTime.current = -1;
@@ -211,17 +213,22 @@ export function useLiveSession(opts: { width?: number; jpegQuality?: number } = 
   /** Replay the demo video in the same session (transcript kept; the server clock stays monotonic). */
   const replay = useCallback(async () => {
     const v = videoRef.current;
-    if (!v || wsRef.current?.readyState !== WebSocket.OPEN) return;
+    if (!v || wsRef.current?.readyState !== WebSocket.OPEN) {
+      await start(modeRef.current, sourceRef.current, extractionRef.current);
+      return;
+    }
     const seeked = new Promise((r) => v.addEventListener("seeked", r, { once: true }));
     v.currentTime = 0;
     await seeked;
     running.current = true;
     setStatus("live");
     runVideo();
-  }, [runVideo]);
+  }, [runVideo, start]);
 
   const stop = useCallback(() => {
     running.current = false;
+    resultWaiter.current?.();
+    resultWaiter.current = null;
     wsRef.current?.close();
     wsRef.current = null;
     streamRef.current?.getTracks().forEach((t) => t.stop());
@@ -235,7 +242,19 @@ export function useLiveSession(opts: { width?: number; jpegQuality?: number } = 
     if (wsRef.current?.readyState === WebSocket.OPEN) wsRef.current.send(JSON.stringify(cmd));
   }, []);
 
+  const appendManual = useCallback((label: string, confidence: number = 1.0) => {
+    setResult((prev) => {
+      if (!prev) return prev;
+      const transcript = [...prev.transcript, { label, confidence, source: "model" as const, t: 0 }];
+      return {
+        ...prev,
+        transcript,
+        sentence: transcript.map((t) => t.label).join(" "),
+      };
+    });
+  }, []);
+
   useEffect(() => () => stop(), [stop]);
 
-  return { videoRef, result, events, status, error, engine, detectMs, source, start, stop, replay, send, clearEvents: () => setEvents([]) };
+  return { videoRef, result, events, status, error, engine, detectMs, source, start, stop, replay, send, appendManual, clearEvents: () => setEvents([]) };
 }

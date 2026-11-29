@@ -102,4 +102,4 @@ export function speak(text: string) {
 
 export const pct = (x: number | undefined | null, d = 1) => (x == null ? "–" : `${(x * 100).toFixed(d)}%`);
 
-export type Demo = { id: number; name: string; source: string; expected: string; kind: "include" | "islvt" };
+export type Demo = { id: number; name: string; source: string; expected: string; kind: "single" | "external_single" | "continuous" | "include" | "islvt" };

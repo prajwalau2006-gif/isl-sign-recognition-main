@@ -94,7 +94,7 @@ class HandLandmarkExtractor:
 
 
 def assign_slots(hands, handedness):
-    """Training-time left/right slot policy. Returns ((2,21,3) array, (2,) flags, ambiguous: bool)."""
+    """Left/right slot policy with spatial-position fallback for live/unseen signers."""
     feat = np.zeros((2, 21, 3), np.float32)
     flag = np.zeros(2, np.uint8)
     labels = [h[0].category_name if h and len(h) else "Unknown" for h in handedness]
@@ -104,6 +104,9 @@ def assign_slots(hands, handedness):
             s = 0 if lab == "Left" else 1
             feat[s], flag[s] = hands[0], 1
             return feat, flag, False
+        # Spatial fallback for single hand with unknown handedness
+        s = 0 if hands[0][0, 0] < 0.5 else 1
+        feat[s], flag[s] = hands[0], 1
         return feat, flag, True
     if len(hands) >= 2:
         a = labels[0] if labels else "Unknown"
@@ -113,6 +116,10 @@ def assign_slots(hands, handedness):
             feat[sa], feat[sb] = hands[0], hands[1]
             flag[sa] = flag[sb] = 1
             return feat, flag, False
+        # Spatial fallback: left-most hand in camera frame to slot 0, right-most to slot 1
+        hands_sorted = sorted(hands[:2], key=lambda h: h[0, 0])
+        feat[0], feat[1] = hands_sorted[0], hands_sorted[1]
+        flag[0] = flag[1] = 1
         return feat, flag, True
     return feat, flag, False
 

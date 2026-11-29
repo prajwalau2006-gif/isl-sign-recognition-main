@@ -1,0 +1,240 @@
+[
+  {
+    "file": "ext_dog.mp4",
+    "name": "Dog",
+    "expected": "dog",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_computer.mp4",
+    "name": "Computer",
+    "expected": "computer",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_camera.mp4",
+    "name": "Camera",
+    "expected": "camera",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_red.mp4",
+    "name": "Red",
+    "expected": "red",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_train.mp4",
+    "name": "Train",
+    "expected": "train",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_fish.mp4",
+    "name": "Fish",
+    "expected": "fish",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_clock.mp4",
+    "name": "Clock",
+    "expected": "clock",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_window.mp4",
+    "name": "Window",
+    "expected": "window",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_hello.mp4",
+    "name": "Hello",
+    "expected": "hello",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_white.mp4",
+    "name": "White",
+    "expected": "white",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_chair.mp4",
+    "name": "Chair",
+    "expected": "chair",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_man.mp4",
+    "name": "Man",
+    "expected": "man",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_sad.mp4",
+    "name": "Sad",
+    "expected": "sad",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_key.mp4",
+    "name": "Key",
+    "expected": "key",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_black.mp4",
+    "name": "Black",
+    "expected": "black",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_happy.mp4",
+    "name": "Happy",
+    "expected": "happy",
+    "source": "ISLRTC Web Dataset (external signer, not in INCLUDE)",
+    "kind": "external_single"
+  },
+  {
+    "file": "ext_cont_black_chair_computer.mp4",
+    "name": "Black chair computer (External Web)",
+    "expected": "black chair computer",
+    "source": "ISLRTC Web Dataset (external signers, continuous stream)",
+    "kind": "continuous"
+  },
+  {
+    "file": "include_old.mp4",
+    "name": "Old",
+    "expected": "old",
+    "source": "INCLUDE test clip (held out)",
+    "kind": "single"
+  },
+  {
+    "file": "include_dress.mp4",
+    "name": "Dress",
+    "expected": "dress",
+    "source": "INCLUDE test clip (held out)",
+    "kind": "single"
+  },
+  {
+    "file": "include_wide.mp4",
+    "name": "Wide",
+    "expected": "wide",
+    "source": "INCLUDE test clip (held out)",
+    "kind": "single"
+  },
+  {
+    "file": "include_happy.mp4",
+    "name": "Happy",
+    "expected": "happy",
+    "source": "INCLUDE test clip (held out)",
+    "kind": "single"
+  },
+  {
+    "file": "include_short.mp4",
+    "name": "Short",
+    "expected": "short",
+    "source": "INCLUDE test clip (held out)",
+    "kind": "single"
+  },
+  {
+    "file": "include_thick.mp4",
+    "name": "Thick",
+    "expected": "thick",
+    "source": "INCLUDE test clip (held out)",
+    "kind": "single"
+  },
+  {
+    "file": "include_black.mp4",
+    "name": "Black",
+    "expected": "black",
+    "source": "INCLUDE test clip (held out)",
+    "kind": "single"
+  },
+  {
+    "file": "include_india.mp4",
+    "name": "India",
+    "expected": "india",
+    "source": "INCLUDE test clip (held out)",
+    "kind": "single"
+  },
+  {
+    "file": "include_curved.mp4",
+    "name": "Curved",
+    "expected": "curved",
+    "source": "INCLUDE test clip (held out)",
+    "kind": "single"
+  },
+  {
+    "file": "inc_sentence_hello_how_are_you.mp4",
+    "name": "Hello how are you",
+    "expected": "hello how are you",
+    "source": "Continuous sentence (held-out INCLUDE signers)",
+    "kind": "continuous"
+  },
+  {
+    "file": "inc_sentence_today_marriage_family.mp4",
+    "name": "Today marriage family",
+    "expected": "today marriage family",
+    "source": "Continuous sentence (held-out INCLUDE signers)",
+    "kind": "continuous"
+  },
+  {
+    "file": "inc_sentence_happy_short_boy.mp4",
+    "name": "Happy short boy",
+    "expected": "happy short boy",
+    "source": "Continuous sentence (held-out INCLUDE signers)",
+    "kind": "continuous"
+  },
+  {
+    "file": "inc_sentence_clean_white_shirt.mp4",
+    "name": "Clean white shirt",
+    "expected": "clean white shirt",
+    "source": "Continuous sentence (held-out INCLUDE signers)",
+    "kind": "continuous"
+  },
+  {
+    "file": "inc_sentence_dog_cat_animal.mp4",
+    "name": "Dog cat animal",
+    "expected": "dog cat animal",
+    "source": "Continuous sentence (held-out INCLUDE signers)",
+    "kind": "continuous"
+  },
+  {
+    "file": "inc_sentence_doctor_hospital_police.mp4",
+    "name": "Doctor hospital police",
+    "expected": "doctor hospital police",
+    "source": "Continuous sentence (held-out INCLUDE signers)",
+    "kind": "continuous"
+  },
+  {
+    "file": "inc_sentence_rich_expensive_car.mp4",
+    "name": "Rich expensive car",
+    "expected": "rich expensive car",
+    "source": "Continuous sentence (held-out INCLUDE signers)",
+    "kind": "continuous"
+  },
+  {
+    "file": "inc_sentence_loud_wide_curved.mp4",
+    "name": "Loud wide curved",
+    "expected": "loud wide curved",
+    "source": "Continuous sentence (held-out INCLUDE signers)",
+    "kind": "continuous"
+  }
+]

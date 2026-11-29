@@ -4,27 +4,38 @@
 
 | Item | Where it comes from |
 |---|---|
-| Phase 2 Python environment (Python 3.12, MediaPipe 0.10.21, FastAPI, CPU PyTorch) | `requirements-rt.txt` (exact lock) |
-| Model bundle `models/live_bundle/` (15 MB, v3 hands + body) | `python scripts/fetch_model.py --no-pose` downloads it from the private GitHub Release `model-v3` (after `gh auth login`); or copy it from the shared Drive workspace; or rebuild it with `python scripts/export_live_bundle.py --experiment v3_main` (needs the v3 checkpoints) |
+| Phase 2 Python environment (Python 3.10–3.12, MediaPipe, FastAPI, PyTorch, MLflow UI) | `requirements-rt.txt` (cross-platform: macOS, Linux, Windows) |
+| Model bundle `models/live_bundle/` (14 MB, v3 hands + body) | Included directly in git (can also be fetched with `python scripts/fetch_model.py --no-pose` or rebuilt via `python scripts/export_live_bundle.py --experiment v3_main`) |
 | Web UI | already built in `app/web/dist/` (committed): no Node.js needed |
 | A webcam and Chrome or Edge | for the Live / Converse / Teach pages |
-| Optional: demo videos | held-out INCLUDE test clips are read from the dataset folder on the shared Drive (`ISL_VIDEO_ROOT`); the CC BY new-signer clips come from `python scripts/download_test_clips.py` (`ISL_TESTDATA_DIR`) |
+| Demo videos | Portable verified single-word, external-web-dataset (ISLRTC), and continuous demos are included in `data/demo_videos/` |
 
 Keep virtual environments, `node_modules` and caches **outside** the Google-Drive-synced folder. They contain thousands of files that would otherwise be uploaded to Drive.
 
-## 2. One-time setup (Windows, PowerShell)
+## 2. One-time setup (macOS / Linux / Windows)
 
-```powershell
-py -3.12 -m venv D:\isl_envs\rt312
-D:\isl_envs\rt312\Scripts\pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-rt.txt
+```bash
+# macOS / Linux (Python 3.10–3.12 recommended):
+python3 -m venv .venv_isl
+source .venv_isl/bin/activate
+pip install -r requirements-rt.txt
 ```
 
-`--only-binary=:all:` stops pip from trying (and failing slowly) to build a dependency from source.
-
-## 3. Start the app
-
 ```powershell
-D:\isl_envs\rt312\Scripts\python -m uvicorn app.server.main:app --port 8000
+# Windows PowerShell (keep env outside Drive):
+py -3.12 -m venv D:\isl_envs\rt312
+D:\isl_envs\rt312\Scripts\Activate.ps1
+pip install -r requirements-rt.txt
+```
+
+## 3. Start the app & MLflow
+
+```bash
+# SignBridge web dashboard (http://localhost:8000)
+python -m uvicorn app.server.main:app --host 127.0.0.1 --port 8000
+
+# MLflow experiment tracking UI (http://localhost:5001)
+python scripts/setup_mlflow.py --ui --port 5001
 ```
 
 Open **http://localhost:8000** in Chrome or Edge. `localhost` counts as a secure origin, so camera access works without HTTPS.

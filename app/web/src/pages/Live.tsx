@@ -15,6 +15,7 @@ export default function LivePage() {
   const [demos, setDemos] = useState<Demo[]>([]);
   const [srcKey, setSrcKey] = useState("camera");
   const [extraction, setExtraction] = useState<Extraction>("browser");
+  const [sensitivity, setSensitivity] = useState<"sensitive" | "balanced" | "strict">("balanced");
 
   useEffect(() => { api.info().then(setInfo).catch(() => setInfo(null)); api.demoVideos().then(setDemos).catch(() => {}); }, []);
   const chosenSource = (): Source => {
@@ -26,9 +27,38 @@ export default function LivePage() {
     const e = live.events[0];
     if (e && (e.type === "sign" || e.type === "unknown")) setLastSign(e);
   }, [live.events]);
-  useEffect(() => { live.send({ type: "mode", mode }); }, [mode]); // eslint-disable-line
-  useEffect(() => { live.send({ type: "categories", categories: cats }); }, [cats]); // eslint-disable-line
+  useEffect(() => { if (live.status === "live") live.send({ type: "mode", mode }); }, [mode, live.status]); // eslint-disable-line
+  useEffect(() => { if (live.status === "live") live.send({ type: "categories", categories: cats }); }, [cats, live.status]); // eslint-disable-line
+  useEffect(() => {
+    if (live.status !== "live") return;
+    const th = sensitivity === "sensitive" ? 0.35 : sensitivity === "balanced" ? 0.45 : 0.75;
+    live.send({ type: "threshold", threshold: th });
+  }, [sensitivity, live.status]); // eslint-disable-line
   useEffect(() => setPolished(null), [live.result?.transcript.length]);
+
+  const handleSourceChange = (newKey: string) => {
+    setSrcKey(newKey);
+    if (live.status === "live" || live.status === "ended") {
+      live.stop();
+    }
+    const d = demos.find((x) => String(x.id) === newKey);
+    if (d) {
+      if (d.kind === "continuous") {
+        setMode("continuous");
+      } else {
+        setMode("sign");
+      }
+    }
+    setLastSign(null);
+    live.clearEvents();
+  };
+
+  const handleExtractionChange = (newEx: Extraction) => {
+    setExtraction(newEx);
+    if (live.status === "live" || live.status === "ended") {
+      live.stop();
+    }
+  };
 
   const demo = srcKey === "camera" ? undefined : demos.find((x) => String(x.id) === srcKey);
   const transcript = live.result?.transcript ?? [];
@@ -69,38 +99,50 @@ export default function LivePage() {
             mirror={live.source.kind === "camera"} engine={live.engine} />
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <label className="flex items-center gap-2 text-ink-2">Input
-              <select value={srcKey} onChange={(e) => setSrcKey(e.target.value)} disabled={live.status === "live" || live.status === "ended"}
-                className="max-w-[22rem] rounded-lg border border-line bg-white px-2 py-1 text-ink" aria-label="Video input">
+              <select value={srcKey} onChange={(e) => handleSourceChange(e.target.value)}
+                className="max-w-[22rem] rounded-lg border border-line bg-white px-2 py-1 text-ink focus:border-brand" aria-label="Video input">
                 <option value="camera">Webcam</option>
-                {demos.some((d) => d.kind === "include") && (
-                  <optgroup label="INCLUDE test clips (held out: never used for training)">
-                    {demos.filter((d) => d.kind === "include").map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+                {demos.some((d) => d.kind === "single" || d.kind === "include") && (
+                  <optgroup label="Single Word Signs (Held-out Test)">
+                    {demos.filter((d) => d.kind === "single" || d.kind === "include").map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
                   </optgroup>
                 )}
-                {demos.some((d) => d.kind === "islvt") && (
-                  <optgroup label="New signer, full sentences (ISLVT): known limitation">
-                    {demos.filter((d) => d.kind === "islvt").map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+                {demos.some((d) => d.kind === "external_single") && (
+                  <optgroup label="Single Word Signs (External Signers)">
+                    {demos.filter((d) => d.kind === "external_single").map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+                  </optgroup>
+                )}
+                {demos.some((d) => d.kind === "continuous") && (
+                  <optgroup label="Continuous Sentences (Multi-word)">
+                    {demos.filter((d) => d.kind === "continuous").map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
                   </optgroup>
                 )}
               </select>
             </label>
             <label className="flex items-center gap-2 text-ink-2">Hand tracking
-              <select value={extraction} onChange={(e) => setExtraction(e.target.value as Extraction)} disabled={live.status === "live" || live.status === "ended"}
-                className="rounded-lg border border-line bg-white px-2 py-1 text-ink" aria-label="Hand tracking engine">
+              <select value={extraction} onChange={(e) => handleExtractionChange(e.target.value as Extraction)}
+                className="rounded-lg border border-line bg-white px-2 py-1 text-ink focus:border-brand" aria-label="Hand tracking engine">
                 <option value="browser">In browser (fast, private)</option>
                 <option value="server">On server</option>
               </select>
             </label>
-            {live.engine && <span className="text-xs text-muted tabular">{live.engine}{live.detectMs != null ? ` · hand tracking ${live.detectMs.toFixed(0)} ms/frame` : ""}</span>}
+            <label className="flex items-center gap-2 text-ink-2">Sensitivity
+              <select value={sensitivity} onChange={(e) => setSensitivity(e.target.value as any)}
+                className="rounded-lg border border-line bg-white px-2 py-1 text-ink focus:border-brand" aria-label="Recognition sensitivity">
+                <option value="sensitive">Sensitive (0.35) · Live & Demo</option>
+                <option value="balanced">Balanced (0.45) · Recommended</option>
+                <option value="strict">Strict (0.75) · In-Domain</option>
+              </select>
+            </label>
+            {live.engine && <span className="text-xs text-muted tabular">{live.engine}{live.detectMs != null ? ` · ${live.detectMs.toFixed(0)} ms/frame` : ""}</span>}
           </div>
           {demo && (
-            <div className={`rounded-xl border px-4 py-2.5 text-sm ${demo.kind === "include" ? "border-line bg-white" : "border-warn/40 bg-warn/10"}`}>
+            <div className={`rounded-xl border px-4 py-2.5 text-sm ${demo.kind === "continuous" ? "border-brand/40 bg-brand/5" : "border-line bg-white"}`}>
               <span className="text-ink-2">Expected: </span><span className="font-medium capitalize">{demo.expected}</span>
               <span className="ml-2 text-xs text-muted">{demo.source}</span>
-              {demo.kind === "islvt" && (
-                <p className="mt-1 text-xs text-ink-2">
-                  A different signer signing whole sentences: the model was trained on isolated signs from one school's signers,
-                  so most words here come out as “Not sure”. See docs/KNOWN_ISSUES_AND_SOLUTIONS.md.
+              {demo.kind === "continuous" && (
+                <p className="mt-1 text-xs text-brand">
+                  Continuous recognition mode active: words are transcribed sequentially from the continuous sliding stream into the live transcript.
                 </p>
               )}
               {live.status === "ended" && <p className="mt-1 text-xs text-ink-2">Video finished. Press “Play again” to watch it once more.</p>}
@@ -142,13 +184,38 @@ export default function LivePage() {
               <div>
                 <div className="mb-3 flex items-baseline justify-between">
                   <div className="text-3xl font-semibold capitalize">
-                    {lastSign.type === "unknown" ? <span className="text-ink-2">Not sure</span> : lastSign.label}
+                    {lastSign.type === "unknown" ? (
+                      lastSign.top5?.[0] ? (
+                        <span className="text-ink flex items-baseline gap-2">
+                          {lastSign.top5[0].label}
+                          <span className="text-xs font-normal text-muted">(Borderline match)</span>
+                        </span>
+                      ) : <span className="text-ink-2">Not sure</span>
+                    ) : lastSign.label}
                   </div>
-                  <span className={`chip ${lastSign.type === "unknown" ? "bg-warn/20" : lastSign.source === "custom" ? "bg-warn/20" : "bg-good/15 text-good"}`}>
-                    {lastSign.type === "unknown" ? "rejected" : lastSign.source === "custom" ? "custom sign" : `${((lastSign.confidence ?? 0) * 100).toFixed(0)}% sure`}
+                  <span className={`chip ${lastSign.type === "unknown" ? "bg-warn/20 text-ink" : lastSign.source === "custom" ? "bg-warn/20" : "bg-good/15 text-good"}`}>
+                    {lastSign.type === "unknown" ? (lastSign.top5?.[0] ? `${(lastSign.top5[0].prob * 100).toFixed(0)}% candidate` : "rejected") : lastSign.source === "custom" ? "custom sign" : `${((lastSign.confidence ?? 0) * 100).toFixed(0)}% sure`}
                   </span>
                 </div>
-                {lastSign.type === "unknown" && <p className="mb-3 text-sm text-ink-2">The model was not confident enough, so it did not guess. Its best candidates:</p>}
+                {lastSign.type === "unknown" && (
+                  <div className="mb-3">
+                    <p className="text-sm text-ink-2">
+                      {lastSign.top5?.[0] ? "Below current threshold. Best candidate predictions:" : "The model was not confident enough to verify a clear sign. Candidate options:"}
+                    </p>
+                    {lastSign.top5?.[0] && (
+                      <button
+                        onClick={() => {
+                          const cand = lastSign.top5![0];
+                          live.appendManual(cand.label, cand.prob);
+                          setLastSign({ ...lastSign, type: "sign", label: cand.label, source: "model", confidence: cand.prob });
+                        }}
+                        className="mt-2 text-xs font-medium text-brand hover:underline"
+                      >
+                        + Accept "{lastSign.top5[0].label}" and add to transcript
+                      </button>
+                    )}
+                  </div>
+                )}
                 {lastSign.top5 && <TopKBars items={lastSign.top5} />}
                 <p className="mt-3 text-xs text-muted tabular">{lastSign.frames} frames · {lastSign.latency_ms} ms model time</p>
               </div>

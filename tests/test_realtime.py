@@ -171,7 +171,10 @@ def test_server_endpoints():
         r = c.post("/api/text-to-sign", json={"text": "hello mother"}).json()
         assert r["known"] == 2 and len(r["items"][0]["frames"]) == 48
         assert c.post("/api/sentence", json={"glosses": ["you", "happy"]}).json()["sentence"]
-        assert len(c.get("/api/dataset").json()["categories"]) == 15
+        cats = c.get("/api/dataset").json()["categories"]
+        base_cats = [x for x in cats if x["name"] != "Custom Signs (Taught)"]
+        assert len(base_cats) == 15
+        assert len(c.get("/api/demo-videos").json()) >= 10
         assert c.delete("/api/custom-signs/__does_not_exist__").status_code == 404
 
 

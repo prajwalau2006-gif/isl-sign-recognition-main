@@ -26,13 +26,16 @@ DEFAULT_BODY_SCALE = 0.136   # median shoulder width in INCLUDE training frames 
 
 
 def body_scale(frame: np.ndarray) -> float | None:
-    """Shoulder width of a 194-value frame, or None without pose."""
+    """Shoulder width of a 194-value frame, or None without pose, clamped for profile/tilted views."""
     if frame.shape[0] < 194:
         return None
     ls, rs = frame[128 + 22:128 + 24], frame[128 + 24:128 + 26]
     if ls[0] <= 0 or rs[0] <= 0:
         return None
-    return float(np.linalg.norm(ls - rs))
+    w = float(np.linalg.norm(ls - rs))
+    if w < 0.05:  # profile angle or obscured shoulder: fall back to default
+        return DEFAULT_BODY_SCALE
+    return float(np.clip(w, 0.08, 0.38))
 
 
 def wrist_displacement(prev: np.ndarray | None, cur: np.ndarray) -> float:
@@ -149,12 +152,13 @@ class SignSegmenter:
 # --------------------------------------------------------------------------- sliding decoder
 @dataclass
 class SlidingConfig:
-    window_s: float = 2.4          # the median INCLUDE sign lasts ~2.5 s
-    stride_s: float = 0.2
-    k_consecutive: int = 3         # same label must win this many consecutive windows
-    min_prob: float = 0.5          # calibrated probability needed to count a window
+    window_s: float = 1.4          # 1.4s window captures active sign in continuous stream
+    stride_s: float = 0.15         # 150ms evaluation cadence
+    k_consecutive: int = 2         # responsive 2-window consensus for live signing
+    min_prob: float = 0.28         # calibrated probability needed to count a window
     cooldown_s: float = 0.8        # before the same label may be emitted again
-    min_hand_frac: float = 0.5     # window must contain hands in at least this fraction of frames
+    min_hand_frac: float = 0.45    # window must contain hands in at least this fraction of frames
+    min_motion: float = 0.20       # hands must be actively moving (prevents resting hands hallucinations)
 
 
 @dataclass
@@ -188,13 +192,23 @@ class SlidingDecoder:
         s.frames.append((t, frame))
         while s.frames and t - s.frames[0][0] > c.window_s:
             s.frames.popleft()
-        if t - s.frames[0][0] < 0.9 * c.window_s or t - s.last_eval_t < c.stride_s:
+        if t - s.frames[0][0] < 0.85 * c.window_s or t - s.last_eval_t < c.stride_s:
             return None, None
         s.last_eval_t = t
         win = self.window()
         if (win[:, 126:128].max(1) > 0.5).mean() < c.min_hand_frac:
             s.run_label, s.run_len = -1, 0
             return None, None
+        if c.min_motion > 0 and len(s.frames) >= 2:
+            sc = body_scale(win[-1]) or DEFAULT_BODY_SCALE
+            dt = max(1e-3, s.frames[-1][0] - s.frames[0][0])
+            total_disp = 0.0
+            for k in range(1, len(s.frames)):
+                total_disp += wrist_displacement(s.frames[k - 1][1], s.frames[k][1])
+            mean_speed = (total_disp / sc) / dt
+            if mean_speed < c.min_motion:
+                s.run_label, s.run_len = -1, 0
+                return None, None
         pred = self.predict_fn([win])[0]
         lab = pred.top[0][0]
         ok = pred.max_prob >= c.min_prob and self.accept_fn(pred)
@@ -210,6 +224,26 @@ class SlidingDecoder:
             s.last_emit, s.last_emit_t = lab, t
             s.run_len = -10 ** 6  # one emission per run
         return emitted, pred
+
+    def flush(self) -> tuple[int | None, np.ndarray | None]:
+        """When input stops or jumps, emit top candidate if current window is valid."""
+        c, s = self.cfg, self.s
+        if not s.frames or (s.frames[-1][0] - s.frames[0][0]) < 0.6 * c.window_s:
+            self.reset()
+            return None, None
+        win = self.window()
+        if (win[:, 126:128].max(1) > 0.5).mean() < c.min_hand_frac:
+            self.reset()
+            return None, None
+        pred = self.predict_fn([win])[0]
+        lab = pred.top[0][0]
+        ok = pred.max_prob >= c.min_prob and self.accept_fn(pred)
+        emitted = None
+        if ok and lab != s.last_emit:
+            emitted = lab
+            s.last_emit = lab
+        self.reset()
+        return emitted, (win if emitted is not None else None)
 
 
 # --------------------------------------------------------------------------- quality / guidance

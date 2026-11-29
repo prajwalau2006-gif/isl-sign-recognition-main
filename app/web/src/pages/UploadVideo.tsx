@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FileVideo, Loader2, Volume2 } from "lucide-react";
 import { api, speak } from "../lib/api";
-import { Card, PageHeader, TopKBars, Empty } from "../components/ui";
+import { Card, ExplainPanel, PageHeader, TopKBars, Empty } from "../components/ui";
 
 /** Offline recognition of a recorded clip (same pipeline as live). */
 export default function UploadPage() {
@@ -41,14 +41,17 @@ export default function UploadPage() {
           <Card title={`Timeline · ${res.duration_s}s · hands visible ${res.hand_frames_pct}%`}>
             {res.events.length ? (
               <>
-                <div className="relative h-14 rounded-xl bg-surface">
-                  {res.events.map((e: any, i: number) => (
-                    <button key={i} onClick={() => setSel(i)} title={e.label ?? "not sure"}
-                      className={`absolute top-2 h-10 rounded-lg px-2 text-xs font-medium ${e.accepted ? "bg-brand text-white" : "bg-warn/40"} ${sel === i ? "ring-2 ring-ink" : ""}`}
-                      style={{ left: `${(e.t / res.duration_s) * 92}%` }}>
-                      {e.label ?? "?"}
-                    </button>
-                  ))}
+                <div className="relative h-14 overflow-x-auto rounded-xl bg-surface">
+                  {res.events.map((e: any, i: number) => {
+                    const pctPos = res.duration_s > 0 ? Math.min(86, Math.max(0, (e.t / res.duration_s) * 86)) : i * 12;
+                    return (
+                      <button key={i} onClick={() => setSel(i)} title={`${e.label ?? "not sure"} (${e.t}s)`}
+                        className={`absolute top-2 h-10 rounded-lg px-2 text-xs font-medium capitalize ${e.accepted ? "bg-brand text-white" : "bg-warn/40 text-ink"} ${sel === i ? "ring-2 ring-ink" : ""}`}
+                        style={{ left: `${pctPos}%` }}>
+                        {e.label ?? "?"}
+                      </button>
+                    );
+                  })}
                 </div>
                 <div className="mt-4 flex items-center justify-between rounded-xl bg-surface px-4 py-3">
                   <span className="text-lg">{res.sentence || "No confident signs found."}</span>
@@ -63,6 +66,7 @@ export default function UploadPage() {
                 <div className="mb-2 text-2xl font-semibold capitalize">{ev.label ?? "Not sure"}</div>
                 <p className="mb-3 text-xs text-ink-2">at {ev.t}s · {ev.frames} frames · {ev.accepted ? `${(ev.confidence * 100).toFixed(0)}% confident` : ev.reason}</p>
                 <TopKBars items={ev.top5} />
+                {ev.explanation && <div className="mt-4 border-t border-line pt-3"><ExplainPanel ex={ev.explanation} /></div>}
               </>
             ) : <Empty>Pick a sign on the timeline.</Empty>}
           </Card>
